@@ -1,13 +1,5 @@
 import type { Preview } from '@storybook/react';
-import * as NextImage from 'next/image';
-import React from 'react';
-
-const OriginalNextImage = NextImage.default;
-
-Object.defineProperty(NextImage, 'default', {
-  configurable: true,
-  value: (props) => <OriginalNextImage {...props} unoptimized />,
-});
+import '../src/app/globals.css';
 
 const preview: Preview = {
   parameters: {

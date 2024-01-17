@@ -2,9 +2,13 @@ import React from 'react';
 import Image from 'next/image';
 import { IoNotificationsOutline } from 'react-icons/io5';
 
-import Searchbar from '@/components/common/Searchbar';
-import Filterbar from '@/components/common/Filterbar';
+import Searchbar from './Searchbar';
+import Filterbar from './Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
+
+type HeaderProps = {
+  loggedInUser: boolean;
+};
 
 const filterOptions = [
   {
@@ -33,7 +37,7 @@ const filterOptions = [
   },
 ];
 
-const Header = () => {
+const Header = ({ loggedInUser }: HeaderProps) => {
   return (
     <header className="flex justify-around items-center border-b py-5">
       <div className="hidden lg:block">
@@ -67,30 +71,34 @@ const Header = () => {
         />
       </div>
       <div className="hidden lg:block w-2 h-7 border-r-2"></div>
-      <div className="hidden lg:flex space-x-5 justify-evenly items-center">
-        <IoNotificationsOutline size={25} />
-        <div className="relative">
-          <MdFavoriteBorder size={25} />
-          <div className="w-2.5 h-2.5 bg-red-500 rounded-full absolute top-0 right-0"></div>
-        </div>
-        <div className="flex">
-          <Image
-            src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
-            alt="User Profile"
-            width={35}
-            height={35}
-            className="rounded-full"
-          />
-          <div className="flex items-center">
-            <MdKeyboardArrowDown size={20} color="gray" />
+
+      {loggedInUser ? (
+        <div className="hidden lg:flex space-x-5 justify-evenly items-center">
+          <IoNotificationsOutline size={25} />
+          <div className="relative">
+            <MdFavoriteBorder size={25} />
+            <div className="w-2.5 h-2.5 bg-red-500 rounded-full absolute top-0 right-0"></div>
+          </div>
+          <div className="flex">
+            <Image
+              src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
+              alt="User Profile"
+              width={35}
+              height={35}
+              className="rounded-full"
+            />
+            <div className="flex items-center">
+              <MdKeyboardArrowDown size={20} color="gray" />
+            </div>
           </div>
         </div>
-      </div>
-      {/* <div>
-        <button className="text-white bg-black px-5 py-3 rounded-3xl">
-          Sign in
-        </button>
-      </div> */}
+      ) : (
+        <div>
+          <button className="text-white bg-black px-5 py-3 rounded-3xl">
+            Sign in
+          </button>
+        </div>
+      )}
     </header>
   );
 };
