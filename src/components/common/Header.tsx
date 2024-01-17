@@ -1,7 +1,10 @@
 import React from 'react';
-import Searchbar from '@/components/common/Searchbar';
 import Image from 'next/image';
-import Filterbar from './Filterbar';
+import { IoNotificationsOutline } from 'react-icons/io5';
+
+import Searchbar from '@/components/common/Searchbar';
+import Filterbar from '@/components/common/Filterbar';
+import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
 
 const filterOptions = [
   {
@@ -41,10 +44,10 @@ const Header = () => {
           height={80}
         />
       </div>
-      <div className="flex space-x-4">
+      <div className="flex space-x-7">
         <Searchbar searchText="" />
         <Filterbar filterOptions={filterOptions} />
-        <div className='flex items-center'>
+        <div className="flex items-center">
           <Image
             src="/images/filters/Filters.png"
             alt="filter-icon"
@@ -53,11 +56,31 @@ const Header = () => {
           />
         </div>
       </div>
-      <div>
+      <div className="w-2 h-7 border-r-2"></div>
+      <div className="flex justify-evenly items-center w-1/12">
+        <IoNotificationsOutline size={25} />
+        <div className="relative">
+          <MdFavoriteBorder size={25} />
+          <div className="w-2.5 h-2.5 bg-red-500 rounded-full absolute top-0 right-0"></div>
+        </div>
+        <div className="flex">
+          <Image
+            src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
+            alt="User Profile"
+            width={35}
+            height={35}
+            className="rounded-full"
+          />
+          <div className="flex items-center">
+            <MdKeyboardArrowDown size={20} color='gray' />
+          </div>
+        </div>
+      </div>
+      {/* <div>
         <button className="text-white bg-black px-5 py-3 rounded-3xl">
           Sign in
         </button>
-      </div>
+      </div> */}
     </header>
   );
 };

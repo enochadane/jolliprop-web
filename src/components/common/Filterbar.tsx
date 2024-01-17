@@ -34,7 +34,7 @@ const Filterbar = ({ filterOptions }: FilterbarProps) => {
             <div className="text-sm font-bold text-gray-800">{option.value}</div>
           </div>
           <div>
-            <MdKeyboardArrowDown />
+            <MdKeyboardArrowDown className='text-primary' />
           </div>
         </button>
       ))}
