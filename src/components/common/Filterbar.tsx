@@ -15,26 +15,28 @@ type FilterbarProps = {
 
 const Filterbar = ({ filterOptions }: FilterbarProps) => {
   return (
-    <div className="flex space-x-4">
+    <div className="hidden lg:flex space-x-4">
       {filterOptions.map((option, index) => (
         <button
           key={index}
-          className="flex items-center rounded-full border px-3 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
         >
           <Image
             src={option.iconSrc}
             alt={option.iconAlt}
-            className="mr-2"
+            className="mr-"
             height={25}
             width={25}
           />
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">{option.label}</div>
-            <div className="text-sm font-bold text-gray-800">{option.value}</div>
+            <div className="text-sm font-bold text-gray-800">
+              {option.value}
+            </div>
           </div>
           <div>
-            <MdKeyboardArrowDown className='text-primary' />
+            <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
       ))}

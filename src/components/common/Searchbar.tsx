@@ -14,7 +14,7 @@ const Searchbar = ({ searchText }: SearchbarProps) => {
           type="text"
           placeholder="City, Neighborhood, ZIP"
           defaultValue={searchText}
-          className="bg-transparent focus:outline-none"
+          className="bg-transparent focus:outline-none w-48 md:w-64"
         />
       </div>
     </div>

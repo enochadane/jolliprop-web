@@ -36,7 +36,7 @@ const filterOptions = [
 const Header = () => {
   return (
     <header className="flex justify-around items-center border-b py-5">
-      <div>
+      <div className="hidden lg:block">
         <Image
           src="/images/logo_with_name.png"
           alt="Jolliprop Logo"
@@ -44,20 +44,30 @@ const Header = () => {
           height={80}
         />
       </div>
-      <div className="flex space-x-7">
-        <Searchbar searchText="" />
-        <Filterbar filterOptions={filterOptions} />
-        <div className="flex items-center">
-          <Image
-            src="/images/filters/Filters.png"
-            alt="filter-icon"
-            width={25}
-            height={25}
-          />
-        </div>
+      <div className="lg:hidden">
+        <Image
+          src="/images/logo.png"
+          alt="Jolliprop Logo"
+          width={40}
+          height={30}
+        />
       </div>
-      <div className="w-2 h-7 border-r-2"></div>
-      <div className="flex justify-evenly items-center w-1/12">
+      <div className="">
+        <Searchbar searchText="" />
+      </div>
+      <div>
+        <Filterbar filterOptions={filterOptions} />
+      </div>
+      <div className="flex items-center">
+        <Image
+          src="/images/filters/Filters.png"
+          alt="filter-icon"
+          width={24}
+          height={24}
+        />
+      </div>
+      <div className="hidden lg:block w-2 h-7 border-r-2"></div>
+      <div className="hidden lg:flex space-x-5 justify-evenly items-center">
         <IoNotificationsOutline size={25} />
         <div className="relative">
           <MdFavoriteBorder size={25} />
@@ -72,7 +82,7 @@ const Header = () => {
             className="rounded-full"
           />
           <div className="flex items-center">
-            <MdKeyboardArrowDown size={20} color='gray' />
+            <MdKeyboardArrowDown size={20} color="gray" />
           </div>
         </div>
       </div>
