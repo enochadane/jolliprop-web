@@ -71,34 +71,35 @@ const Header = ({ loggedInUser }: HeaderProps) => {
         />
       </div>
       <div className="hidden lg:block w-2 h-7 border-r-2"></div>
-
-      {loggedInUser ? (
-        <div className="hidden lg:flex space-x-5 justify-evenly items-center">
-          <IoNotificationsOutline size={25} />
-          <div className="relative">
-            <MdFavoriteBorder size={25} />
-            <div className="w-2.5 h-2.5 bg-red-500 rounded-full absolute top-0 right-0"></div>
-          </div>
-          <div className="flex">
-            <Image
-              src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
-              alt="User Profile"
-              width={35}
-              height={35}
-              className="rounded-full"
-            />
-            <div className="flex items-center">
-              <MdKeyboardArrowDown size={20} color="gray" />
+      <div className="hidden lg:flex">
+        {loggedInUser ? (
+          <div className="flex space-x-5 justify-evenly items-center">
+            <IoNotificationsOutline size={25} />
+            <div className="relative">
+              <MdFavoriteBorder size={25} />
+              <div className="w-2.5 h-2.5 bg-red-500 rounded-full absolute top-0 right-0"></div>
+            </div>
+            <div className="flex">
+              <Image
+                src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
+                alt="User Profile"
+                width={35}
+                height={35}
+                className="rounded-full"
+              />
+              <div className="flex items-center">
+                <MdKeyboardArrowDown size={20} color="gray" />
+              </div>
             </div>
           </div>
-        </div>
-      ) : (
-        <div>
-          <button className="text-white bg-black px-5 py-3 rounded-3xl">
-            Sign in
-          </button>
-        </div>
-      )}
+        ) : (
+          <div>
+            <button className="text-white bg-black px-5 py-3 rounded-3xl">
+              Sign in
+            </button>
+          </div>
+        )}
+      </div>
     </header>
   );
 };
