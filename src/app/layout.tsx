@@ -1,6 +1,8 @@
-import Header from '@/components/common/Header';
 import './globals.css';
 import { Inter } from 'next/font/google';
+
+import Header from '@/components/common/header/Header';
+import Footer from '@/components/common/footer/Footer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -16,9 +18,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <Header />
+      <body className={`pb-10 ${inter.className}`}>
+        <Header loggedInUser={false} />
         {children}
+        <Footer />
       </body>
     </html>
   );

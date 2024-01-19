@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Searchbar from '../components/common/Searchbar';
+import Searchbar from '../components/common/header/Searchbar';
 
 const meta = {
   title: 'Common/Searchbar',

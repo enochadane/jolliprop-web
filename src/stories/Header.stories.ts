@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Header from '../components/common/Header';
+import Header from '../components/common/header/Header';
 
 const meta = {
   title: 'Common/Header',
