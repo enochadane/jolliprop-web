@@ -1,0 +1,54 @@
+import React from 'react';
+import Image from 'next/image';
+import { FiMail } from 'react-icons/fi';
+
+import PrimaryButton from '../PrimaryButton';
+
+type NewsLetterSubscriptionProps = {};
+
+const NewsLetterSubscription = (props: NewsLetterSubscriptionProps) => {
+  return (
+    <div className="flex flex-col lg:flex-row space-y-12 lg:space-y-0 justify-between lg:h-64 bg-footer py-20 px-10 relative overflow-x-hidden">
+      <div className="">
+        <p className="text-lg text-gray-500">Subscribe our newsletter</p>
+        <h2 className="text-3xl font-medium">Get email for new sell house</h2>
+      </div>
+      <div className="flex flex-col lg:flex-row justify-end items-end lg:items-center space-y-3 lg:space-y-0 z-10 w-full lg:w-1/2">
+        <div className="flex justify-start lg:pl-20 lg:pr-5 relative items-center w-full lg:w-3/4">
+          <FiMail className="text-2xl absolute left-4 lg:left-24 text-gray-600" />
+          <input
+            type="email"
+            className="py-3 pl-14 pr-4 font-medium rounded-full w-full focus:outline-none"
+            placeholder="Your email address"
+          />
+        </div>
+        <div className="">
+          <PrimaryButton label="Submit" onClick={() => {}} />
+        </div>
+      </div>
+      <Image
+        src="/images/ellipse_lg.png"
+        alt="ellipse"
+        className="absolute bottom-0 lg:right-0 -right-10 h-44 sm:h-60 lg:h-64"
+        width={675}
+        height={675}
+      />
+      <Image
+        src="/images/ellipse_md.png"
+        className="absolute bottom-0 lg:right-0 -right-20 h-32 sm:h-44"
+        alt="ellipse"
+        width={600}
+        height={600}
+      />
+      <Image
+        src="/images/ellipse_sm.png"
+        className="absolute bottom-0 lg:right-0 -right-28"
+        alt="ellipse"
+        width={500}
+        height={500}
+      />
+    </div>
+  );
+};
+
+export default NewsLetterSubscription;

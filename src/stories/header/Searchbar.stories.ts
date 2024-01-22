@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Searchbar from '../components/common/header/Searchbar';
+import Searchbar from '../../components/common/header/Searchbar';
 
 const meta = {
-  title: 'Common/Searchbar',
+  title: 'Common/Header/Searchbar',
   component: Searchbar,
-  tags: ['autodocs'],
+  // tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },

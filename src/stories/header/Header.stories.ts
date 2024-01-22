@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Header from '../components/common/header/Header';
+import Header from '../../components/common/header/Header';
 
 const meta = {
-  title: 'Common/Header',
+  title: 'Common/Header/Header',
   component: Header,
-  tags: ['autodocs'],
+  // tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },
