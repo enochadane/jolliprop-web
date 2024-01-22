@@ -137,16 +137,36 @@ const Footer = (props: FooterProps) => {
           <p className="text-gray-700">The best way to find your new house</p>
           <div className="flex space-x-4">
             <div className="flex justify-center items-center border w-10 h-10 rounded-full text-gray-500">
-              <CiTwitter className="text-xl text-gray-500" />
+              <Image
+                src="/images/footer/socials/twitter.png"
+                alt="twitter icon"
+                width={22}
+                height={20}
+              />
             </div>
             <div className="flex justify-center items-center border w-10 h-10 rounded-full text-gray-500">
-              <RiFacebookBoxLine className="text-xl text-gray-400" />
+              <Image
+                src="/images/footer/socials/fb.png"
+                alt="fb icon"
+                width={22}
+                height={20}
+              />
             </div>
             <div className="flex justify-center items-center border w-10 h-10 rounded-full text-gray-500">
-              <PiInstagramLogo className="text-xl text-gray-500" />
+              <Image
+                src="/images/footer/socials/insta.png"
+                alt="insta icon"
+                width={22}
+                height={20}
+              />
             </div>
             <div className="flex justify-center items-center border w-10 h-10 rounded-full text-gray-500">
-              <PiLinkedinLogo className="text-xl text-gray-500" />
+              <Image
+                src="/images/footer/socials/linkedin.png"
+                alt="linkedin icon"
+                width={22}
+                height={20}
+              />
             </div>
           </div>
         </div>
