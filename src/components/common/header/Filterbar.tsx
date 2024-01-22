@@ -19,7 +19,9 @@ const Filterbar = ({ filterOptions }: FilterbarProps) => {
       {filterOptions.map((option, index) => (
         <button
           key={index}
-          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className={`${
+            index === 0 && `hidden xl:flex`
+          } flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none`}
         >
           <Image
             src={option.iconSrc}
