@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 
 import Header from '@/components/common/header/Header';
 import Footer from '@/components/common/footer/Footer';
+import Footbar from '@/components/common/footer/Footbar';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -22,6 +23,7 @@ export default function RootLayout({
         <Header loggedInUser={false} />
         {children}
         <Footer />
+        <Footbar loggedInUser={false} />
       </body>
     </html>
   );
