@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Filterbar from '../components/common/Filterbar';
+import Filterbar from '../../components/common/header/Filterbar';
 
 const meta = {
-  title: 'Common/Filterbar',
+  title: 'Common/Header/Filterbar',
   component: Filterbar,
-  tags: ['autodocs'],
+  // tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
   },

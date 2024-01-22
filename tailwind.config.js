@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       colors: {
         primary: '#3C85CB',
+        footer: '#C7DEF4',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
