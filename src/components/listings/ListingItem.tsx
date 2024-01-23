@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 import { IListingItemProps } from '@/types/listings';
 
-const ListingItem = ({ listing }: IListingItemProps) => {
+const ListingItem = ({ listing, liked }: IListingItemProps) => {
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden w-[350px]">
       <div className="relative">
@@ -12,7 +12,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             listing.liked ? 'bg-favoriteBg' : 'bg-black opacity-20'
           } absolute top-3 right-3 w-10 h-10 rounded-full`}
         ></div>
-        {listing.liked ? (
+        {liked ? (
           <Image
             src="/images/listing/favorite-red.png"
             alt="door icon"

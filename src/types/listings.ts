@@ -17,7 +17,6 @@ export interface IListing {
   tag: string;
   createdAt: string;
   timestamp_sql: string;
-  liked: boolean;
 }
 
 export interface IPhoto {
@@ -36,4 +35,5 @@ export interface IListingsListProps {
 
 export interface IListingItemProps {
   listing: IListing;
+  liked: boolean;
 }

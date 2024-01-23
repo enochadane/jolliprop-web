@@ -38,7 +38,6 @@ export const dummyListingData: IListing[] = [
     tag: 'forSale',
     createdAt: '2023-09-15T10:00:00Z',
     timestamp_sql: '2023-09-15 10:00:00',
-    liked: false,
   },
   // {
   //   uuid: '2',
