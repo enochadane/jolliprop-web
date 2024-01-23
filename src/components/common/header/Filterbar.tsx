@@ -1,47 +1,189 @@
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
-import React from 'react';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 
-type FilterObject = {
-  iconSrc: string;
-  iconAlt: string;
-  label: string;
-  value: string;
-};
+import FilterDropdown from './FilterDropdown';
+import { formatBudget } from '../../../utils/formatBudget';
 
-type FilterbarProps = {
-  filterOptions: FilterObject[];
-};
+type FilterbarProps = {};
 
-const Filterbar = ({ filterOptions }: FilterbarProps) => {
+const Filterbar = (props: FilterbarProps) => {
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const [showBudgetDropdown, setShowBudgetDropdown] = useState(false);
+  const [showBedsDropdown, setShowBedsDropdown] = useState(false);
+  const [showBathsDropdown, setShowBathsDropdown] = useState(false);
+
+  const [selectedType, setSelectedType] = useState('House');
+  const [selectedBudget, setSelectedBudget] = useState('$250K');
+  const [selectedBeds, setSelectedBeds] = useState('5 Beds');
+  const [selectedBaths, setSelectedBaths] = useState('2 Baths');
+
+  const handleTypeSelect = (type: string) => {
+    setSelectedType(type);
+    setShowTypeDropdown(false);
+  };
+
+  const handleBudgetSelect = (budget: string) => {
+    setSelectedBudget(budget);
+    setShowBudgetDropdown(false);
+  };
+
+  const handleBedsSelect = (beds: string) => {
+    setSelectedBeds(beds);
+    setShowBedsDropdown(false);
+  };
+
+  const handleBathsSelect = (baths: string) => {
+    setSelectedBaths(baths);
+    setShowBathsDropdown(false);
+  };
+
   return (
     <div className="hidden lg:flex space-x-4">
-      {filterOptions.map((option, index) => (
+      <div className="relative">
         <button
-          key={index}
-          className={`${
-            index === 0 && `hidden xl:flex`
-          } flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none`}
+          className="hidden xl:flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          onClick={() => setShowTypeDropdown(!showTypeDropdown)}
         >
           <Image
-            src={option.iconSrc}
-            alt={option.iconAlt}
-            className="mr-"
+            src="/images/filters/house-icon.png"
+            alt="House Icon"
             height={25}
             width={25}
           />
 
           <div className="flex flex-col items-start">
-            <div className="text-xs text-gray-400">{option.label}</div>
+            <div className="text-xs text-gray-400">
+              <p>Type</p>
+            </div>
             <div className="text-sm font-bold text-gray-800">
-              {option.value}
+              <p>{selectedType}</p>
             </div>
           </div>
           <div>
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
-      ))}
+        {showTypeDropdown && (
+          <FilterDropdown
+            dropdownList={[
+              'Detached',
+              'Semi-Detached',
+              'Townhouse',
+              'Condominium',
+              'Vacant Land',
+            ]}
+            onSelect={handleTypeSelect}
+          />
+        )}
+      </div>
+      <div className="relative">
+        <button
+          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          onClick={() => setShowBudgetDropdown(!showBudgetDropdown)}
+        >
+          <Image
+            src="/images/filters/price.png"
+            alt="Budget Icon"
+            height={25}
+            width={25}
+          />
+
+          <div className="flex flex-col items-start">
+            <div className="text-xs text-gray-400">
+              <p>Budget</p>
+            </div>
+            <div className="text-sm font-bold text-gray-800">
+              <p>{formatBudget(selectedBudget)}</p>
+            </div>
+          </div>
+          <div>
+            <MdKeyboardArrowDown className="text-primary" />
+          </div>
+        </button>
+        {showBudgetDropdown && (
+          <FilterDropdown
+            dropdownList={[
+              '$250,000',
+              '$300,000',
+              '$350,000',
+              '$400,000',
+              '$450,000',
+            ]}
+            onSelect={handleBudgetSelect}
+          />
+        )}
+      </div>
+      <div className="relative">
+        <button
+          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          onClick={() => setShowBedsDropdown(!showBedsDropdown)}
+        >
+          <Image
+            src="/images/filters/single-bed.png"
+            alt="Bed Icon"
+            height={25}
+            width={25}
+          />
+
+          <div className="flex flex-col items-start">
+            <div className="text-xs text-gray-400">
+              <p>Beds</p>
+            </div>
+            <div className="text-sm font-bold text-gray-800">
+              <p>{selectedBeds}</p>
+            </div>
+          </div>
+          <div>
+            <MdKeyboardArrowDown className="text-primary" />
+          </div>
+        </button>
+        {showBedsDropdown && (
+          <FilterDropdown
+            dropdownList={['1 Bed', '2 Beds', '3 Beds', '4 Beds', '5 Beds+']}
+            onSelect={handleBedsSelect}
+          />
+        )}
+      </div>
+      <div className="relative">
+        <button
+          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          onClick={() => setShowBathsDropdown(!showBathsDropdown)}
+        >
+          <Image
+            src="/images/filters/bathroom, shower.png"
+            alt="Shower Icon"
+            height={25}
+            width={25}
+          />
+
+          <div className="flex flex-col items-start">
+            <div className="text-xs text-gray-400">
+              <p>Baths</p>
+            </div>
+            <div className="text-sm font-bold text-gray-800">
+              <p>{selectedBaths}</p>
+            </div>
+          </div>
+          <div>
+            <MdKeyboardArrowDown className="text-primary" />
+          </div>
+        </button>
+        {showBathsDropdown && (
+          <FilterDropdown
+            dropdownList={[
+              '1 Bath',
+              '2 Baths',
+              '3 Baths',
+              '4 Baths',
+              '5 Baths+',
+            ]}
+            onSelect={handleBathsSelect}
+          />
+        )}
+      </div>
     </div>
   );
 };
