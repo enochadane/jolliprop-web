@@ -5,42 +5,16 @@ import { IoNotificationsOutline } from 'react-icons/io5';
 import Searchbar from './Searchbar';
 import Filterbar from './Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
+import PrimaryButton from '../PrimaryButton';
 
 type HeaderProps = {
   loggedInUser: boolean;
 };
 
-const filterOptions = [
-  {
-    iconSrc: '/images/filters/house-icon.png',
-    iconAlt: 'House Icon',
-    label: 'Type',
-    value: 'House',
-  },
-  {
-    iconSrc: '/images/filters/price.png',
-    iconAlt: 'Budget Icon',
-    label: 'Budget',
-    value: '$1.4M',
-  },
-  {
-    iconSrc: '/images/filters/single-bed.png',
-    iconAlt: 'Apartment Icon',
-    label: 'Beds',
-    value: '5 Beds',
-  },
-  {
-    iconSrc: '/images/filters/bathroom, shower.png',
-    iconAlt: 'Apartment Icon',
-    label: 'Baths',
-    value: '2 Baths',
-  },
-];
-
 const Header = ({ loggedInUser }: HeaderProps) => {
   return (
-    <header className="flex justify-around items-center border-b py-5 font-mono">
-      <div className="hidden lg:block">
+    <header className="flex justify-around items-center border-b py-5">
+      <div className="hidden lg-xl:block">
         <Image
           src="/images/logo_with_name.png"
           alt="Jolliprop Logo"
@@ -48,7 +22,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
           height={80}
         />
       </div>
-      <div className="lg:hidden">
+      <div className="lg-xl:hidden">
         <Image
           src="/images/logo.png"
           alt="Jolliprop Logo"
@@ -60,7 +34,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
         <Searchbar searchText="" />
       </div>
       <div>
-        <Filterbar filterOptions={filterOptions} />
+        <Filterbar />
       </div>
       <div className="flex items-center">
         <Image
@@ -93,11 +67,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
             </div>
           </div>
         ) : (
-          <div>
-            <button className="text-white bg-black px-5 py-3 rounded-3xl">
-              Sign in
-            </button>
-          </div>
+          <PrimaryButton label="Sign in" onClick={() => {}} />
         )}
       </div>
     </header>
