@@ -7,7 +7,7 @@ type DropdownProps = {
 
 const FilterDropdown = ({ dropdownList, onSelect }: DropdownProps) => {
   return (
-    <div className="absolute bg-white border rounded-xl w-48 mt-2">
+    <div className="absolute bg-white border rounded-xl w-48 mt-2 z-10">
       {dropdownList.map((item, index) => (
         <p
           key={index}

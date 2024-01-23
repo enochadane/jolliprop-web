@@ -16,7 +16,7 @@ const Filterbar = (props: FilterbarProps) => {
   const [showBathsDropdown, setShowBathsDropdown] = useState(false);
 
   const [selectedType, setSelectedType] = useState('House');
-  const [selectedBudget, setSelectedBudget] = useState('$250K');
+  const [selectedBudget, setSelectedBudget] = useState('$250,000');
   const [selectedBeds, setSelectedBeds] = useState('5 Beds');
   const [selectedBaths, setSelectedBaths] = useState('2 Baths');
 
