@@ -26,14 +26,14 @@ const Filterbar = ({ filterOptions }: FilterbarProps) => {
           <Image
             src={option.iconSrc}
             alt={option.iconAlt}
-            className="mr-"
+            className=""
             height={25}
             width={25}
           />
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">{option.label}</div>
-            <div className="text-sm font-bold text-gray-800">
+            <div className="text-sm font-semibold text-gray-700">
               {option.value}
             </div>
           </div>

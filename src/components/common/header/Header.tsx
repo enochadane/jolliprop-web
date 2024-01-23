@@ -39,7 +39,7 @@ const filterOptions = [
 
 const Header = ({ loggedInUser }: HeaderProps) => {
   return (
-    <header className="flex justify-around items-center border-b py-5">
+    <header className="flex justify-around items-center border-b py-5 font-mono">
       <div className="hidden lg:block">
         <Image
           src="/images/logo_with_name.png"

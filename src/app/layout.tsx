@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`pb-10 ${inter.className}`}>
+      <body className={`pb-10 ${inter.style}`}>
         <Header loggedInUser={false} />
         {children}
         <Footer />
