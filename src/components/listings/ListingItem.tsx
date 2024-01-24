@@ -5,7 +5,7 @@ import { IListingItemProps } from '@/types/listings';
 
 const ListingItem = ({ listing, liked }: IListingItemProps) => {
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden w-[350px]">
+    <div className="bg-white rounded-lg shadow-md overflow-hidden w-[312px] h-[467px] mr-2">
       <div className="relative">
         <div
           className={`${
@@ -50,9 +50,9 @@ const ListingItem = ({ listing, liked }: IListingItemProps) => {
         <Image
           src="https://complego.com/jolli/images/listing-01.jpg"
           alt="Listing Image"
-          width={350}
-          height={350}
-          className="w-full h-auto max-w-[350px]"
+          width={35}
+          height={35}
+          className="h-[260px] w-[312px]"
         />
         <div className="flex justify-center absolute bottom-2 w-full">
           <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">

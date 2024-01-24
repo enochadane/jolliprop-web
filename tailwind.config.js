@@ -16,6 +16,7 @@ module.exports = {
       },
       screens: {
         'lg-xl': '1140px',
+        'xl-2xl': '1350px',
       },
     },
   },
