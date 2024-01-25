@@ -18,6 +18,9 @@ module.exports = {
         'lg-xl': '1140px',
         'xl-2xl': '1350px',
       },
+      fontFamily: {
+        sans: ['var(--font-inter)'],
+      },
     },
   },
   plugins: [],
