@@ -44,7 +44,7 @@ const Filterbar = (props: FilterbarProps) => {
     <div className="hidden lg:flex space-x-4">
       <div className="relative">
         <button
-          className="hidden xl:flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="hidden xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => setShowTypeDropdown(!showTypeDropdown)}
         >
           <Image
@@ -58,7 +58,7 @@ const Filterbar = (props: FilterbarProps) => {
             <div className="text-xs text-gray-400">
               <p>Type</p>
             </div>
-            <div className="text-sm font-bold text-gray-800">
+            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
               <p>{selectedType}</p>
             </div>
           </div>
@@ -81,7 +81,7 @@ const Filterbar = (props: FilterbarProps) => {
       </div>
       <div className="relative">
         <button
-          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => setShowBudgetDropdown(!showBudgetDropdown)}
         >
           <Image
@@ -95,7 +95,7 @@ const Filterbar = (props: FilterbarProps) => {
             <div className="text-xs text-gray-400">
               <p>Budget</p>
             </div>
-            <div className="text-sm font-bold text-gray-800">
+            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
               <p>{formatBudget(selectedBudget)}</p>
             </div>
           </div>
@@ -118,7 +118,7 @@ const Filterbar = (props: FilterbarProps) => {
       </div>
       <div className="relative">
         <button
-          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => setShowBedsDropdown(!showBedsDropdown)}
         >
           <Image
@@ -132,7 +132,7 @@ const Filterbar = (props: FilterbarProps) => {
             <div className="text-xs text-gray-400">
               <p>Beds</p>
             </div>
-            <div className="text-sm font-bold text-gray-800">
+            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
               <p>{selectedBeds}</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ const Filterbar = (props: FilterbarProps) => {
       </div>
       <div className="relative">
         <button
-          className="flex items-center rounded-full border px-3 space-x-2 py-1 text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => setShowBathsDropdown(!showBathsDropdown)}
         >
           <Image
@@ -163,7 +163,7 @@ const Filterbar = (props: FilterbarProps) => {
             <div className="text-xs text-gray-400">
               <p>Baths</p>
             </div>
-            <div className="text-sm font-bold text-gray-800">
+            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
               <p>{selectedBaths}</p>
             </div>
           </div>
