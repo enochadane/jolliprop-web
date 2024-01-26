@@ -10,24 +10,28 @@ const ListingItem = ({ listing, liked }: IListingItemProps) => {
         <div
           className={`${
             listing.liked ? 'bg-favoriteBg' : 'bg-black opacity-20'
-          } absolute top-3 right-3 w-10 h-10 rounded-full`}
+          } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
         ></div>
         {liked ? (
-          <Image
-            src="/images/listing/favorite-red.png"
-            alt="door icon"
-            width={32}
-            height={32}
-            className="absolute top-4 right-4"
-          />
+          <div className="absolute top-4 right-4">
+            <Image
+              src="/images/listing/favorite-red.png"
+              alt="door icon"
+              width={32}
+              height={32}
+              className="w-full h-auto"
+            />
+          </div>
         ) : (
-          <Image
-            src="/images/listing/favorite.png"
-            alt="door icon"
-            width={32}
-            height={32}
-            className="absolute top-4 right-4"
-          />
+          <div className="absolute top-4 right-4">
+            <Image
+              src="/images/listing/favorite.png"
+              alt="door icon"
+              width={32}
+              height={32}
+              className="w-full h-auto"
+            />
+          </div>
         )}
         {listing.openHouse && (
           <div className="flex absolute top-4 left-4 bg-white px-2 py-1.5 space-x-1 rounded">
