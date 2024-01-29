@@ -3,6 +3,7 @@ import ImageDetails from './ImageDetails';
 import Image from 'next/image';
 import PrimaryButton from '@/components/common/PrimaryButton';
 import OverviewCard from './OverviewCard';
+import FacilitiesCard from './FacilitiesCard';
 
 type Props = {};
 
@@ -145,10 +146,20 @@ const ListingDetails = (props: Props) => {
             </div>
 
             <div>
-              <h2 className="text-2xl">Overview</h2>
               <div>
-                <OverviewCard />
+                <h2 className="text-2xl font-semibold">Overview</h2>
+                <div>
+                  <OverviewCard />
+                </div>
               </div>
+
+              <div>
+                <h2 className="text-2xl font-semibold">Facilities</h2>
+                <div>
+                  <FacilitiesCard />
+                </div>
+              </div>
+              
             </div>
           </div>
         </div>
