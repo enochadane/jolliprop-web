@@ -6,9 +6,18 @@ import { IListingsListProps } from '@/types/listings';
 const SimilarHouses = ({ listings }: IListingsListProps) => {
   return (
     <div className="pt-10 space-y-8">
-      <div>
-        <h1 className="text-4xl font-bold">Similar House</h1>
-        <p className="text-gray-600 text-lg">We found similar house for you</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-4xl font-bold">Similar House</h1>
+          <p className="text-gray-600 text-lg">
+            We found similar house for you
+          </p>
+        </div>
+        <div>
+          <button className="text-blue-700 font-semibold bg-blue-100 px-5 py-3 rounded-full">
+            See All
+          </button>
+        </div>
       </div>
       <div className="w-full flex justify-start">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl-2xl:grid-cols-4 gap-x-4 gap-y-6">

@@ -1,11 +1,14 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
+import Map from './Map';
 
 type Props = {};
 
 const NeighborhoodCard = (props: Props) => {
   return (
-    <div className='py-5'>
+    <div className="py-5">
       <div className="flex space-x-5">
         <div className="border rounded-lg p-4 w-1/3">
           <div className="mb-3">
@@ -49,6 +52,16 @@ const NeighborhoodCard = (props: Props) => {
             <p className="text-xl font-medium">Yes</p>
           </div>
         </div>
+      </div>
+
+      <div className='py-5'>
+        <Image
+          src="/images/map.png"
+          alt="map image"
+          width={600}
+          height={300}
+          className="w-full h-auto"
+        />
       </div>
     </div>
   );
