@@ -9,8 +9,8 @@ type Props = {};
 const NeighborhoodCard = (props: Props) => {
   return (
     <div className="py-5">
-      <div className="flex space-x-5">
-        <div className="border rounded-lg p-4 w-1/3">
+      <div className="flex space-x-2 lg:space-x-5">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/headphone.png"
@@ -24,7 +24,7 @@ const NeighborhoodCard = (props: Props) => {
             <p className="text-xl font-medium">Low</p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 w-1/3">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/shoe.png"
@@ -38,7 +38,7 @@ const NeighborhoodCard = (props: Props) => {
             <p className="text-xl font-medium">Good</p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 w-1/3">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/pet.png"

@@ -6,8 +6,8 @@ type Props = {};
 const OverviewCard = (props: Props) => {
   return (
     <div className='py-5'>
-      <div className="flex space-x-5">
-        <div className="border rounded-lg p-4 w-1/4">
+      <div className="grid grid-cols-2 gap-5 lg:flex lg:space-x-5">
+        <div className="border rounded-lg p-4 lg:w-1/4">
           <div className="mb-3">
             <Image
               src="/images/listing/details/built_year.png"
@@ -21,7 +21,7 @@ const OverviewCard = (props: Props) => {
             <p className="text-xl font-medium">23 January 2018</p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 w-1/4">
+        <div className="border rounded-lg p-4 lg:w-1/4">
           <div className="mb-3">
             <Image
               src="/images/listing/details/house.png"
@@ -35,7 +35,7 @@ const OverviewCard = (props: Props) => {
             <p className="text-xl font-medium">Single Family</p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 w-1/4">
+        <div className="border rounded-lg p-4 lg:w-1/4">
           <div className="mb-3">
             <Image
               src="/images/listing/details/car.png"
@@ -49,7 +49,7 @@ const OverviewCard = (props: Props) => {
             <p className="text-xl font-medium">Single Garage</p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 w-1/4">
+        <div className="border rounded-lg p-4 lg:w-1/4">
           <div className="mb-3">
             <Image
               src="/images/listing/details/pet.png"

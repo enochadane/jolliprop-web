@@ -5,8 +5,8 @@ type Props = {};
 
 const ImageDetails = (props: Props) => {
   return (
-    <div className="flex items-center space-x-5">
-      <div className="w-2/3">
+    <div className="flex flex-col lg:flex-row items-center lg:space-x-5">
+      <div className="w-full lg:w-2/3">
         <Image
           src="https://complego.com/jolli/images/listing-01.jpg"
           alt="first image"
@@ -16,8 +16,8 @@ const ImageDetails = (props: Props) => {
         />
       </div>
 
-      <div className="flex flex-col space-y-3 w-1/3">
-        <div className="w-2/3">
+      <div className="flex lg:flex-col space-y-3 w-full lg:w-1/3">
+        <div className="2xl:w-2/3 hidden lg:flex">
           <Image
             src="https://complego.com/jolli/images/listing-01.jpg"
             alt="second image"
@@ -27,7 +27,7 @@ const ImageDetails = (props: Props) => {
           />
         </div>
 
-        <div className="flex space-x-3 w-2/3">
+        <div className="flex space-x-3 2xl:w-2/3">
           <div>
             <Image
               src="https://complego.com/jolli/images/listing-01.jpg"
@@ -48,7 +48,7 @@ const ImageDetails = (props: Props) => {
           </div>
         </div>
 
-        <div className="flex space-x-3 w-2/3">
+        <div className="flex space-x-3 2xl:w-2/3 ml-3 lg:ml-0">
           <div>
             <Image
               src="https://complego.com/jolli/images/listing-01.jpg"

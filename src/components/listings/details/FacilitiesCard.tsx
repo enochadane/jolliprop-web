@@ -5,8 +5,8 @@ type Props = {};
 const FacilitiesCard = (props: Props) => {
   return (
     <div className="border rounded-2xl my-5">
-      <div className="flex border-b">
-        <div className="space-y-4 w-1/2 py-5 pl-8">
+      <div className="flex flex-col lg:flex-row border-b">
+        <div className="space-y-4 lg:w-1/2 py-5 pl-8 border-b lg:border-none">
           <h2 className="text-lg font-medium">Bath & Bedrooms</h2>
           <div className="space-y-1">
             <p className="">
@@ -21,7 +21,7 @@ const FacilitiesCard = (props: Props) => {
           </div>
         </div>
         <div className="border-r"></div>
-        <div className="space-y-4 w-1/2 py-5 pl-8">
+        <div className="space-y-4 lg:w-1/2 py-5 pl-8">
           <h2 className="text-lg font-medium">Garage & Parking</h2>
           <div className="space-y-1">
             <p className="">
@@ -153,8 +153,8 @@ const FacilitiesCard = (props: Props) => {
         </div>
       </div>
 
-      <div className="flex border-b">
-        <div className="space-y-4 w-1/2 py-5 pl-8">
+      <div className="flex flex-col lg:flex-row border-b">
+        <div className="space-y-4 lg:w-1/2 py-5 pl-8 border-b lg:border-none">
           <h2 className="text-lg font-medium">Bath & Bedrooms</h2>
           <div className="space-y-1">
             <p className="">
@@ -185,8 +185,8 @@ const FacilitiesCard = (props: Props) => {
         </div>
       </div>
 
-      <div className="flex border-b">
-        <div className="space-y-4 w-1/2 py-5 pl-8">
+      <div className="flex flex-col lg:flex-row border-b">
+        <div className="space-y-4 lg:w-1/2 py-5 pl-8 border-b lg:border-none">
           <h2 className="text-lg font-medium">Bath & Bedrooms</h2>
           <div className="space-y-1">
             <p className="">
