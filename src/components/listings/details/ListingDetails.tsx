@@ -1,9 +1,14 @@
 import React from 'react';
-import ImageDetails from './ImageDetails';
 import Image from 'next/image';
+
+import ImageDetails from './ImageDetails';
 import PrimaryButton from '@/components/common/PrimaryButton';
 import OverviewCard from './OverviewCard';
 import FacilitiesCard from './FacilitiesCard';
+import NeighborhoodCard from './NeighborhoodCard';
+import PriceTaxHistoryCard from './PriceTaxHistoryCard';
+import SimilarHouses from './SimilarHouses';
+import { dummyListingData } from '@/utils/placeholder-data';
 
 type Props = {};
 
@@ -159,12 +164,27 @@ const ListingDetails = (props: Props) => {
                   <FacilitiesCard />
                 </div>
               </div>
-              
+
+              <div>
+                <h2 className="text-2xl font-semibold">Neighborhood</h2>
+                <div>
+                  <NeighborhoodCard />
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-2xl font-semibold">
+                  Price and Tax History
+                </h2>
+                <div>
+                  <PriceTaxHistoryCard />
+                </div>
+              </div>
             </div>
           </div>
         </div>
         <div className="flex justify-start w-1/3">
-          <div className="w-3/4 bg-white px-5 py-5 shadow-lg border rounded-xl">
+          <div className="w-2/3 bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px]">
             <div>
               <p className="text-lg font-semibold">More about this property</p>
               <p className="text-sm text-gray-500">
@@ -195,7 +215,7 @@ const ListingDetails = (props: Props) => {
                 />
                 <input
                   type="text"
-                  placeholder="Enter full name"
+                  placeholder="Enter email address"
                   className="bg-transparent focus:outline-none w-48 md:w-64"
                 />
               </div>
@@ -208,7 +228,7 @@ const ListingDetails = (props: Props) => {
                 />
                 <input
                   type="text"
-                  placeholder="Enter full name"
+                  placeholder="Enter phone number"
                   className="bg-transparent focus:outline-none w-48 md:w-64"
                 />
               </div>
@@ -230,6 +250,8 @@ const ListingDetails = (props: Props) => {
           </div>
         </div>
       </div>
+
+      <SimilarHouses listings={dummyListingData} />
     </div>
   );
 };

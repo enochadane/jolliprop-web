@@ -17,17 +17,17 @@ const ImageDetails = (props: Props) => {
       </div>
 
       <div className="flex flex-col space-y-3 w-1/3">
-        <div className="w-3/4">
+        <div className="w-2/3">
           <Image
             src="https://complego.com/jolli/images/listing-01.jpg"
             alt="second image"
             width={250}
             height={20}
-            className="w-[312px] h-[243px] rounded-lg"
+            className="w-full h-[243px] rounded-lg"
           />
         </div>
 
-        <div className="flex space-x-3 w-3/4">
+        <div className="flex space-x-3 w-2/3">
           <div>
             <Image
               src="https://complego.com/jolli/images/listing-01.jpg"
@@ -48,7 +48,7 @@ const ImageDetails = (props: Props) => {
           </div>
         </div>
 
-        <div className="flex space-x-3 w-3/4">
+        <div className="flex space-x-3 w-2/3">
           <div>
             <Image
               src="https://complego.com/jolli/images/listing-01.jpg"
