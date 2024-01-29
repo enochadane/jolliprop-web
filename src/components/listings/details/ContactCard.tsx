@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 
-import PrimaryButton from '@/components/common/PrimaryButton';
+import PrimaryButton from '../../../components/common/PrimaryButton';
 
 type Props = {};
 

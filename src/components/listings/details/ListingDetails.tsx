@@ -2,13 +2,12 @@ import React from 'react';
 import Image from 'next/image';
 
 import ImageDetails from './ImageDetails';
-import PrimaryButton from '@/components/common/PrimaryButton';
 import OverviewCard from './OverviewCard';
 import FacilitiesCard from './FacilitiesCard';
 import NeighborhoodCard from './NeighborhoodCard';
 import PriceTaxHistoryCard from './PriceTaxHistoryCard';
 import SimilarHouses from './SimilarHouses';
-import { dummyListingData } from '@/utils/placeholder-data';
+import { dummyListingData } from '../../../utils/placeholder-data';
 import ContactCard from './ContactCard';
 import ListingInfo from './ListingInfo';
 
