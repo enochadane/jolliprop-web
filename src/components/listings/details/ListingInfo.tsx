@@ -1,11 +1,11 @@
-import React from 'react'
+import React from 'react';
 import Image from 'next/image';
 
-type Props = {}
+type Props = {};
 
 const ListingInfo = (props: Props) => {
   return (
-    <div>
+    <div className="space-y-5">
       <div className="flex justify-between items-center w-full">
         <div className="space-y-4">
           <div className="flex space-x-4">
@@ -78,8 +78,8 @@ const ListingInfo = (props: Props) => {
           </div>
         </div>
 
-        <div className="flex lg:flex-col justify-between items-end">
-          <p className="hidden lg:flex">Posted 2 hours ago</p>
+        <div className="flex lg:flex-col justify-between items-end space-y-1">
+          <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
 
           <div>
             <p className="text-3xl font-bold lg:hidden">$688,000</p>
@@ -101,6 +101,14 @@ const ListingInfo = (props: Props) => {
                 alt="shower icon"
                 width={24}
                 height={24}
+                className="hidden lg-xl:flex"
+              />
+              <Image
+                src="/images/listing/details/favorite-outline.png"
+                alt="shower icon"
+                width={24}
+                height={24}
+                className="lg-xl:hidden"
               />
               <p className="text-lg hidden lg-xl:flex">Add to Favorites</p>
             </button>
@@ -109,6 +117,6 @@ const ListingInfo = (props: Props) => {
       </div>
     </div>
   );
-}
+};
 
-export default ListingInfo
+export default ListingInfo;
