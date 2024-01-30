@@ -6,12 +6,7 @@ const { RetsRepository } = require('@/repositories/RetsRepository');
 
 const handler = async (req) => {
 
-  let queryVars;
-  if (!req.query) {  
-    queryVars = Object.fromEntries(req.nextUrl.searchParams);
-  } else {
-    queryVars = req.query;
-  }
+  let queryVars = (req.query) ? req.query: Object.fromEntries(req.nextUrl.searchParams);
 
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings(queryVars);
