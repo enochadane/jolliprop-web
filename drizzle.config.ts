@@ -5,6 +5,6 @@ export default {
   out: "./drizzle",
   driver: 'pg',
   dbCredentials: {
-    connectionString: 'postgresql://wocketships:Axw9Hp4nICkZ@ep-tight-scene-a5k5hdz7.us-east-2.aws.neon.tech/jolliprop?sslmode=require',
+    connectionString: process.env.NEON_URL as string,
   }  
 } satisfies Config;

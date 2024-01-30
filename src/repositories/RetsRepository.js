@@ -1,6 +1,11 @@
 const {RetsData} = require('../schemas/retsdata');
 const { eq, desc, isNull, inArray, and} = require('drizzle-orm');
-const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3')
+const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
+const { neon } = require('@neondatabase/serverless');
+const { RetsData: schema } = require('@/schemas/retsdata');
+const { drizzle } = require('drizzle-orm/neon-http');
+
+const sql = neon(process.env.NEON_URL);
 
 const s3Bucket = new S3Client({ region: 'us-west-2', credentials: {
   accessKeyId: process.env.S3_ACCESS_KEY_ID,
@@ -8,14 +13,12 @@ const s3Bucket = new S3Client({ region: 'us-west-2', credentials: {
 } })
 
 
-class RetsService {
-  constructor(db) {
-    this.db = db;
+class RetsRepository {
+  constructor() {
+    this.db = drizzle(sql, {schema});
   }
   
   findRetsDataByMLNum = async (mlNum) => {
-    console.log('Find');
-    console.log(mlNum);
     const result = await this.db.select().from(RetsData).where(eq(RetsData.ml_num, mlNum));
     if (result.length > 0) {
       return result[0];
@@ -25,11 +28,11 @@ class RetsService {
   }
 
   addRetsData = async (retsData) => {
-    const insRes = await this.db.insert(RetsData).values(retsData);
+    await this.db.insert(RetsData).values(retsData);
   }
 
   updateRetsData = async (retsData) => {
-    const updRes = await this.db.update(RetsData).set(retsData).where(eq(RetsData.uuid, retsData.uuid));
+    await this.db.update(RetsData).set(retsData).where(eq(RetsData.uuid, retsData.uuid));
   }
 
   getPhotolessRecords = async (limit) => {
@@ -38,15 +41,19 @@ class RetsService {
   }
 
   setPhotosFetched = async (mlnums) => {
-    const updRes = await this.db.update(RetsData).set({"photosFetchedOn": new Date()}).where(inArray(RetsData.ml_num, mlnums));
+    await this.db.update(RetsData).set({"photosFetchedOn": new Date()}).where(inArray(RetsData.ml_num, mlnums));
   }
 
   getListings = async (searchCriteria, limit = 27) => {
-    const tableWhere = []
+    const tableWhere = [];
+    const mappedFieldNames = {"city": "municipality"};
     Object.keys(searchCriteria).forEach((srchFld) => {
-      tableWhere.push(eq(RetsData[srchFld], searchCriteria[srchFld]));
+      if (mappedFieldNames[srchFld]) {
+        tableWhere.push(eq(RetsData[mappedFieldNames[srchFld]], searchCriteria[srchFld]));
+      } else if (RetsData[srchFld]) {
+        tableWhere.push(eq(RetsData[srchFld], searchCriteria[srchFld]));
+      }
     })
-    console.log(tableWhere);
     const result = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).orderBy(desc(RetsData.createdAt));
     
     return result;
@@ -62,10 +69,9 @@ class RetsService {
     const photoUrls = response.Contents.map((file) => {
       return file.Key;
     });
-    //console.log(response);
     return photoUrls;
   }
 
 }
 
-exports.RetsService = RetsService;
+exports.RetsRepository = RetsRepository;
