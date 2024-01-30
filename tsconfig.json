@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es2017",
+    "target": "ES2021",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -23,6 +23,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/repositories/RetsRepository.js", "src/schemas/retsdata.js", "src/app/api/listing/[mlnum]/route.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/repositories/RetsRepository.js", "src/schemas/retsdata.js", "src/app/api/listing/[mlnum]/route.ts", "src/app/api/search/route.js", "src/app/api/listing/[mlnum]/route.test.js"],
   "exclude": ["node_modules"]
 }

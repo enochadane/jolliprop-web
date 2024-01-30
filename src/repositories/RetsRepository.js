@@ -5,6 +5,10 @@ const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
 const { drizzle } = require('drizzle-orm/neon-http');
 
+require('dotenv').config({
+  path: '.env.local'
+});
+
 const sql = neon(process.env.NEON_URL);
 
 const s3Bucket = new S3Client({ region: 'us-west-2', credentials: {
@@ -44,9 +48,10 @@ class RetsRepository {
     await this.db.update(RetsData).set({"photosFetchedOn": new Date()}).where(inArray(RetsData.ml_num, mlnums));
   }
 
-  getListings = async (searchCriteria, limit = 27) => {
+  getListings = async (searchCriteria) => {
     const tableWhere = [];
     const mappedFieldNames = {"city": "municipality"};
+    const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     Object.keys(searchCriteria).forEach((srchFld) => {
       if (mappedFieldNames[srchFld]) {
         tableWhere.push(eq(RetsData[mappedFieldNames[srchFld]], searchCriteria[srchFld]));
