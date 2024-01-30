@@ -1,0 +1,114 @@
+import React from 'react'
+import Image from 'next/image';
+
+type Props = {}
+
+const ListingInfo = (props: Props) => {
+  return (
+    <div>
+      <div className="flex justify-between items-center w-full">
+        <div className="space-y-4">
+          <div className="flex space-x-4">
+            <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
+              <Image
+                src="/images/listing/$.png"
+                alt="shower icon"
+                width={16}
+                height={16}
+              />
+              <p className="text-secondary tracking-tighter font-semibold">
+                For Sale
+              </p>
+            </div>
+            <div className="flex bg-blue-100 px-2 py-1.5 space-x-1 rounded">
+              <Image
+                src="/images/listing/door.png"
+                alt="door icon"
+                width={20}
+                height={20}
+              />
+              <p className="font-semibold text-sm text-secondary">Open House</p>
+            </div>
+          </div>
+
+          <div>
+            <p className="text-2xl font-semibold">4302-33 Lombard Street</p>
+            <p className="text-lg">4302-33 Lombard Street, Toronto, ON</p>
+          </div>
+        </div>
+        <div>
+          <p className="text-3xl font-bold hidden lg:flex">$688,000</p>
+        </div>
+      </div>
+
+      <div className="flex flex-col lg:flex-row justify-between">
+        <div className="space-y-4">
+          <div className="flex items-center justify-start space-x-5">
+            <div className="flex space-x-2">
+              <Image
+                src="/images/listing/bed.png"
+                alt="bed icon"
+                width={20}
+                height={20}
+              />
+              <span className="font-medium text-[16px]">3+1 Bed</span>
+            </div>
+            <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
+            <div className="flex space-x-2">
+              <Image
+                src="/images/listing/shower.png"
+                alt="shower icon"
+                width={20}
+                height={20}
+              />
+              <span className="font-medium text-[16px]">2 Bath</span>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <Image
+              src="/images/listing/details/resize-square-black.png"
+              alt="shower icon"
+              width={20}
+              height={20}
+            />
+            <span className="text-[16px]">
+              1100-1500ft<sup>2</sup>
+            </span>
+          </div>
+        </div>
+
+        <div className="flex lg:flex-col justify-between items-end">
+          <p className="hidden lg:flex">Posted 2 hours ago</p>
+
+          <div>
+            <p className="text-3xl font-bold lg:hidden">$688,000</p>
+          </div>
+
+          <div className="flex space-x-2">
+            <button className="flex items-center space-x-2 border px-5 py-2 rounded-full">
+              <Image
+                src="/images/listing/details/share.png"
+                alt="shower icon"
+                width={24}
+                height={24}
+              />
+              <p className="text-lg hidden lg-xl:flex">Share</p>
+            </button>
+            <button className="flex items-center space-x-2 border px-5 py-2 rounded-full">
+              <Image
+                src="/images/listing/details/favorite-red-outline.png"
+                alt="shower icon"
+                width={24}
+                height={24}
+              />
+              <p className="text-lg hidden lg-xl:flex">Add to Favorites</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ListingInfo

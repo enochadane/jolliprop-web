@@ -7,7 +7,8 @@ module.exports = {
         primary: '#3C85CB',
         secondary: '#3479B9',
         footer: '#C7DEF4',
-        favoriteBg: '#FFE8E8',
+        'favorite-bg': '#FFE8E8',
+        'input-bg': '#F5F5F5',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
