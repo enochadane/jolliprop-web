@@ -9,7 +9,7 @@ const ListingItem = ({ listing, liked }: IListingItemProps) => {
       <div className="relative">
         <div
           className={`${
-            listing.liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
+            liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
           } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
         ></div>
         {liked ? (
