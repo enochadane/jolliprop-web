@@ -1,9 +1,22 @@
 import React from 'react';
 import Image from 'next/image';
+import { formatAddress } from '@/utils/formatAddress';
+import { formatPrice } from '@/utils/formatBudget';
 
-type Props = {};
+type ListingInfoProps = {
+  listingInfo: {
+    address?: string;
+    county?: string;
+    area?: string;
+    bedrooms?: number;
+    additionalBedrooms?: number;
+    bathrooms?: number;
+    squareFeet?: string;
+    price?: number;
+  };
+};
 
-const ListingInfo = (props: Props) => {
+const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
   return (
     <div className="space-y-5">
       <div className="flex justify-between items-center w-full">
@@ -32,12 +45,20 @@ const ListingInfo = (props: Props) => {
           </div>
 
           <div>
-            <p className="text-2xl font-semibold">4302-33 Lombard Street</p>
-            <p className="text-lg">4302-33 Lombard Street, Toronto, ON</p>
+            <p className="text-2xl font-semibold">{listingInfo.address}</p>
+            <p className="text-lg">
+              {formatAddress(
+                listingInfo.address,
+                listingInfo.area,
+                listingInfo.county
+              )}
+            </p>
           </div>
         </div>
         <div>
-          <p className="text-3xl font-bold hidden lg:flex">$688,000</p>
+          <p className="text-3xl font-bold hidden lg:flex">
+            {formatPrice(listingInfo.price)}
+          </p>
         </div>
       </div>
 
@@ -51,7 +72,14 @@ const ListingInfo = (props: Props) => {
                 width={20}
                 height={20}
               />
-              <span className="font-medium text-[16px]">3+1 Bed</span>
+              <span className="font-medium text-[16px]">
+                {`${listingInfo.bedrooms} ${
+                  listingInfo.additionalBedrooms
+                    ? `+ ${listingInfo.additionalBedrooms} `
+                    : ''
+                }`}
+                Bed
+              </span>
             </div>
             <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
             <div className="flex space-x-2">
@@ -61,28 +89,35 @@ const ListingInfo = (props: Props) => {
                 width={20}
                 height={20}
               />
-              <span className="font-medium text-[16px]">2 Bath</span>
+              <span className="font-medium text-[16px]">
+                {listingInfo.bathrooms} Bath
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            <Image
-              src="/images/listing/details/resize-square-black.png"
-              alt="shower icon"
-              width={20}
-              height={20}
-            />
-            <span className="text-[16px]">
-              1100-1500ft<sup>2</sup>
-            </span>
-          </div>
+          {listingInfo.squareFeet && (
+            <div className="flex items-center space-x-2">
+              <Image
+                src="/images/listing/details/resize-square-black.png"
+                alt="shower icon"
+                width={20}
+                height={20}
+              />
+              <span className="text-[16px]">
+                {listingInfo.squareFeet}
+                <sup>2</sup>
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex lg:flex-col justify-between items-end space-y-1">
           <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
 
           <div>
-            <p className="text-3xl font-bold lg:hidden">$688,000</p>
+            <p className="text-3xl font-bold lg:hidden">
+              {formatPrice(listingInfo.price)}
+            </p>
           </div>
 
           <div className="flex space-x-2">

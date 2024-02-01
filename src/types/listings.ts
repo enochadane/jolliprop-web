@@ -1,32 +1,48 @@
 export interface IListing {
-  [key: string]: any;
   uuid: string;
-  lp_dol: number;
-  addr: string;
-  municipality: string;
-  br: number;
-  bath_tot: number;
-  RetsDataRoom: {
-    rms: number;
+  totalParkingSpaces: string;
+  hasLink: string;
+  realtor: string;
+  heatingSystem: string;
+  laundryLevel: string;
+  legalDescription: string;
+  levels: {
+    level1: string;
+    level2: string;
+    level3: string;
+    level4: string;
+    level5: string;
+    level6: string;
+    level7: string;
+    level8: string;
+    level9: string;
+    level10: string;
+    level11: string;
+    level12: string;
   };
-  sqft: string;
-  ad_text: string;
-  extras: string;
-  photos: IPhoto[];
-  openHouse: boolean;
-  tag: string;
+  lotSizeCode: string;
+  price: number;
+  mlsNumber: string;
+  additionalText: string;
+  address: string;
+  saleOrRent: string;
+  squareFeet: string;
+  street: string;
+  bedrooms: number;
+  additionalBedrooms: number;
+  bathrooms: number;
+  municipalityDistrict: string;
+  municipality: string;
+  picturesUpdated: string;
+  insuranceBuilding: string | null;
+  municipalityCode: string;
+  sharePercentage: string | null;
+  area: string;
+  county: string;
+  rooms: number;
+  additionalRooms: number;
+  photos: string[];
   createdAt: string;
-  timestamp_sql: string;
-}
-
-export interface IPhoto {
-  Key: string;
-  LastModified: string;
-  ETag: string;
-  CheckSumAlgorithm: [];
-  Size: number;
-  StorageClass: String;
-  url: string;
 }
 
 export interface IListingsListProps {
