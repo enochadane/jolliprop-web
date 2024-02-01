@@ -8,3 +8,16 @@ export const formatBudget = (budget: string) => {
 
   return `$${numericBudget}`;
 };
+
+export const formatPrice = (price?: number | string) => {
+  price = Number(price);
+
+  if (isNaN(price)) {
+    return 'Invalid price';
+  }
+
+  let formattedPrice = price.toFixed().replace(/\d(?=(\d{3})+$)/g, '$&,');
+  formattedPrice = '$' + formattedPrice;
+
+  return formattedPrice;
+};
