@@ -1,20 +1,17 @@
-import { NextResponse } from "next/server";
+/**
+ * @jest-environment node
+ */
+const { NextResponse } = require("next/server");
+const { RetsRepository } = require('@/repositories/RetsRepository');
 
-const { RetsService } = require('../../../lib/RetsService');
-const { neon } = require('@neondatabase/serverless');
-const { RetsData: schema } = require('../../../schemas/retsdata');
-const { drizzle } = require('drizzle-orm/neon-http');
+const handler = async (req) => {
 
-const sql = neon(process.env.NEON_URL);
-const db = drizzle(sql, {schema});
-const retsDB = new RetsService(db);
+  let queryVars = (req.query) ? req.query: Object.fromEntries(req.nextUrl.searchParams);
 
-// To handle a GET request to /api
-export async function GET(request) {
-  const city = request.nextUrl.searchParams.get('city');
-  const limit = request.nextUrl.searchParams.get('limit');
-  const results = await retsDB.getListings({"municipality": city}, limit);
-  const processedResults = await Promise.all(results.map(async listing => {
+  const retsDB = new RetsRepository();
+  const results = await retsDB.getListings(queryVars);
+
+  const processedResults = await Promise.all(results.map(async (listing) => {
     const photos = await retsDB.getPhotos(listing.ml_num);
     return {
         ...listing,
@@ -23,3 +20,5 @@ export async function GET(request) {
   }));
   return NextResponse.json({ listings: processedResults }, { status: 200 });
 }
+
+exports.GET = handler;
