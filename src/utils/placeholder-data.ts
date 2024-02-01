@@ -25,7 +25,7 @@ export const dummyListings = [
     price: 799000,
     mlsNumber: 'W8026090',
     additionalText:
-      "INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON'T LOOK ANY FURTHER***",
+      'INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON\'T LOOK ANY FURTHER***',
     address: '91 Autumn Glen Circ',
     saleOrRent: 'Sale',
     squareFeet: '1500-2000',
@@ -72,7 +72,7 @@ export const dummyListings = [
     price: 799000,
     mlsNumber: 'W8026092',
     additionalText:
-      "INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON'T LOOK ANY FURTHER***",
+      'INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON\'T LOOK ANY FURTHER***',
     address: '91 Autumn Glen Circ',
     saleOrRent: 'Sale',
     squareFeet: '1500-2000',
@@ -119,7 +119,7 @@ export const dummyListings = [
     price: 799000,
     mlsNumber: 'W8026093',
     additionalText:
-      "INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON'T LOOK ANY FURTHER***",
+      'INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON\'T LOOK ANY FURTHER***',
     address: '91 Autumn Glen Circ',
     saleOrRent: 'Sale',
     squareFeet: '1500-2000',
@@ -166,7 +166,7 @@ export const dummyListings = [
     price: 799000,
     mlsNumber: 'W8026094',
     additionalText:
-      "INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON'T LOOK ANY FURTHER***",
+      'INVESTOR ALERT*** LOCATION! LOCATION! LOCATION! Welcome To 91 Autumn Glen Circle This Is A Detached 5+2 Bedroom & 2+1 Bathroom Home. The Property Is In Close Proximity To Humber College, Etobicoke Hospital, Toronto Pearson International Airport, Woodbine Racetrack, & Highway 427. Virtually De-Cluttered. DON\'T LOOK ANY FURTHER***',
     address: '91 Autumn Glen Circ',
     saleOrRent: 'Sale',
     squareFeet: '1500-2000',
