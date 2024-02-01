@@ -1,11 +1,10 @@
-import { NextApiRequest } from "next";
 import { NextResponse } from "next/server";
 
 const { RetsRepository } = require('@/repositories/RetsRepository');
 
 
 // To handle a GET request to /api
-const GET = async (req: NextApiRequest, { params }: { params: { mlnum: string } }) => {
+export const GET = async (req: Request, { params }: { params: { mlnum: string } }) => {
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings({"ml_num": params.mlnum}, 1);
   const processedResults = await Promise.all(results.map(async (listing: any) => {
@@ -17,5 +16,3 @@ const GET = async (req: NextApiRequest, { params }: { params: { mlnum: string } 
   }));
   return NextResponse.json({ listing: processedResults[0] }, { status: 200 });
 }
-
-exports.GET = GET;
