@@ -1,8 +1,6 @@
 import React from 'react';
 
-type PoliciesProps = {};
-
-const Policies = (props: PoliciesProps) => {
+const Policies = () => {
   return (
     <div className="space-y-8 lg:space-y-0">
       <div className="border-t mx-10 lg:hidden"></div>

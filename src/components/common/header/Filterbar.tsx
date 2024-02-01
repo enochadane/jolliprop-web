@@ -7,9 +7,7 @@ import { MdKeyboardArrowDown } from 'react-icons/md';
 import FilterDropdown from './FilterDropdown';
 import { formatBudget } from '../../../utils/formatBudget';
 
-type FilterbarProps = {};
-
-const Filterbar = (props: FilterbarProps) => {
+const Filterbar = () => {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [showBudgetDropdown, setShowBudgetDropdown] = useState(false);
   const [showBedsDropdown, setShowBedsDropdown] = useState(false);

@@ -67,9 +67,7 @@ const OverviewCard = ({ additionalText }: OverviewCardProps) => {
         </div>
       </div>
       <div className="space-y-5 py-5">
-        <p>
-          {additionalText}
-        </p>
+        <p>{additionalText}</p>
       </div>
     </div>
   );

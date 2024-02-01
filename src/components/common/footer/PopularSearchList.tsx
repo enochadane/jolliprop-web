@@ -1,7 +1,5 @@
 import React from 'react';
 
-type PopularSearchListProps = {};
-
 const popularSearch = [
   'Ontario Real Estate',
   'Toronto Houses',
@@ -41,7 +39,7 @@ const nearbyCities = [
   'Brampton Real Estate',
 ];
 
-const PopularSearchList = (props: PopularSearchListProps) => {
+const PopularSearchList = () => {
   return (
     <div className="mx-16">
       <div className="py-10">
@@ -52,24 +50,30 @@ const PopularSearchList = (props: PopularSearchListProps) => {
           <h3 className="text-xl font-semibold text-gray-700 mb-5">
             Popular Search
           </h3>
-          {popularSearch.map((searchText: string, i) => (
-            <p className="py-1">{searchText}</p>
+          {popularSearch.map((searchText: string) => (
+            <p key={searchText} className="py-1">
+              {searchText}
+            </p>
           ))}
         </div>
         <div>
           <h3 className="text-xl font-semibold text-gray-700 mb-5">
             Popular Cities
           </h3>
-          {popularCities.map((city: string, i) => (
-            <p className="py-1">{city}</p>
+          {popularCities.map((city: string) => (
+            <p key={city} className="py-1">
+              {city}
+            </p>
           ))}
         </div>
         <div>
           <h3 className="text-xl font-semibold text-gray-700 mb-5">
             Nearby Cities
           </h3>
-          {nearbyCities.map((city: string, i) => (
-            <p className="py-1">{city}</p>
+          {nearbyCities.map((city: string) => (
+            <p key={city} className="py-1">
+              {city}
+            </p>
           ))}
         </div>
       </div>

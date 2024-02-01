@@ -63,28 +63,26 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               <p className="font-semibold text-sm text-secondary">Open House</p>
             </div>
           )}
-          <div
-            className={`absolute font-semibold text-sm top-4 text-gray-500 bg-white px-2 py-1.5 rounded ${
-              true ? 'left-36' : 'left-4'
-            }`}
-          >
+          <div className="absolute font-semibold text-sm top-4 text-gray-500 bg-white px-2 py-1.5 rounded left-36">
             {calculateRelativeTime(listing.createdAt)}
           </div>
-          <div className=''>
-            <Image
-              src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing.photos[0]}`}
-              alt="Listing Image"
-              width={312}
-              height={260}
-              className="w-full h-auto"
-            />
+          <div className="">
+            {listing?.photos && listing.photos?.length > 0 && (
+              <Image
+                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing?.photos[0]}`}
+                alt="Listing Image"
+                width={312}
+                height={260}
+                className="w-full h-auto"
+              />
+            )}
           </div>
           <div className="flex justify-center absolute bottom-2 w-full">
             <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
               <p className="font-semibold text-white opacity-100">
                 <span>1</span>
                 <span className="mx-1">of</span>
-                <span>{listing.photos.length}</span>
+                <span>{listing?.photos?.length}</span>
               </p>
             </div>
           </div>

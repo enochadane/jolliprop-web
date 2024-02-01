@@ -10,7 +10,7 @@ import FacilitiesCard from './FacilitiesCard';
 import NeighborhoodCard from './NeighborhoodCard';
 import PriceTaxHistoryCard from './PriceTaxHistoryCard';
 import SimilarHouses from './SimilarHouses';
-import { dummyListingData } from '../../../utils/placeholder-data';
+import { dummyListings } from '../../../utils/placeholder-data';
 import ContactCard from './ContactCard';
 import ListingInfo from './ListingInfo';
 import { IListing } from '@/types/listings';
@@ -125,7 +125,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
         </div>
       </div>
 
-      <SimilarHouses listings={dummyListingData} />
+      <SimilarHouses listings={dummyListings} />
     </div>
   );
 };

@@ -1,24 +1,25 @@
 /**
  * @jest-environment node
  */
-const { NextResponse } = require("next/server");
+const { NextResponse } = require('next/server');
 const { RetsRepository } = require('@/repositories/RetsRepository');
 
-const GET = async (req) => {
-
-  let queryVars = (req.query) ? req.query: Object.fromEntries(req.nextUrl.searchParams);
+export const GET = async (req) => {
+  let queryVars = req.query
+    ? req.query
+    : Object.fromEntries(req.nextUrl.searchParams);
 
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings(queryVars);
 
-  const processedResults = await Promise.all(results.map(async (listing) => {
-    const photos = await retsDB.getPhotos(listing.ml_num);
-    return {
+  const processedResults = await Promise.all(
+    results.map(async (listing) => {
+      const photos = await retsDB.getPhotos(listing.ml_num);
+      return {
         ...listing,
-        photos: photos
-    }
-  }));
+        photos: photos,
+      };
+    })
+  );
   return NextResponse.json({ listings: processedResults }, { status: 200 });
-}
-
-exports.GET = GET;
+};
