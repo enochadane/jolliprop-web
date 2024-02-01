@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { IListingItemProps } from '@/types/listings';
 import { formatPrice } from '@/utils/formatBudget';
 import { formatAddress } from '@/utils/formatAddress';
 import { calculateRelativeTime } from '@/utils/calculateRelativeTime';
-import Link from 'next/link';
 
 const ListingItem = ({ listing }: IListingItemProps) => {
   const [liked, setLiked] = useState(false);
@@ -70,13 +70,15 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           >
             {calculateRelativeTime(listing.createdAt)}
           </div>
-          <Image
-            src="https://complego.com/jolli/images/listing-01.jpg"
-            alt="Listing Image"
-            width={35}
-            height={35}
-            className="h-[260px] w-[312px]"
-          />
+          <div className=''>
+            <Image
+              src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing.photos[0]}`}
+              alt="Listing Image"
+              width={312}
+              height={260}
+              className="w-full h-auto"
+            />
+          </div>
           <div className="flex justify-center absolute bottom-2 w-full">
             <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
               <p className="font-semibold text-white opacity-100">

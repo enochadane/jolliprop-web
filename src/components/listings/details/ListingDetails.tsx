@@ -57,7 +57,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
         )}
       </div>
 
-      <ImageDetails />
+      <ImageDetails photos={listing?.photos} />
 
       <div className="flex space-x-5">
         <div className="w-full lg-xl:w-2/3 space-y-5">

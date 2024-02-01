@@ -12,7 +12,7 @@ const PropertiesPage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('/api/search?city=Toronto&limit=20');
+        const response = await fetch('/api/search?city=Toronto&limit=50');
         const data = await response.json();
 
         setListings(mapListings(data.listings));
