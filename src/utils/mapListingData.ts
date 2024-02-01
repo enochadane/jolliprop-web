@@ -33,6 +33,7 @@ export const mapListingData = (data: any): IListing => {
     street: data.st,
     bedrooms: data.br,
     additionalBedrooms: data.br_plus,
+    bathrooms: data.bath_tot,
     municipalityDistrict: data.municipality_district,
     municipality: data.municipality,
     picturesUpdated: data.pix_updt,
@@ -40,8 +41,10 @@ export const mapListingData = (data: any): IListing => {
     municipalityCode: data.municipality_code,
     sharePercentage: data.share_perc,
     area: data.area,
+    county: data.county,
     rooms: data.rms,
     additionalRooms: data.rooms_plus,
     photos: data.photos,
+    createdAt: data.createdAt,
   };
 };
