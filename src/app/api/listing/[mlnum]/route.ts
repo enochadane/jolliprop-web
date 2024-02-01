@@ -5,7 +5,7 @@ const { RetsRepository } = require('@/repositories/RetsRepository');
 
 
 // To handle a GET request to /api
-const handler = async (req: NextApiRequest, { params }: { params: { mlnum: string } }) => {
+const GET = async (req: NextApiRequest, { params }: { params: { mlnum: string } }) => {
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings({"ml_num": params.mlnum}, 1);
   const processedResults = await Promise.all(results.map(async (listing: any) => {
@@ -18,4 +18,4 @@ const handler = async (req: NextApiRequest, { params }: { params: { mlnum: strin
   return NextResponse.json({ listing: processedResults[0] }, { status: 200 });
 }
 
-exports.GET = handler;
+exports.GET = GET;

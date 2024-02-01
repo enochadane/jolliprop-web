@@ -4,7 +4,7 @@
 const { NextResponse } = require("next/server");
 const { RetsRepository } = require('@/repositories/RetsRepository');
 
-const handler = async (req) => {
+const GET = async (req) => {
 
   let queryVars = (req.query) ? req.query: Object.fromEntries(req.nextUrl.searchParams);
 
@@ -21,4 +21,4 @@ const handler = async (req) => {
   return NextResponse.json({ listings: processedResults }, { status: 200 });
 }
 
-exports.GET = handler;
+exports.GET = GET;
