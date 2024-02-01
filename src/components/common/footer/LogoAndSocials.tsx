@@ -1,13 +1,11 @@
 import React from 'react';
 import Image from 'next/image';
 
-type LogoAndSocialsProps = {};
-
 const buyHouseList = ['Sell a house', 'Sell to rent', 'How it works?'];
 const rentHouseList = ['House for rent', 'Apartment for rent', 'How it works?'];
 const companyList = ['About us', 'Careers', 'Blog'];
 
-const LogoAndSocials = (props: LogoAndSocialsProps) => {
+const LogoAndSocials = () => {
   return (
     <div className="flex flex-col lg:flex-row py-16 px-10 space-y-10 lg:space-y-0">
       <div className="space-y-3">
@@ -58,13 +56,17 @@ const LogoAndSocials = (props: LogoAndSocialsProps) => {
           <div className="space-y-3">
             <h3 className="font-semibold">Buy House</h3>
             {buyHouseList.map((list: string) => (
-              <p className="text-gray-700">{list}</p>
+              <p key={list} className="text-gray-700">
+                {list}
+              </p>
             ))}
           </div>
           <div className="space-y-3">
             <h3 className="font-semibold">Rent House</h3>
             {rentHouseList.map((list: string) => (
-              <p className="text-gray-700">{list}</p>
+              <p key={list} className="text-gray-700">
+                {list}
+              </p>
             ))}
           </div>
         </div>
@@ -72,13 +74,17 @@ const LogoAndSocials = (props: LogoAndSocialsProps) => {
           <div className="space-y-3">
             <h3 className="font-semibold">Sell House</h3>
             {buyHouseList.map((list: string) => (
-              <p className="text-gray-700">{list}</p>
+              <p key={list} className="text-gray-700">
+                {list}
+              </p>
             ))}
           </div>
           <div className="space-y-3">
             <h3 className="font-semibold">Company</h3>
             {companyList.map((list: string) => (
-              <p className="text-gray-700">{list}</p>
+              <p key={list} className="text-gray-700">
+                {list}
+              </p>
             ))}
           </div>
         </div>

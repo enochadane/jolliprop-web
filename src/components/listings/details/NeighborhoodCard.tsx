@@ -3,9 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 
-type Props = {};
-
-const NeighborhoodCard = (props: Props) => {
+const NeighborhoodCard = () => {
   return (
     <div className="py-5">
       <div className="flex space-x-2 lg:space-x-5">
@@ -53,7 +51,7 @@ const NeighborhoodCard = (props: Props) => {
         </div>
       </div>
 
-      <div className='py-5'>
+      <div className="py-5">
         <Image
           src="/images/map.png"
           alt="map image"

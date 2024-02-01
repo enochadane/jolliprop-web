@@ -1,82 +1,104 @@
-const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and} = require('drizzle-orm');
+const { RetsData } = require('../schemas/retsdata');
+const { eq, desc, isNull, inArray, and } = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
 const { drizzle } = require('drizzle-orm/neon-http');
 
 require('dotenv').config({
-  path: '.env.local'
+  path: '.env.local',
 });
 
 const sql = neon(process.env.NEON_URL);
 
-const s3Bucket = new S3Client({ region: 'us-west-2', credentials: {
-  accessKeyId: process.env.S3_ACCESS_KEY_ID,
-  secretAccessKey: process.env.S3_SECRET_ACCESS_KEY
-} })
-
+const s3Bucket = new S3Client({
+  region: 'us-west-2',
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID,
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+  },
+});
 
 class RetsRepository {
   constructor() {
-    this.db = drizzle(sql, {schema});
+    this.db = drizzle(sql, { schema });
   }
-  
+
   findRetsDataByMLNum = async (mlNum) => {
-    const result = await this.db.select().from(RetsData).where(eq(RetsData.ml_num, mlNum));
+    const result = await this.db
+      .select()
+      .from(RetsData)
+      .where(eq(RetsData.ml_num, mlNum));
     if (result.length > 0) {
       return result[0];
     } else {
-      return result;   
+      return result;
     }
-  }
+  };
 
   addRetsData = async (retsData) => {
     await this.db.insert(RetsData).values(retsData);
-  }
+  };
 
   updateRetsData = async (retsData) => {
-    await this.db.update(RetsData).set(retsData).where(eq(RetsData.uuid, retsData.uuid));
-  }
+    await this.db
+      .update(RetsData)
+      .set(retsData)
+      .where(eq(RetsData.uuid, retsData.uuid));
+  };
 
   getPhotolessRecords = async (limit) => {
-    const result = await this.db.select().from(RetsData).where(isNull(RetsData.photosFetchedOn)).limit(limit).orderBy(desc(RetsData.createdAt));
+    const result = await this.db
+      .select()
+      .from(RetsData)
+      .where(isNull(RetsData.photosFetchedOn))
+      .limit(limit)
+      .orderBy(desc(RetsData.createdAt));
     return result;
-  }
+  };
 
   setPhotosFetched = async (mlnums) => {
-    await this.db.update(RetsData).set({"photosFetchedOn": new Date()}).where(inArray(RetsData.ml_num, mlnums));
-  }
+    await this.db
+      .update(RetsData)
+      .set({ photosFetchedOn: new Date() })
+      .where(inArray(RetsData.ml_num, mlnums));
+  };
 
   getListings = async (searchCriteria) => {
     const tableWhere = [];
-    const mappedFieldNames = {"city": "municipality"};
+    const mappedFieldNames = { city: 'municipality' };
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     Object.keys(searchCriteria).forEach((srchFld) => {
       if (mappedFieldNames[srchFld]) {
-        tableWhere.push(eq(RetsData[mappedFieldNames[srchFld]], searchCriteria[srchFld]));
+        tableWhere.push(
+          eq(RetsData[mappedFieldNames[srchFld]], searchCriteria[srchFld])
+        );
       } else if (RetsData[srchFld]) {
         tableWhere.push(eq(RetsData[srchFld], searchCriteria[srchFld]));
       }
-    })
-    const result = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).orderBy(desc(RetsData.createdAt));
-    
+    });
+    const result = await this.db
+      .select()
+      .from(RetsData)
+      .where(and(...tableWhere))
+      .limit(limit)
+      .orderBy(desc(RetsData.createdAt));
+
     return result;
-  }
+  };
 
   getPhotos = async (mlnum) => {
     const command = new ListObjectsV2Command({
-      "Bucket": 'jolliprop-bucket-dev',
-      "Delimiter": "/",
-      "Prefix": 'retsphotos/'+mlnum+'/'
+      Bucket: 'jolliprop-bucket-dev',
+      Delimiter: '/',
+      Prefix: 'retsphotos/' + mlnum + '/',
     });
     const response = await s3Bucket.send(command);
-    const photoUrls = response.Contents.map((file) => {
+    const photoUrls = response.Contents?.map((file) => {
       return file.Key;
     });
     return photoUrls;
-  }
-
+  };
 }
 
 exports.RetsRepository = RetsRepository;

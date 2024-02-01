@@ -1,7 +1,5 @@
 import React from 'react';
 
-type Props = {};
-
 const data = [
   {
     date: '22 Dec 2021',
@@ -41,7 +39,7 @@ const data = [
   },
 ];
 
-const PriceTaxHistoryCard = (props: Props) => {
+const PriceTaxHistoryCard = () => {
   return (
     <div className="w-full px-2 bg-white py-5">
       <table className="table-fixed w-full border rounded-xl">

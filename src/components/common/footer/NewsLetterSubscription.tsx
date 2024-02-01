@@ -4,9 +4,7 @@ import { FiMail } from 'react-icons/fi';
 
 import PrimaryButton from '../PrimaryButton';
 
-type NewsLetterSubscriptionProps = {};
-
-const NewsLetterSubscription = (props: NewsLetterSubscriptionProps) => {
+const NewsLetterSubscription = () => {
   return (
     <div className="flex flex-col lg:flex-row space-y-12 lg:space-y-0 justify-between lg:h-64 bg-footer py-20 px-10 relative overflow-x-hidden">
       <div className="">

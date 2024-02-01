@@ -25,7 +25,7 @@ const PropertiesPage = () => {
   }, []);
 
   const mapListings = (listings: any[]) => {
-    return listings.map((listing) => mapListingData(listing));
+    return listings?.map((listing) => mapListingData(listing));
   };
 
   return (

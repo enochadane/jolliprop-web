@@ -1,35 +1,35 @@
 'use client';
 
-import React, { useEffect, useRef, useMemo } from 'react';
-import { Loader } from '@googlemaps/js-api-loader';
+import React, { useRef } from 'react';
+// import { Loader } from '@googlemaps/js-api-loader';
 
-const Map = ({ address }: { address: string }) => {
+const Map = () => {
   const mapRef = useRef(null);
-  
-  useEffect(() => {
-    const initMap = async () => {
-      const loader = new Loader({
-        apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
-        version: 'weekly',
-      });
 
-      const { Map } = await loader.importLibrary('maps');
+  // useEffect(() => {
+  //   const initMap = async () => {
+  //     const loader = new Loader({
+  //       apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
+  //       version: 'weekly',
+  //     });
 
-      const position = {
-        lat: 43.642693,
-        lng: -79.3871189,
-      };
+  //     const { Map } = await loader.importLibrary('maps');
 
-      const mapOptions: google.maps.MapOptions = {
-        center: position,
-        zoom: 17,
-      };
+  //     const position = {
+  //       lat: 43.642693,
+  //       lng: -79.3871189,
+  //     };
 
-      const map = new Map(mapRef.current, mapOptions);
-    };
+  //     const mapOptions: google.maps.MapOptions = {
+  //       center: position,
+  //       zoom: 17,
+  //     };
 
-    initMap();
-  }, []);
+  //     const map = new Map(mapRef.current, mapOptions);
+  //   };
+
+  // initMap();
+  // }, []);
 
   return <div style={{ height: '400px' }} ref={mapRef} />;
 };

@@ -3,9 +3,7 @@ import Image from 'next/image';
 
 import PrimaryButton from '../../../components/common/PrimaryButton';
 
-type Props = {};
-
-const ContactCard = (props: Props) => {
+const ContactCard = () => {
   return (
     <div className="w-full 2xl:w-2/3 bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px]">
       <div>
