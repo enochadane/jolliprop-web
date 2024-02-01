@@ -1,5 +1,5 @@
 const { createMocks } = require('node-mocks-http');
-const { handler } = require('./route.js');
+const { GET } = require('./route.js');
 
 describe('/api/search', () => {
   test('returns a list of properties', async () => {
@@ -8,7 +8,7 @@ describe('/api/search', () => {
       query: { "city": 'Toronto', "limit": 2 }
     })
 
-    const response = await handler(req)
+    const response = await GET(req)
     const responseData = await response.json();
     
     expect(response.status).toBe(200);

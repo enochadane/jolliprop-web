@@ -22,4 +22,3 @@ const handler = async (req) => {
 }
 
 exports.GET = handler;
-exports.handler = handler;

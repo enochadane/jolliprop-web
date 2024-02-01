@@ -1,5 +1,5 @@
 const { createMocks } = require('node-mocks-http');
-const { handler } = require('./route.ts');
+const { GET } = require('./route.ts');
 
 describe('/api/listing/[mlnum]', () => {
   test('returns a single property', async () => {
@@ -8,7 +8,7 @@ describe('/api/listing/[mlnum]', () => {
       params: { "mlnum": 'W8027192' }
     })
 
-    const response = await handler(req, {params: {"mlnum": "W8027192"}})
+    const response = await GET(req, {params: {"mlnum": "W8027192"}})
     const responseData = await response.json();
     expect(response.status).toBe(200);
     expect(responseData.listing.ml_num).toBe('W8027192');

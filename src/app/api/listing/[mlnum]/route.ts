@@ -19,4 +19,3 @@ const handler = async (req: NextApiRequest, { params }: { params: { mlnum: strin
 }
 
 exports.GET = handler;
-exports.handler = handler;
