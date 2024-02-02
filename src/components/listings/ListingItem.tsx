@@ -24,7 +24,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           {liked ? (
             <div
               className="absolute top-4 right-4 cursor-pointer"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setLiked(!liked);
               }}
             >
@@ -39,7 +40,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           ) : (
             <div
               className="absolute top-4 right-4 cursor-pointer"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setLiked(!liked);
               }}
             >
@@ -67,25 +69,35 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             {calculateRelativeTime(listing.createdAt)}
           </div>
           <div className="">
-            {listing?.photos && listing.photos?.length > 0 && (
+            {listing?.photos && listing.photos?.length > 0 ? (
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing?.photos[0]}`}
                 alt="Listing Image"
                 width={312}
                 height={260}
-                className="w-full h-auto"
+                className="w-96 h-64"
+              />
+            ) : (
+              <Image
+                src="https://complego.com/jolli/images/listing-01.jpg"
+                alt="Listing Image"
+                width={312}
+                height={260}
+                className="w-96 h-64"
               />
             )}
           </div>
-          <div className="flex justify-center absolute bottom-2 w-full">
-            <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
-              <p className="font-semibold text-white opacity-100">
-                <span>1</span>
-                <span className="mx-1">of</span>
-                <span>{listing?.photos?.length}</span>
-              </p>
+          {listing.photos && listing.photos.length > 0 && (
+            <div className="flex justify-center absolute bottom-2 w-full">
+              <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
+                <p className="font-semibold text-white opacity-100">
+                  <span>1</span>
+                  <span className="mx-1">of</span>
+                  <span>{listing?.photos?.length}</span>
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div className="p-4 space-y-5">
