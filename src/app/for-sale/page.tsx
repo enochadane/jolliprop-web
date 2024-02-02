@@ -29,7 +29,7 @@ const PropertiesPage = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-[80vh] items-center justify-between py-10">
+    <div className="flex flex-col h-auto items-center justify-between py-10 mt-32">
       <div className="w-full items-center justify-between text-sm lg:flex">
         <ListingsList listings={listings} />
       </div>
