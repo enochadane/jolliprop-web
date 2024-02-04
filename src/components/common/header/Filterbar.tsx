@@ -8,10 +8,13 @@ import FilterDropdown from './FilterDropdown';
 import { formatBudget } from '../../../utils/formatBudget';
 
 const Filterbar = () => {
-  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
-  const [showBudgetDropdown, setShowBudgetDropdown] = useState(false);
-  const [showBedsDropdown, setShowBedsDropdown] = useState(false);
-  const [showBathsDropdown, setShowBathsDropdown] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const handleDropdownToggle = (dropdown: string) => {
+    setOpenDropdown((prevDropdown) =>
+      prevDropdown === dropdown ? null : dropdown
+    );
+  };
 
   const [selectedType, setSelectedType] = useState('House');
   const [selectedBudget, setSelectedBudget] = useState('$250,000');
@@ -20,22 +23,22 @@ const Filterbar = () => {
 
   const handleTypeSelect = (type: string) => {
     setSelectedType(type);
-    setShowTypeDropdown(false);
+    setOpenDropdown(null);
   };
 
   const handleBudgetSelect = (budget: string) => {
     setSelectedBudget(budget);
-    setShowBudgetDropdown(false);
+    setOpenDropdown(null);
   };
 
   const handleBedsSelect = (beds: string) => {
     setSelectedBeds(beds);
-    setShowBedsDropdown(false);
+    setOpenDropdown(null);
   };
 
   const handleBathsSelect = (baths: string) => {
     setSelectedBaths(baths);
-    setShowBathsDropdown(false);
+    setOpenDropdown(null);
   };
 
   return (
@@ -43,7 +46,7 @@ const Filterbar = () => {
       <div className="relative">
         <button
           className="hidden xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
-          onClick={() => setShowTypeDropdown(!showTypeDropdown)}
+          onClick={() => handleDropdownToggle('type')}
         >
           <Image
             src="/images/filters/house-icon.png"
@@ -64,7 +67,7 @@ const Filterbar = () => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
-        {showTypeDropdown && (
+        {openDropdown === 'type' && (
           <FilterDropdown
             dropdownList={[
               'Detached',
@@ -80,7 +83,7 @@ const Filterbar = () => {
       <div className="relative">
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
-          onClick={() => setShowBudgetDropdown(!showBudgetDropdown)}
+          onClick={() => handleDropdownToggle('budget')}
         >
           <Image
             src="/images/filters/price.png"
@@ -101,7 +104,7 @@ const Filterbar = () => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
-        {showBudgetDropdown && (
+        {openDropdown === 'budget' && (
           <FilterDropdown
             dropdownList={[
               '$250,000',
@@ -117,7 +120,7 @@ const Filterbar = () => {
       <div className="relative">
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
-          onClick={() => setShowBedsDropdown(!showBedsDropdown)}
+          onClick={() => handleDropdownToggle('beds')}
         >
           <Image
             src="/images/filters/single-bed.png"
@@ -138,7 +141,7 @@ const Filterbar = () => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
-        {showBedsDropdown && (
+        {openDropdown === 'beds' && (
           <FilterDropdown
             dropdownList={['1 Bed', '2 Beds', '3 Beds', '4 Beds', '5 Beds+']}
             onSelect={handleBedsSelect}
@@ -148,7 +151,7 @@ const Filterbar = () => {
       <div className="relative">
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
-          onClick={() => setShowBathsDropdown(!showBathsDropdown)}
+          onClick={() => handleDropdownToggle('baths')}
         >
           <Image
             src="/images/filters/bathroom, shower.png"
@@ -169,7 +172,7 @@ const Filterbar = () => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </button>
-        {showBathsDropdown && (
+        {openDropdown === 'baths' && (
           <FilterDropdown
             dropdownList={[
               '1 Bath',
