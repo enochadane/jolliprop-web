@@ -21,14 +21,14 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
             } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
           ></div>
-          {liked ? (
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLiked(!liked);
-              }}
-            >
+          <div
+            className="absolute top-4 right-4 cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault();
+              setLiked(!liked);
+            }}
+          >
+            {liked ? (
               <Image
                 src="/images/listing/favorite-red.png"
                 alt="door icon"
@@ -36,15 +36,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 height={32}
                 className="w-full h-auto"
               />
-            </div>
-          ) : (
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLiked(!liked);
-              }}
-            >
+            ) : (
               <Image
                 src="/images/listing/favorite.png"
                 alt="door icon"
@@ -52,8 +44,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 height={32}
                 className="w-full h-auto"
               />
-            </div>
-          )}
+            )}
+          </div>
           {true && (
             <div className="flex absolute top-4 left-4 bg-white px-2 py-1.5 space-x-1 rounded">
               <Image
