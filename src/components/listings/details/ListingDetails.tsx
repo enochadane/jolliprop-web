@@ -77,12 +77,16 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           <div className="space-y-5">
             <div className="">
               <div className="flex justify-around text-lg space-x-5">
-                <h3 className="border-b-2 border-secondary w-1/4 text-center">
+                <h3 className="border-b-2 border-secondary w-1/4 text-center font-semibold">
                   Overview
                 </h3>
-                <h3 className="w-1/4 text-center">Facilities</h3>
-                <h3 className="w-1/4 text-center">Neighborhood</h3>
-                <h3 className="w-1/4 text-center">Price and Tax history</h3>
+                <h3 className="w-1/4 text-center text-gray-500">Facilities</h3>
+                <h3 className="w-1/4 text-center text-gray-500">
+                  Neighborhood
+                </h3>
+                <h3 className="w-1/4 text-center text-gray-500">
+                  Price and Tax history
+                </h3>
               </div>
               <hr />
             </div>
