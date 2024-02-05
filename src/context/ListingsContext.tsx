@@ -23,7 +23,7 @@ export const ListingsContextWrapper = (props: any) => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `/api/search?city=${searchQuery}&limit=50`
+          `/api/search?city=${searchQuery}&limit=52`
         );
         const data = await response.json();
 
