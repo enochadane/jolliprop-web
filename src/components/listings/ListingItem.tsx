@@ -92,8 +92,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           )}
         </div>
 
-        <div className="p-4 space-y-5">
-          <div className="space-y-2">
+        <div className="py-4 space-y-5 h-[207px] relative">
+          <div className="space-y-2 px-4">
             <p className="text-3xl font-extrabold">
               {formatPrice(listing.price)}
             </p>
@@ -130,13 +130,13 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             </div>
           </div>
 
-          <div className="border-gray-200">
+          <div className="border-gray-200 px-4">
             <p className="text-[16px]">
               {formatAddress(listing.address, listing.area, listing.county)}
             </p>
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between w-full px-4 absolute bottom-5">
             <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
               <Image
                 src="/images/listing/$.png"
