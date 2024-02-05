@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google';
 import Header from '@/components/common/header/Header';
 import Footer from '@/components/common/footer/Footer';
 import Footbar from '@/components/common/footer/Footbar';
+import { ListingsContextWrapper } from '@/context/ListingsContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,10 +25,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`pb-10 ${inter.variable} font-sans`}>
-        <Header loggedInUser={false} />
-        {children}
-        <Footer />
-        <Footbar loggedInUser={false} />
+        <ListingsContextWrapper>
+          <Header loggedInUser={false} />
+          {children}
+          <Footer />
+          <Footbar loggedInUser={false} />
+        </ListingsContextWrapper>
       </body>
     </html>
   );
