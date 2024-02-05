@@ -14,7 +14,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
   return (
     <Link href={`/for-sale/${listing.mlsNumber}`}>
-      <div className="bg-white rounded-lg shadow-md overflow-hidden w-[312px] h-[467px] mr-2 cursor-pointer">
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412px] h-[467px] cursor-pointer">
         <div className="relative">
           <div
             className={`${
@@ -67,7 +67,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 alt="Listing Image"
                 width={312}
                 height={260}
-                className="w-96 h-64"
+                className="w-full h-64"
               />
             ) : (
               <Image
@@ -75,7 +75,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 alt="Listing Image"
                 width={312}
                 height={260}
-                className="w-96 h-64"
+                className="w-full h-64"
               />
             )}
           </div>
@@ -92,8 +92,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           )}
         </div>
 
-        <div className="p-4 space-y-5">
-          <div className="space-y-2">
+        <div className="py-4 space-y-5 h-[207px] relative">
+          <div className="space-y-2 px-4">
             <p className="text-3xl font-extrabold">
               {formatPrice(listing.price)}
             </p>
@@ -130,13 +130,13 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             </div>
           </div>
 
-          <div className="border-gray-200">
+          <div className="border-gray-200 px-4">
             <p className="text-[16px]">
               {formatAddress(listing.address, listing.area, listing.county)}
             </p>
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between w-full px-4 absolute bottom-5">
             <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
               <Image
                 src="/images/listing/$.png"

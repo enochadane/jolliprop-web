@@ -6,7 +6,7 @@ import ListingsList from '@/components/listings/ListingsList';
 
 const PropertiesPage = () => {
   return (
-    <div className="flex flex-col h-auto items-center justify-between py-10 mt-32">
+    <div className="flex flex-col h-auto items-center justify-between py-10 mt-20">
       <div className="w-full items-center justify-between text-sm lg:flex">
         <ListingsList />
       </div>

@@ -13,7 +13,7 @@ type HeaderProps = {
 
 const Header = ({ loggedInUser }: HeaderProps) => {
   return (
-    <header className="flex justify-around items-center border-b bg-white py-5 fixed top-0 left-0 right-0 z-10">
+    <header className="flex justify-between items-center border-b bg-white px-16 py-5 fixed top-0 left-0 right-0 z-10">
       <div className="hidden lg-xl:block">
         <Image
           src="/images/logo_with_name.png"

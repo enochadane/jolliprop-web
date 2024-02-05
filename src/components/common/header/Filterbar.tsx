@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 
@@ -9,12 +9,29 @@ import { formatBudget } from '../../../utils/formatBudget';
 
 const Filterbar = () => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const dropdownRef = useRef(null);
 
   const handleDropdownToggle = (dropdown: string) => {
     setOpenDropdown((prevDropdown) =>
       prevDropdown === dropdown ? null : dropdown
     );
   };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !(dropdownRef.current as any).contains(event.target as Node)
+      ) {
+        setOpenDropdown(null);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const [selectedType, setSelectedType] = useState('House');
   const [selectedBudget, setSelectedBudget] = useState('$250,000');
@@ -43,7 +60,7 @@ const Filterbar = () => {
 
   return (
     <div className="hidden lg:flex space-x-4">
-      <div className="relative">
+      <div className="relative" ref={dropdownRef}>
         <button
           className="hidden xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('type')}
@@ -80,7 +97,7 @@ const Filterbar = () => {
           />
         )}
       </div>
-      <div className="relative">
+      <div className="relative" ref={dropdownRef}>
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('budget')}
@@ -117,7 +134,7 @@ const Filterbar = () => {
           />
         )}
       </div>
-      <div className="relative">
+      <div className="relative" ref={dropdownRef}>
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('beds')}
@@ -148,7 +165,7 @@ const Filterbar = () => {
           />
         )}
       </div>
-      <div className="relative">
+      <div className="relative" ref={dropdownRef}>
         <button
           className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('baths')}
