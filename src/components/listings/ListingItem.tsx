@@ -14,7 +14,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
   return (
     <Link href={`/for-sale/${listing.mlsNumber}`}>
-      <div className="bg-white rounded-lg shadow-md overflow-hidden w-[312px] h-[467px] mr-2 cursor-pointer">
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412px] h-[467px] cursor-pointer">
         <div className="relative">
           <div
             className={`${
@@ -67,7 +67,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 alt="Listing Image"
                 width={312}
                 height={260}
-                className="w-96 h-64"
+                className="w-full h-64"
               />
             ) : (
               <Image
@@ -75,7 +75,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 alt="Listing Image"
                 width={312}
                 height={260}
-                className="w-96 h-64"
+                className="w-full h-64"
               />
             )}
           </div>
