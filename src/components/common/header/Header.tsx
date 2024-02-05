@@ -31,7 +31,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
         />
       </div>
       <div className="">
-        <Searchbar searchText="" />
+        <Searchbar />
       </div>
       <div>
         <Filterbar />
