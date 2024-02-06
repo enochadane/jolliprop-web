@@ -98,7 +98,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               {formatPrice(listing.price)}
             </p>
 
-            <div className="flex items-center justify-start space-x-5">
+            <div className="flex items-center justify-start space-x-2.5">
               <div className="flex space-x-2">
                 <Image
                   src="/images/listing/bed.png"
@@ -136,7 +136,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             </p>
           </div>
 
-          <div className="flex items-center justify-between w-full px-4 absolute bottom-5">
+          <div className="flex items-center justify-between w-full px-4 absolute bottom-4">
             <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
               <Image
                 src="/images/listing/$.png"
