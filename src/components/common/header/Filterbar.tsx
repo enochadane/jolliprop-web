@@ -59,7 +59,7 @@ const Filterbar = () => {
   };
 
   return (
-    <div className="hidden lg:flex space-x-4">
+    <div className="hidden lg:flex space-x-4 2xl:space-x-8">
       <div className="relative" ref={dropdownRef}>
         <button
           className="hidden xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
