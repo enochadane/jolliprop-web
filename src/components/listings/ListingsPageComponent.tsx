@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import ListingsList from '@components/listings/ListingsList';
 import ListingsSort from '@components/listings/ListingsSort';
+import Pagination from '@components/common/Pagination';
 
 const ListingsPageComponent = () => {
   return (
@@ -50,6 +51,9 @@ const ListingsPageComponent = () => {
       </div>
       <div className="mt-8">
         <ListingsList />
+      </div>
+      <div className=''>
+        <Pagination />
       </div>
     </div>
   );
