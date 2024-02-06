@@ -2,13 +2,13 @@
 
 import React from 'react';
 
-import ListingsList from '@/components/listings/ListingsList';
+import ListingsPageComponent from '@components/listings/ListingsPageComponent';
 
 const PropertiesPage = () => {
   return (
-    <div className="flex flex-col h-auto items-center justify-between py-10 mt-20">
+    <div className="flex flex-col h-auto items-center justify-between mt-24">
       <div className="w-full items-center justify-between text-sm lg:flex">
-        <ListingsList />
+        <ListingsPageComponent />
       </div>
     </div>
   );
