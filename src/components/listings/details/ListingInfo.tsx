@@ -22,6 +22,7 @@ type ListingInfoProps = {
 
 const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
+  const [liked, setLiked] = useState(false);
   const dropdownRef = useRef(null);
 
   useEffect(() => {
@@ -180,55 +181,79 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                         width={24}
                         height={24}
                       />
-                      <p className="text-base">Copy Link</p>
+                      <p className="text-base font-medium">Copy Link</p>
                     </div>
                     <div className="flex space-x-2 p-4 border-t cursor-pointer">
                       <Image
                         src="/images/listing/details/email.png"
-                        alt="copy icon"
+                        alt="email icon"
                         width={24}
                         height={24}
                       />
-                      <p className="text-base">Share on Email</p>
+                      <p className="text-base font-medium">Share on Email</p>
                     </div>
                     <div className="flex space-x-2 p-4 border-t cursor-pointer">
                       <Image
                         src="/images/listing/details/twitter.png"
-                        alt="copy icon"
+                        alt="twitter icon"
                         width={24}
                         height={24}
                       />
-                      <p className="text-base">Share on Twitter</p>
+                      <p className="text-base font-medium">Share on Twitter</p>
                     </div>
                     <div className="flex space-x-2 p-4 border-t cursor-pointer">
                       <Image
                         src="/images/listing/details/facebook.png"
-                        alt="copy icon"
+                        alt="facebook icon"
                         width={24}
                         height={24}
                       />
-                      <p className="text-base">Share on Facebook</p>
+                      <p className="text-base font-medium">Share on Facebook</p>
                     </div>
                   </div>
                 </div>
               )}
             </div>
-            <button className="flex items-center space-x-2 border px-5 py-2 rounded-full">
-              <Image
-                src="/images/listing/details/favorite-red-outline.png"
-                alt="shower icon"
-                width={24}
-                height={24}
-                className="hidden lg-xl:flex"
-              />
-              <Image
-                src="/images/listing/details/favorite-outline.png"
-                alt="shower icon"
-                width={24}
-                height={24}
-                className="lg-xl:hidden"
-              />
-              <p className="text-lg hidden lg-xl:flex">Add to Favorites</p>
+            <button
+              className="hidden lg-xl:flex items-center space-x-2 border px-5 py-2 rounded-full"
+              onClick={() => setLiked(!liked)}
+            >
+              {liked ? (
+                <Image
+                  src="/images/listing/favorite-red.png"
+                  alt="favorite red icon"
+                  width={24}
+                  height={24}
+                />
+              ) : (
+                <Image
+                  src="/images/listing/details/favorite-red-outline.png"
+                  alt="favorite red outline icon"
+                  width={24}
+                  height={24}
+                />
+              )}
+              <p className="text-lg">Add to Favorites</p>
+            </button>
+            <button
+              className="flex items-center space-x-2 border px-5 py-2 rounded-full lg-xl:hidden"
+              onClick={() => setLiked(!liked)}
+            >
+              {liked ? (
+                <Image
+                  src="/images/listing/favorite-red.png"
+                  alt="favorite red icon"
+                  width={24}
+                  height={24}
+                />
+              ) : (
+                <Image
+                  src="/images/listing/details/favorite-outline.png"
+                  alt="favorite outline icon"
+                  width={24}
+                  height={24}
+                />
+              )}
             </button>
           </div>
         </div>
