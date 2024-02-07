@@ -6,6 +6,8 @@ type ImageDetailsProps = {
 };
 
 const ImageDetails = ({ photos }: ImageDetailsProps) => {
+  const remainingPhotos = photos?.length ? photos?.length - 5 : 0;
+
   return (
     <div className="flex flex-col lg:flex-row items-center lg:space-x-5">
       <div className="w-full lg:w-2/3">
@@ -70,8 +72,8 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
               />
             )}
           </div>
-          <div className="flex items-center relative">
-            {photos && photos.length > 5 && (
+          {photos && photos.length > 5 && (
+            <div className="flex justify-center items-center relative">
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
                 alt="sixth image"
@@ -79,20 +81,21 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
                 height={25}
                 className="w-full h-[135px] rounded-lg"
               />
-            )}
-            <div className="absolute ml-3">
-              <Image
-                src="/images/listing/details/image.png"
-                alt="first image"
-                width={36}
-                height={36}
-                // className="w-full h-auto"
-              />
-              <span className="text-white font-medium text-base">
-                +40 Photos
-              </span>
+              <div className="flex flex-col items-center w-full absolute z-10">
+                <Image
+                  src="/images/listing/details/image.png"
+                  alt="first image"
+                  width={36}
+                  height={36}
+                  // className="w-full h-auto"
+                />
+                <span className="text-white font-medium text-base">
+                  +{photos?.length - 5} Photos
+                </span>
+              </div>
+              <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 rounded-lg"></div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

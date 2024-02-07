@@ -1,5 +1,8 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+
 import { formatAddress } from '@/utils/formatAddress';
 import { formatPrice } from '@/utils/formatBudget';
 
@@ -18,6 +21,25 @@ type ListingInfoProps = {
 };
 
 const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !(dropdownRef.current as any).contains(event.target as Node)
+      ) {
+        setOpenDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="space-y-5">
       <div className="flex justify-between items-center w-full">
@@ -61,7 +83,9 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
             {formatPrice(listingInfo.price)}
           </p>
           {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
-            <span className="text-base font-medium ml-1 hidden lg:flex">/month</span>
+            <span className="text-base font-medium ml-1 hidden lg:flex">
+              /month
+            </span>
           )}
         </div>
       </div>
@@ -118,25 +142,77 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
         <div className="flex lg:flex-col justify-between items-end space-y-1">
           <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
 
-          <div className='flex items-center'>
+          <div className="flex items-center">
             <p className="text-3xl font-bold lg:hidden">
               {formatPrice(listingInfo.price)}
             </p>
             {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
-              <span className="text-base font-medium ml-1 lg:hidden">/month</span>
+              <span className="text-base font-medium ml-1 lg:hidden">
+                /month
+              </span>
             )}
           </div>
 
           <div className="flex space-x-2">
-            <button className="flex items-center space-x-2 border px-5 py-2 rounded-full">
-              <Image
-                src="/images/listing/details/share.png"
-                alt="shower icon"
-                width={24}
-                height={24}
-              />
-              <p className="text-lg hidden lg-xl:flex">Share</p>
-            </button>
+            <div className="relative" ref={dropdownRef}>
+              <button
+                className="flex items-center space-x-2 border px-5 py-2 rounded-full"
+                onClick={() => setOpenDropdown(!openDropdown)}
+              >
+                <Image
+                  src="/images/listing/details/share.png"
+                  alt="shower icon"
+                  width={24}
+                  height={24}
+                />
+                <p className="text-lg hidden lg-xl:flex">Share</p>
+              </button>
+              {openDropdown && (
+                <div className="flex z-10 origin-top-right absolute right-0 mt-2 container border rounded-md shadow-xl bg-white w-56">
+                  <div className="w-full">
+                    <div
+                      className="flex space-x-2 p-4 cursor-pointer"
+                      onClick={() => setOpenDropdown(false)}
+                    >
+                      <Image
+                        src="/images/listing/details/copy.png"
+                        alt="copy icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base">Copy Link</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/email.png"
+                        alt="copy icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base">Share on Email</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/twitter.png"
+                        alt="copy icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base">Share on Twitter</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/facebook.png"
+                        alt="copy icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base">Share on Facebook</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
             <button className="flex items-center space-x-2 border px-5 py-2 rounded-full">
               <Image
                 src="/images/listing/details/favorite-red-outline.png"

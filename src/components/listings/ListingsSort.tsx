@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 type Option = {
@@ -16,6 +16,23 @@ type ListingsSortProps = {
 const ListingsSort = ({ options, onSort }: ListingsSortProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const [selectedOption, setSelectedOption] = useState('Recommendation');
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !(dropdownRef.current as any).contains(event.target as Node)
+      ) {
+        setOpenDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const handleOptionClick = (option: Option) => {
     setSelectedOption(option.text);
@@ -29,13 +46,10 @@ const ListingsSort = ({ options, onSort }: ListingsSortProps) => {
   return (
     <div className="flex items-center">
       <p className="mr-4 text-lg">Sort by</p>
-      <div className="relative inline-block text-left">
+      <div className="relative inline-block text-left" ref={dropdownRef}>
         <button
           type="button"
-          className="inline-flex justify-center items-center space-x-2 w-48 rounded-md shadow-sm px-3 py-2 focus:outline-none border"
-          id="options-menu"
-          aria-haspopup="true"
-          aria-expanded="true"
+          className="flex justify-start items-center space-x-2 w-48 border rounded-md shadow-sm px-3 py-2 focus:outline-none"
           onClick={() => setOpenDropdown(!openDropdown)}
         >
           <div>
@@ -46,7 +60,7 @@ const ListingsSort = ({ options, onSort }: ListingsSortProps) => {
               height={20}
             />
           </div>
-          <p className="text-base w-5/6 truncate">{selectedOption}</p>
+          <p className="text-base truncate">{selectedOption}</p>
         </button>
 
         {openDropdown && (
