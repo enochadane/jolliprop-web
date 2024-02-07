@@ -92,11 +92,16 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           )}
         </div>
 
-        <div className="py-4 space-y-5 h-[207px] relative">
+        <div className="py-5 space-y-5 h-[207px] relative">
           <div className="space-y-2 px-4">
-            <p className="text-3xl font-extrabold">
-              {formatPrice(listing.price)}
-            </p>
+            <div className="flex items-center">
+              <p className="text-[26px] font-bold">
+                {formatPrice(listing.price)}
+              </p>
+              {listing.saleOrRent !== 'Sale' && (
+                <span className="text-base font-medium ml-1">/month</span>
+              )}
+            </div>
 
             <div className="flex items-center justify-start space-x-2.5">
               <div className="flex space-x-2">
@@ -137,14 +142,14 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           </div>
 
           <div className="flex items-center justify-between w-full px-4 absolute bottom-4">
-            <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
+            <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
               <Image
                 src="/images/listing/$.png"
                 alt="shower icon"
                 width={16}
                 height={16}
               />
-              <span className="text-secondary tracking-tighter font-semibold">
+              <span className="text-secondary text-sm tracking-tighter font-semibold">
                 {listing.saleOrRent === 'Sale' ? 'For Sale' : 'For Rent'}
               </span>
             </div>

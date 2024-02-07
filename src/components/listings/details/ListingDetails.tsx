@@ -71,6 +71,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               bathrooms: listing?.bathrooms,
               squareFeet: listing?.squareFeet,
               price: listing?.price,
+              saleOrRent: listing?.saleOrRent,
             }}
           />
 

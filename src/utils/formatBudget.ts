@@ -13,7 +13,7 @@ export const formatPrice = (price?: number | string) => {
   price = Number(price);
 
   if (isNaN(price)) {
-    return 'Invalid price';
+    return '$$';
   }
 
   let formattedPrice = price.toFixed().replace(/\d(?=(\d{3})+$)/g, '$&,');

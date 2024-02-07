@@ -13,6 +13,7 @@ type ListingInfoProps = {
     bathrooms?: number;
     squareFeet?: string;
     price?: number;
+    saleOrRent?: string;
   };
 };
 
@@ -22,18 +23,18 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
       <div className="flex justify-between items-center w-full">
         <div className="space-y-4">
           <div className="flex space-x-4">
-            <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
+            <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
               <Image
                 src="/images/listing/$.png"
                 alt="shower icon"
                 width={16}
                 height={16}
               />
-              <p className="text-secondary tracking-tighter font-semibold">
+              <p className="text-secondary text-sm tracking-tighter font-semibold">
                 For Sale
               </p>
             </div>
-            <div className="flex bg-blue-100 px-2 py-1.5 space-x-1 rounded">
+            <div className="flex bg-open-house-bg px-2 py-1.5 space-x-1 rounded">
               <Image
                 src="/images/listing/door.png"
                 alt="door icon"
@@ -55,10 +56,13 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
             </p>
           </div>
         </div>
-        <div>
+        <div className="flex items-center">
           <p className="text-3xl font-bold hidden lg:flex">
             {formatPrice(listingInfo.price)}
           </p>
+          {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
+            <span className="text-base font-medium ml-1 hidden lg:flex">/month</span>
+          )}
         </div>
       </div>
 
@@ -114,10 +118,13 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
         <div className="flex lg:flex-col justify-between items-end space-y-1">
           <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
 
-          <div>
+          <div className='flex items-center'>
             <p className="text-3xl font-bold lg:hidden">
               {formatPrice(listingInfo.price)}
             </p>
+            {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
+              <span className="text-base font-medium ml-1 lg:hidden">/month</span>
+            )}
           </div>
 
           <div className="flex space-x-2">
