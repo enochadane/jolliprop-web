@@ -8,7 +8,7 @@ import Pagination from '@components/common/Pagination';
 const ListingsPageComponent = () => {
   return (
     <div className="w-full">
-      <div className="flex flex-row justify-between px-10 lg:px-16 mt-8 w-full">
+      <div className="flex flex-row justify-between px-10 xl:px-16 mt-8 w-full">
         <div className="space-y-2">
           <h2 className="text-3xl lg:text-[40px] font-bold">
             Toronto Houses for Sale

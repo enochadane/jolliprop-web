@@ -62,7 +62,7 @@ const Filterbar = () => {
     <div className="hidden lg:flex space-x-4 2xl:space-x-8">
       <div className="relative" ref={dropdownRef}>
         <button
-          className="hidden xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[142px] text-gray-600 hover:text-gray-800 focus:outline-none relative"
           onClick={() => handleDropdownToggle('type')}
         >
           <Image
@@ -70,13 +70,14 @@ const Filterbar = () => {
             alt="House Icon"
             height={25}
             width={25}
+            className=""
           />
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">
               <p>Type</p>
             </div>
-            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
+            <div className="flex text-sm font-bold text-gray-800 w-[67px] truncate">
               <p>{selectedType}</p>
             </div>
           </div>
@@ -86,20 +87,15 @@ const Filterbar = () => {
         </button>
         {openDropdown === 'type' && (
           <FilterDropdown
-            dropdownList={[
-              'Detached',
-              'Semi-Detached',
-              'Townhouse',
-              'Condominium',
-              'Vacant Land',
-            ]}
+            dropdownList={['Detached', 'Semi', 'Townhouse', 'Condo']}
             onSelect={handleTypeSelect}
+            dropdownRef={dropdownRef}
           />
         )}
       </div>
       <div className="relative" ref={dropdownRef}>
         <button
-          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[142px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('budget')}
         >
           <Image
@@ -113,7 +109,7 @@ const Filterbar = () => {
             <div className="text-xs text-gray-400">
               <p>Budget</p>
             </div>
-            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
+            <div className="flex text-sm font-bold text-gray-800 w-[67px] truncate">
               <p>{formatBudget(selectedBudget)}</p>
             </div>
           </div>
@@ -131,12 +127,13 @@ const Filterbar = () => {
               '$450,000',
             ]}
             onSelect={handleBudgetSelect}
+            dropdownRef={dropdownRef}
           />
         )}
       </div>
       <div className="relative" ref={dropdownRef}>
         <button
-          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[142px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('beds')}
         >
           <Image
@@ -150,7 +147,7 @@ const Filterbar = () => {
             <div className="text-xs text-gray-400">
               <p>Beds</p>
             </div>
-            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
+            <div className="flex text-sm font-bold text-gray-800 w-[67px] truncate">
               <p>{selectedBeds}</p>
             </div>
           </div>
@@ -162,12 +159,13 @@ const Filterbar = () => {
           <FilterDropdown
             dropdownList={['1 Bed', '2 Beds', '3 Beds', '4 Beds', '5 Beds+']}
             onSelect={handleBedsSelect}
+            dropdownRef={dropdownRef}
           />
         )}
       </div>
       <div className="relative" ref={dropdownRef}>
         <button
-          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none"
+          className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[142px] text-gray-600 hover:text-gray-800 focus:outline-none"
           onClick={() => handleDropdownToggle('baths')}
         >
           <Image
@@ -181,7 +179,7 @@ const Filterbar = () => {
             <div className="text-xs text-gray-400">
               <p>Baths</p>
             </div>
-            <div className="flex text-sm font-bold text-gray-800 w-14 truncate">
+            <div className="flex text-sm font-bold text-gray-800 w-[67px] truncate">
               <p>{selectedBaths}</p>
             </div>
           </div>
@@ -199,6 +197,7 @@ const Filterbar = () => {
               '5 Baths+',
             ]}
             onSelect={handleBathsSelect}
+            dropdownRef={dropdownRef}
           />
         )}
       </div>

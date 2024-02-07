@@ -80,7 +80,7 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
                 className="w-full h-[135px] rounded-lg"
               />
             )}
-            <div className="absolute">
+            <div className="absolute ml-3">
               <Image
                 src="/images/listing/details/image.png"
                 alt="first image"
@@ -88,7 +88,9 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
                 height={36}
                 // className="w-full h-auto"
               />
-              <span className="text-white font-semibold">+40 Photos</span>
+              <span className="text-white font-medium text-base">
+                +40 Photos
+              </span>
             </div>
           </div>
         </div>

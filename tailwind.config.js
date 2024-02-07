@@ -9,6 +9,8 @@ module.exports = {
         footer: '#C7DEF4',
         'favorite-bg': '#FFE8E8',
         'input-bg': '#F5F5F5',
+        'sale-tag-bg': '#D6EAF8',
+        'open-house-bg': '#C7DEF4',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -17,7 +19,7 @@ module.exports = {
       },
       screens: {
         'lg-xl': '1140px',
-        'xl-2xl': '1350px',
+        'xl-2xl': '1365px',
       },
       fontFamily: {
         sans: ['var(--font-inter)'],
