@@ -94,12 +94,12 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
         <div className="py-5 space-y-5 h-[207px] relative">
           <div className="space-y-2 px-4">
-            <div className="flex items-center">
+            <div className="flex items-start">
               <p className="text-[26px] font-bold">
                 {formatPrice(listing.price)}
               </p>
               {listing.saleOrRent !== 'Sale' && (
-                <span className="text-base font-medium ml-1">/month</span>
+                <span className="text-base font-medium ml-1">/mo</span>
               )}
             </div>
 
@@ -142,16 +142,40 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           </div>
 
           <div className="flex items-center justify-between w-full px-4 absolute bottom-4">
-            <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
-              <Image
-                src="/images/listing/$.png"
-                alt="shower icon"
-                width={16}
-                height={16}
-              />
-              <span className="text-secondary text-sm tracking-tighter font-semibold">
-                {listing.saleOrRent === 'Sale' ? 'For Sale' : 'For Rent'}
-              </span>
+            <div>
+              {listing.saleOrRent === 'Sale' ? (
+                <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
+                  <div className="flex space-x-1">
+                    <div>
+                      <Image
+                        src="/images/listing/$.png"
+                        alt="USD icon"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <span className="text-secondary text-sm tracking-tighter font-semibold">
+                      For Sale
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex space-x-2 items-center bg-rent-tag-bg py-1 px-2 rounded-md">
+                  <div className="flex space-x-1">
+                    <div>
+                      <Image
+                        src="/images/listing/rent.png"
+                        alt="rent icon"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <span className="text-rent-text text-sm tracking-tighter font-semibold">
+                      For Rent
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
             {listing.squareFeet && (
               <div className="flex items-center space-x-2">

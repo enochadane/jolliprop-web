@@ -36,10 +36,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
         <p className="text-xl">Property Details</p>
       </div>
       <div className="flex space-x-2 text-lg">
-        <p>Canada</p>
         {listing?.county && (
           <div className="flex space-x-1">
-            <p>{'>'}</p>
             <p>{listing.county}</p>
           </div>
         )}

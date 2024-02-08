@@ -39,7 +39,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
             alt="filter-icon"
             width={32}
             height={32}
-            className="w-full h-auto"
+            className="w-6 h-6 min-w-6"
           />
         </div>
       </div>
