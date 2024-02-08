@@ -46,18 +46,36 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
       <div className="flex justify-between items-center w-full">
         <div className="space-y-4">
           <div className="flex space-x-4">
-            <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
-              <Image
-                src="/images/listing/$.png"
-                alt="shower icon"
-                width={16}
-                height={16}
-              />
-              <p className="text-secondary text-sm tracking-tighter font-semibold">
-                For Sale
-              </p>
-            </div>
-            <div className="flex bg-open-house-bg px-2 py-1.5 space-x-1 rounded">
+            {listingInfo.saleOrRent === 'Sale' ? (
+              <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
+                <Image
+                  src="/images/listing/$.png"
+                  alt="shower icon"
+                  width={16}
+                  height={16}
+                />
+                <p className="text-secondary text-sm font-semibold">
+                  For Sale
+                </p>
+              </div>
+            ) : (
+              <div className="flex space-x-2 items-center bg-rent-tag-bg py-1 px-2 rounded-md">
+                <div className="flex space-x-1">
+                  <div>
+                    <Image
+                      src="/images/listing/rent.png"
+                      alt="rent icon"
+                      width={20}
+                      height={20}
+                    />
+                  </div>
+                  <span className="text-rent-text text-sm font-semibold">
+                    For Rent
+                  </span>
+                </div>
+              </div>
+            )}
+            <div className="flex bg-open-house-bg px-2 py-1 space-x-1 rounded">
               <Image
                 src="/images/listing/door.png"
                 alt="door icon"
@@ -79,13 +97,13 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
             </p>
           </div>
         </div>
-        <div className="flex items-center">
+        <div className="flex flex-col items-end">
           <p className="text-3xl font-bold hidden lg:flex">
             {formatPrice(listingInfo.price)}
           </p>
           {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
-            <span className="text-base font-medium ml-1 hidden lg:flex">
-              /month
+            <span className="text-xl font-medium hidden lg:flex">
+              /mo
             </span>
           )}
         </div>
@@ -143,13 +161,13 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
         <div className="flex lg:flex-col justify-between items-end space-y-1">
           <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
 
-          <div className="flex items-center">
+          <div className="flex flex-col">
             <p className="text-3xl font-bold lg:hidden">
               {formatPrice(listingInfo.price)}
             </p>
             {listingInfo.saleOrRent !== 'Sale' && listingInfo.price && (
-              <span className="text-base font-medium ml-1 lg:hidden">
-                /month
+              <span className="text-sm font-medium lg:hidden">
+                /mo
               </span>
             )}
           </div>
