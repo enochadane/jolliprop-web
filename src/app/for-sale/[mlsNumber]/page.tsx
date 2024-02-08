@@ -31,7 +31,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
   }, [mlsNumber]);
 
   return (
-    <div className="flex flex-col p-5 lg:p-20 mt-10">
+    <div className="flex flex-col py-20 px-10 xl:px-16 mt-10">
       <ListingDetails listing={listing} />
     </div>
   );

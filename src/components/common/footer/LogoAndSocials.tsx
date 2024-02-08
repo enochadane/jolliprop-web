@@ -7,7 +7,7 @@ const companyList = ['About us', 'Careers', 'Blog'];
 
 const LogoAndSocials = () => {
   return (
-    <div className="flex flex-col lg:flex-row py-16 px-10 space-y-10 lg:space-y-0">
+    <div className="flex flex-col lg:flex-row pt-12 pb-8 px-10 space-y-8 lg:space-y-0">
       <div className="space-y-3">
         <Image
           src="/images/logo_with_name.png"
@@ -52,7 +52,7 @@ const LogoAndSocials = () => {
         </div>
       </div>
       <div className="flex lg:justify-evenly lg:w-3/4">
-        <div className="flex flex-col justify-around lg:flex-row space-y-10 lg:space-y-0 w-1/2">
+        <div className="flex flex-col justify-around lg:flex-row space-y-6 lg:space-y-0 w-1/2">
           <div className="space-y-3">
             <h3 className="font-semibold">Buy House</h3>
             {buyHouseList.map((list: string) => (
@@ -70,7 +70,7 @@ const LogoAndSocials = () => {
             ))}
           </div>
         </div>
-        <div className="flex flex-col justify-around lg:flex-row space-y-10 lg:space-y-0 w-1/2">
+        <div className="flex flex-col justify-around pl-6 lg:flex-row space-y-6 lg:space-y-0 w-1/2">
           <div className="space-y-3">
             <h3 className="font-semibold">Sell House</h3>
             {buyHouseList.map((list: string) => (
