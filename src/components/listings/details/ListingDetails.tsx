@@ -4,16 +4,16 @@ import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
-import ImageDetails from './ImageDetails';
-import OverviewCard from './OverviewCard';
-import FacilitiesCard from './FacilitiesCard';
-import NeighborhoodCard from './NeighborhoodCard';
-import PriceTaxHistoryCard from './PriceTaxHistoryCard';
-import SimilarHouses from './SimilarHouses';
-import { dummyListings } from '../../../utils/placeholder-data';
-import ContactCard from './ContactCard';
-import ListingInfo from './ListingInfo';
+import ImageDetails from '@components/listings/details/ImageDetails';
+import OverviewCard from '@components/listings/details/OverviewCard';
+import FacilitiesCard from '@components/listings/details/FacilitiesCard';
+import NeighborhoodCard from '@components/listings/details/NeighborhoodCard';
+import PriceTaxHistoryCard from '@components/listings/details/PriceTaxHistoryCard';
+import SimilarHouses from '@components/listings/details/SimilarHouses';
+import ContactCard from '@components/listings/details/ContactCard';
+import ListingInfo from '@components/listings/details/ListingInfo';
 import { IListing } from '@/types/listings';
+import { dummyListings } from '../../../utils/placeholder-data';
 
 type ListingDetailsProps = {
   listing?: IListing;
@@ -23,7 +23,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
 
   return (
-    <div className="lg:mx-10 space-y-5">
+    <div className="xl:mx-10 2xl:mx-16 space-y-5">
       <div className="flex items-center space-x-5">
         <button onClick={() => router.back()}>
           <Image
@@ -36,10 +36,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
         <p className="text-xl">Property Details</p>
       </div>
       <div className="flex space-x-2 text-lg">
-        <p>Canada</p>
         {listing?.county && (
           <div className="flex space-x-1">
-            <p>{'>'}</p>
             <p>{listing.county}</p>
           </div>
         )}
@@ -76,8 +74,11 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           />
 
           <div className="space-y-5">
-            <div className="">
-              <div className="flex justify-around text-lg space-x-5">
+            <div
+              className="overflow-x-auto"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              <div className="flex justify-around w-[768px] md:w-auto text-lg space-x-5">
                 <h3 className="border-b-2 border-secondary w-1/4 text-center font-semibold">
                   Overview
                 </h3>
@@ -89,7 +90,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   Price and Tax history
                 </h3>
               </div>
-              <hr />
+              <hr className="w-[768px] md:w-auto" />
             </div>
 
             <div>

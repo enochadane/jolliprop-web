@@ -10,6 +10,8 @@ module.exports = {
         'favorite-bg': '#FFE8E8',
         'input-bg': '#F5F5F5',
         'sale-tag-bg': '#D6EAF8',
+        'rent-tag-bg': '#E4F2C6',
+        'rent-text': '#4C8216',
         'open-house-bg': '#C7DEF4',
       },
       backgroundImage: {
