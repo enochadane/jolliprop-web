@@ -154,7 +154,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                         height={16}
                       />
                     </div>
-                    <span className="text-secondary text-sm tracking-tighter font-semibold">
+                    <span className="text-secondary text-sm font-semibold">
                       For Sale
                     </span>
                   </div>
@@ -170,7 +170,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                         height={16}
                       />
                     </div>
-                    <span className="text-rent-text text-sm tracking-tighter font-semibold">
+                    <span className="text-rent-text text-sm font-semibold">
                       For Rent
                     </span>
                   </div>
