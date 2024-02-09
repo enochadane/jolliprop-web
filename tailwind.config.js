@@ -20,6 +20,7 @@ module.exports = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       screens: {
+        xs: '365px',
         'lg-xl': '1140px',
         'xl-2xl': '1365px',
       },

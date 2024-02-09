@@ -6,6 +6,7 @@ import Searchbar from './Searchbar';
 import Filterbar from './Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
 import PrimaryButton from '../PrimaryButton';
+import Link from 'next/link';
 
 type HeaderProps = {
   loggedInUser: boolean;
@@ -13,23 +14,25 @@ type HeaderProps = {
 
 const Header = ({ loggedInUser }: HeaderProps) => {
   return (
-    <header className="flex justify-between items-center border-b bg-white px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
-      <div className="hidden lg-xl:block">
-        <Image
-          src="/images/logo_with_name.png"
-          alt="Jolliprop Logo"
-          width={150}
-          height={80}
-        />
-      </div>
-      <div className="lg-xl:hidden">
-        <Image
-          src="/images/logo.png"
-          alt="Jolliprop Logo"
-          width={40}
-          height={30}
-        />
-      </div>
+    <header className="flex justify-between items-center border-b bg-white xs:px-5 sm:px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
+      <Link href="/">
+        <div className="hidden lg-xl:block">
+          <Image
+            src="/images/logo_with_name.png"
+            alt="Jolliprop Logo"
+            width={150}
+            height={80}
+          />
+        </div>
+        <div className="lg-xl:hidden">
+          <Image
+            src="/images/logo.png"
+            alt="Jolliprop Logo"
+            width={40}
+            height={30}
+          />
+        </div>
+      </Link>
       <div className="flex justify-between items-center lg:space-x-4 2xl:space-x-8 w-5/6 sm:w-3/4 md:w-2/3 lg:w-auto">
         <Searchbar />
         <Filterbar />

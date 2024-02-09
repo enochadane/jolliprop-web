@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
@@ -21,6 +21,17 @@ type ListingDetailsProps = {
 
 const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState('overview');
+
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab);
+    const element = document.getElementById(tab.toLowerCase());
+    if (element) {
+      const yOffset = -150;
+      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="flex flex-col items-center space-y-5">
@@ -76,20 +87,56 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
 
             <div className="space-y-5">
               <div
-                className="overflow-x-auto"
+                className="overflow-x-auto sticky top-20 bg-white pt-6"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
-                <div className="flex justify-around w-[768px] md:w-auto text-lg space-x-5">
-                  <h3 className="border-b-2 border-secondary w-1/4 text-center font-semibold">
+                <div className="flex justify-around w-[768px] md:w-auto text-base space-x-5">
+                  <h3
+                    onClick={() => {
+                      handleTabClick('overview');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'overview'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
                     Overview
                   </h3>
-                  <h3 className="w-1/4 text-center text-gray-500">
+                  <h3
+                    onClick={() => {
+                      handleTabClick('facilities');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'facilities'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
                     Facilities
                   </h3>
-                  <h3 className="w-1/4 text-center text-gray-500">
+                  <h3
+                    onClick={() => {
+                      handleTabClick('neighborhood');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'neighborhood'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
                     Neighborhood
                   </h3>
-                  <h3 className="w-1/4 text-center text-gray-500">
+                  <h3
+                    onClick={() => {
+                      handleTabClick('price_and_tax_history');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'price_and_tax_history'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
                     Price and Tax history
                   </h3>
                 </div>
@@ -97,28 +144,28 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               </div>
 
               <div>
-                <div>
+                <div id="overview">
                   <h2 className="text-2xl font-semibold">Overview</h2>
                   <div>
                     <OverviewCard additionalText={listing?.additionalText} />
                   </div>
                 </div>
 
-                <div>
+                <div id="facilities">
                   <h2 className="text-2xl font-semibold">Facilities</h2>
                   <div>
                     <FacilitiesCard />
                   </div>
                 </div>
 
-                <div>
+                <div id="neighborhood">
                   <h2 className="text-2xl font-semibold">Neighborhood</h2>
                   <div>
                     <NeighborhoodCard />
                   </div>
                 </div>
 
-                <div>
+                <div id="price_and_tax_history">
                   <h2 className="text-2xl font-semibold">
                     Price and Tax History
                   </h2>
@@ -134,7 +181,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           </div>
         </div>
       </div>
-      <div className='flex justify-center px-10 xl:px-16'>
+      <div className="flex justify-center px-10 xl:px-16">
         <SimilarHouses listings={dummyListings} />
       </div>
     </div>
