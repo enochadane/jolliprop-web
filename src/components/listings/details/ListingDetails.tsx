@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
@@ -21,117 +21,169 @@ type ListingDetailsProps = {
 
 const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState('overview');
+
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab);
+    const element = document.getElementById(tab.toLowerCase());
+    if (element) {
+      const yOffset = -150;
+      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="xl:mx-10 2xl:mx-16 space-y-5">
-      <div className="flex items-center space-x-5">
-        <button onClick={() => router.back()}>
-          <Image
-            src="/images/listing/details/left-arrow.png"
-            alt="left arrow"
-            width={32}
-            height={32}
-          />
-        </button>
-        <p className="text-xl">Property Details</p>
-      </div>
-      <div className="flex space-x-2 text-lg">
-        {listing?.county && (
-          <div className="flex space-x-1">
-            <p>{listing.county}</p>
-          </div>
-        )}
-        {listing?.area && (
-          <div className="flex space-x-1">
-            <p>{'>'}</p>
-            <p>{listing.area}</p>
-          </div>
-        )}
-        {listing?.address && (
-          <div className="flex space-x-1">
-            <p>{'>'}</p>
-            <p className="font-bold">{listing.address}</p>
-          </div>
-        )}
-      </div>
-
-      <ImageDetails photos={listing?.photos} />
-
-      <div className="flex space-x-5">
-        <div className="w-full lg-xl:w-2/3 space-y-5">
-          <ListingInfo
-            listingInfo={{
-              address: listing?.address,
-              county: listing?.county,
-              area: listing?.area,
-              bedrooms: listing?.bedrooms,
-              additionalBedrooms: listing?.additionalBedrooms,
-              bathrooms: listing?.bathrooms,
-              squareFeet: listing?.squareFeet,
-              price: listing?.price,
-              saleOrRent: listing?.saleOrRent,
-            }}
-          />
-
-          <div className="space-y-5">
-            <div
-              className="overflow-x-auto"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              <div className="flex justify-around w-[768px] md:w-auto text-lg space-x-5">
-                <h3 className="border-b-2 border-secondary w-1/4 text-center font-semibold">
-                  Overview
-                </h3>
-                <h3 className="w-1/4 text-center text-gray-500">Facilities</h3>
-                <h3 className="w-1/4 text-center text-gray-500">
-                  Neighborhood
-                </h3>
-                <h3 className="w-1/4 text-center text-gray-500">
-                  Price and Tax history
-                </h3>
-              </div>
-              <hr className="w-[768px] md:w-auto" />
+    <div className="flex flex-col items-center space-y-5">
+      <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
+        <div className="flex items-center space-x-5">
+          <button onClick={() => router.back()}>
+            <Image
+              src="/images/listing/details/left-arrow.png"
+              alt="left arrow"
+              width={32}
+              height={32}
+            />
+          </button>
+          <p className="text-xl">Property Details</p>
+        </div>
+        <div className="flex space-x-2 text-lg">
+          {listing?.county && (
+            <div className="flex space-x-1">
+              <p>{listing.county}</p>
             </div>
+          )}
+          {listing?.area && (
+            <div className="flex space-x-1">
+              <p>{'>'}</p>
+              <p>{listing.area}</p>
+            </div>
+          )}
+          {listing?.address && (
+            <div className="flex space-x-1">
+              <p>{'>'}</p>
+              <p className="font-bold">{listing.address}</p>
+            </div>
+          )}
+        </div>
 
-            <div>
-              <div>
-                <h2 className="text-2xl font-semibold">Overview</h2>
-                <div>
-                  <OverviewCard additionalText={listing?.additionalText} />
+        <ImageDetails photos={listing?.photos} />
+
+        <div className="flex space-x-5">
+          <div className="w-full lg-xl:w-[70%] space-y-5">
+            <ListingInfo
+              listingInfo={{
+                address: listing?.address,
+                county: listing?.county,
+                area: listing?.area,
+                bedrooms: listing?.bedrooms,
+                additionalBedrooms: listing?.additionalBedrooms,
+                bathrooms: listing?.bathrooms,
+                squareFeet: listing?.squareFeet,
+                price: listing?.price,
+                saleOrRent: listing?.saleOrRent,
+              }}
+            />
+
+            <div className="space-y-5">
+              <div
+                className="overflow-x-auto sticky top-20 bg-white pt-6"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
+                <div className="flex justify-around w-[768px] md:w-auto text-base space-x-5">
+                  <h3
+                    onClick={() => {
+                      handleTabClick('overview');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'overview'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
+                    Overview
+                  </h3>
+                  <h3
+                    onClick={() => {
+                      handleTabClick('facilities');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'facilities'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
+                    Facilities
+                  </h3>
+                  <h3
+                    onClick={() => {
+                      handleTabClick('neighborhood');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'neighborhood'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
+                    Neighborhood
+                  </h3>
+                  <h3
+                    onClick={() => {
+                      handleTabClick('price_and_tax_history');
+                    }}
+                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                      activeTab === 'price_and_tax_history'
+                        ? 'border-b-2 border-secondary font-semibold '
+                        : 'text-gray-500'
+                    }`}
+                  >
+                    Price and Tax history
+                  </h3>
                 </div>
+                <hr className="w-[768px] md:w-auto" />
               </div>
 
               <div>
-                <h2 className="text-2xl font-semibold">Facilities</h2>
-                <div>
-                  <FacilitiesCard />
+                <div id="overview">
+                  <h2 className="text-2xl font-semibold">Overview</h2>
+                  <div>
+                    <OverviewCard additionalText={listing?.additionalText} />
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <h2 className="text-2xl font-semibold">Neighborhood</h2>
-                <div>
-                  <NeighborhoodCard />
+                <div id="facilities">
+                  <h2 className="text-2xl font-semibold">Facilities</h2>
+                  <div>
+                    <FacilitiesCard />
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <h2 className="text-2xl font-semibold">
-                  Price and Tax History
-                </h2>
-                <div>
-                  <PriceTaxHistoryCard />
+                <div id="neighborhood">
+                  <h2 className="text-2xl font-semibold">Neighborhood</h2>
+                  <div>
+                    <NeighborhoodCard />
+                  </div>
+                </div>
+
+                <div id="price_and_tax_history">
+                  <h2 className="text-2xl font-semibold">
+                    Price and Tax History
+                  </h2>
+                  <div>
+                    <PriceTaxHistoryCard />
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="hidden lg-xl:flex justify-start w-[30%]">
+            <ContactCard />
           </div>
         </div>
-        <div className="hidden lg-xl:flex justify-start w-1/3">
-          <ContactCard />
-        </div>
       </div>
-
-      <SimilarHouses listings={dummyListings} />
+      <div className="flex justify-center px-10 xl:px-16">
+        <SimilarHouses listings={dummyListings} />
+      </div>
     </div>
   );
 };

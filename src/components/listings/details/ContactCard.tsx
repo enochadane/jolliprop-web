@@ -5,7 +5,7 @@ import PrimaryButton from '../../../components/common/PrimaryButton';
 
 const ContactCard = () => {
   return (
-    <div className="w-full 2xl:w-2/3 bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px] sticky top-24">
+    <div className="w-full bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px] sticky top-24">
       <div>
         <p className="text-lg font-semibold">More about this property</p>
         <p className="text-sm text-gray-500">

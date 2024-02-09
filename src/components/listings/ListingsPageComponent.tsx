@@ -11,7 +11,7 @@ const ListingsPageComponent = () => {
       <div className="flex flex-row justify-between px-10 xl:px-16 mt-8 w-full">
         <div className="space-y-2">
           <h2 className="text-3xl lg:text-[40px] font-bold">
-            Toronto Houses for Sale
+            Toronto Homes for Sale
           </h2>
           <p className="text-gray-500 text-base lg:text-lg">
             We found 1,294 Houses in Toronto for you

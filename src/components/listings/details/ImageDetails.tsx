@@ -6,11 +6,9 @@ type ImageDetailsProps = {
 };
 
 const ImageDetails = ({ photos }: ImageDetailsProps) => {
-  const remainingPhotos = photos?.length ? photos?.length - 5 : 0;
-
   return (
     <div className="flex flex-col lg:flex-row items-center lg:space-x-5">
-      <div className="w-full lg:w-2/3">
+      <div className="w-full lg:w-[70%]">
         {photos && photos.length > 0 && (
           <Image
             src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[0]}`}
@@ -22,8 +20,8 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
         )}
       </div>
 
-      <div className="flex lg:flex-col space-y-3 w-full lg:w-1/3">
-        <div className="2xl:w-2/3 hidden lg:flex">
+      <div className="flex lg:flex-col space-y-3 w-full lg:w-[30%]">
+        <div className="hidden lg:flex">
           {photos && photos.length > 1 && (
             <Image
               src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[1]}`}
@@ -35,7 +33,7 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
           )}
         </div>
 
-        <div className="flex space-x-3 2xl:w-2/3">
+        <div className="flex space-x-3">
           <div>
             {photos && photos.length > 2 && (
               <Image
@@ -60,7 +58,7 @@ const ImageDetails = ({ photos }: ImageDetailsProps) => {
           </div>
         </div>
 
-        <div className="flex space-x-3 2xl:w-2/3 ml-3 lg:ml-0">
+        <div className="flex space-x-3 ml-3 lg:ml-0">
           <div>
             {photos && photos.length > 4 && (
               <Image
