@@ -7,9 +7,9 @@ type PrimaryButtonProps = {
 };
 
 const PrimaryButton = ({ label, className }: PrimaryButtonProps) => {
-  const buttonClasses = `text-white font-medium bg-black px-5 py-3 rounded-3xl ${className}`;
+  const buttonClasses = `text-white font-semibold bg-black px-5 py-3 rounded-3xl ${className}`;
   return (
-    <div>
+    <div className='w-full'>
       <button className={buttonClasses}>{label}</button>
     </div>
   );
