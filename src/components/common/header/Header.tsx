@@ -36,15 +36,6 @@ const Header = ({ loggedInUser }: HeaderProps) => {
       <div className="flex justify-between items-center lg:space-x-4 2xl:space-x-8 w-5/6 sm:w-3/4 md:w-2/3 lg:w-auto">
         <Searchbar />
         <Filterbar />
-        <div>
-          <Image
-            src="/images/filters/Filters.png"
-            alt="filter-icon"
-            width={32}
-            height={32}
-            className="w-6 h-6 min-w-6"
-          />
-        </div>
       </div>
       {loggedInUser && (
         <div className="hidden lg:block w-2 h-7 border-r-2"></div>

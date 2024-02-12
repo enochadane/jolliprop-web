@@ -4,14 +4,17 @@ import Image from 'next/image';
 import ListingsList from '@components/listings/ListingsList';
 import ListingsSort from '@components/listings/ListingsSort';
 import Pagination from '@components/common/Pagination';
+import { useListingsContext } from '@/context/ListingsContext';
 
 const ListingsPageComponent = () => {
+  const { searchQuery } = useListingsContext();
+
   return (
     <div className="w-full">
       <div className="flex flex-row justify-between px-10 xl:px-16 mt-8 w-full">
         <div className="space-y-2">
           <h2 className="text-3xl lg:text-[40px] font-bold">
-            Toronto Homes for Sale
+            {searchQuery} Homes for Sale
           </h2>
           <p className="text-gray-500 text-base lg:text-lg">
             We found 1,294 Houses in Toronto for you
@@ -52,7 +55,7 @@ const ListingsPageComponent = () => {
       <div className="mt-8">
         <ListingsList />
       </div>
-      <div className=''>
+      <div className="">
         <Pagination />
       </div>
     </div>
