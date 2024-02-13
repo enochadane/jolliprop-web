@@ -19,6 +19,9 @@ type ListingDetailsProps = {
   listing?: IListing;
 };
 
+const activeTabStyle = 'border-b-4 border-secondary font-semibold';
+const inactiveTabStyle = 'text-gray-500';
+
 const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState('overview');
@@ -47,21 +50,37 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           </button>
           <p className="text-xl">Property Details</p>
         </div>
-        <div className="flex space-x-2 text-lg">
+        <div className="flex text-lg">
           {listing?.county && (
-            <div className="flex space-x-1">
+            <div className="flex">
               <p>{listing.county}</p>
             </div>
           )}
           {listing?.area && (
-            <div className="flex space-x-1">
-              <p>{'>'}</p>
+            <div className="flex">
+              <div className="flex items-center">
+                <Image
+                  src="/images/listing/details/breadcrumb_arrow.png"
+                  alt="left arrow"
+                  width={20}
+                  height={20}
+                  className="w-full h-auto"
+                />
+              </div>
               <p>{listing.area}</p>
             </div>
           )}
           {listing?.address && (
-            <div className="flex space-x-1">
-              <p>{'>'}</p>
+            <div className="flex">
+              <div className="flex items-center">
+                <Image
+                  src="/images/listing/details/breadcrumb_arrow.png"
+                  alt="left arrow"
+                  width={20}
+                  height={20}
+                  className="w-full h-auto"
+                />
+              </div>
               <p className="font-bold">{listing.address}</p>
             </div>
           )}
@@ -97,8 +116,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     }}
                     className={`w-1/4 text-center cursor-pointer py-1 ${
                       activeTab === 'overview'
-                        ? 'border-b-2 border-secondary font-semibold '
-                        : 'text-gray-500'
+                        ? activeTabStyle
+                        : inactiveTabStyle
                     }`}
                   >
                     Overview
@@ -109,8 +128,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     }}
                     className={`w-1/4 text-center cursor-pointer py-1 ${
                       activeTab === 'facilities'
-                        ? 'border-b-2 border-secondary font-semibold '
-                        : 'text-gray-500'
+                        ? activeTabStyle
+                        : inactiveTabStyle
                     }`}
                   >
                     Facilities
@@ -121,8 +140,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     }}
                     className={`w-1/4 text-center cursor-pointer py-1 ${
                       activeTab === 'neighborhood'
-                        ? 'border-b-2 border-secondary font-semibold '
-                        : 'text-gray-500'
+                        ? activeTabStyle
+                        : inactiveTabStyle
                     }`}
                   >
                     Neighborhood
@@ -133,8 +152,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     }}
                     className={`w-1/4 text-center cursor-pointer py-1 ${
                       activeTab === 'price_and_tax_history'
-                        ? 'border-b-2 border-secondary font-semibold '
-                        : 'text-gray-500'
+                        ? activeTabStyle
+                        : inactiveTabStyle
                     }`}
                   >
                     Price and Tax history
