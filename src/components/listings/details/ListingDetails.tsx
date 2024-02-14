@@ -14,7 +14,7 @@ import ContactCard from '@components/listings/details/ContactCard';
 import ListingInfo from '@components/listings/details/ListingInfo';
 import { IListing } from '@/types/listings';
 import { dummyListings } from '../../../utils/placeholder-data';
-import ShareAndFavorite from './ShareAndFavorite';
+import ShareAndFavorite from '@components/listings/details/ShareAndFavorite';
 
 type ListingDetailsProps = {
   listing?: IListing;
@@ -40,7 +40,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   return (
     <div className="flex flex-col items-center space-y-5">
       <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col sm:flex-row space-y-5 sm:space-y-0 justify-between sm:items-center">
           <div>
             <div className="flex items-center space-x-5">
               <button onClick={() => router.back()}>
@@ -115,7 +115,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                 className="overflow-x-auto sticky top-20 bg-white pt-6"
                 style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
               >
-                <div className="flex justify-around w-[768px] md:w-auto text-base space-x-5">
+                <div className="flex justify-around w-[640px] sm:w-auto text-base space-x-5">
                   <h3
                     onClick={() => {
                       handleTabClick('overview');
@@ -165,7 +165,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     Price and Tax history
                   </h3>
                 </div>
-                <hr className="w-[768px] md:w-auto" />
+                <hr className="w-[640px] md:w-auto" />
               </div>
 
               <div>
