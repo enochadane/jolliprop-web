@@ -61,8 +61,8 @@ const Filterbar = () => {
   };
 
   return (
-    <div className="flex space-x-4 2xl:space-x-8">
-      <div className="hidden lg:flex space-x-4 2xl:space-x-8">
+    <div className="flex justify-end lg:justify-start space-x-4 items-center w-full">
+      <div className="hidden lg:flex space-x-4">
         <div className="relative" ref={dropdownRef}>
           <button
             className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[160px] text-gray-600 hover:text-gray-800 focus:outline-none relative dropdown-button"
@@ -205,22 +205,43 @@ const Filterbar = () => {
           )}
         </div>
       </div>
-      <div className="lg:hidden relative">
-        <button
-          className="cursor-pointer dropdown-button"
-          onClick={() => {
-            handleDropdownToggle('filters');
-          }}
-        >
-          {openDropdown === 'filters' ? (
-            <Image
-              src="/images/listing/close.png"
-              alt="close-icon"
-              width={32}
-              height={32}
-              className="w-full h-auto"
-            />
-          ) : (
+      <div className="flex">
+        <div className="lg:hidden relative flex items-center">
+          <button
+            className="cursor-pointer dropdown-button"
+            onClick={() => {
+              handleDropdownToggle('filters');
+            }}
+          >
+            {openDropdown === 'filters' ? (
+              <Image
+                src="/images/listing/close.png"
+                alt="close-icon"
+                width={32}
+                height={32}
+                className="w-full h-auto"
+              />
+            ) : (
+              <Image
+                src="/images/filters/Filters.png"
+                alt="filter-icon"
+                width={32}
+                height={32}
+                className="w-full h-auto"
+              />
+            )}
+          </button>
+          {openDropdown === 'filters' && (
+            <FilterOptions dropdownRef={dropdownRef} />
+          )}
+        </div>
+        <div className="relative">
+          <button
+            className="hidden lg:flex h-full items-center cursor-pointer dropdown-button"
+            onClick={() => {
+              handleDropdownToggle('filters');
+            }}
+          >
             <Image
               src="/images/filters/Filters.png"
               alt="filter-icon"
@@ -228,30 +249,11 @@ const Filterbar = () => {
               height={32}
               className="w-full h-auto"
             />
+          </button>
+          {openDropdown === 'filters' && (
+            <FilterOptions dropdownRef={dropdownRef} />
           )}
-        </button>
-        {openDropdown === 'filters' && (
-          <FilterOptions dropdownRef={dropdownRef} />
-        )}
-      </div>
-      <div className="relative">
-        <button
-          className="hidden lg:flex h-full items-center cursor-pointer dropdown-button"
-          onClick={() => {
-            handleDropdownToggle('filters');
-          }}
-        >
-          <Image
-            src="/images/filters/Filters.png"
-            alt="filter-icon"
-            width={32}
-            height={32}
-            className="w-full h-auto"
-          />
-        </button>
-        {openDropdown === 'filters' && (
-          <FilterOptions dropdownRef={dropdownRef} />
-        )}
+        </div>
       </div>
     </div>
   );

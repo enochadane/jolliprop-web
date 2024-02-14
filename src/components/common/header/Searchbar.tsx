@@ -30,7 +30,7 @@ const Searchbar = () => {
           type="text"
           placeholder="City, Neighborhood, ZIP"
           defaultValue={searchText}
-          className="bg-transparent focus:outline-none w-44 sm:w-48 md:w-64 lg:w-48 xl-2xl:w-64"
+          className="bg-transparent focus:outline-none w-44 sm:w-64 lg:w-48 xl-2xl:w-64"
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}
         />

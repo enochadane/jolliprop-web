@@ -23,7 +23,7 @@ module.exports = {
       screens: {
         xs: '365px',
         'lg-xl': '1140px',
-        'xl-2xl': '1365px',
+        'xl-2xl': '1390px',
       },
       fontFamily: {
         sans: ['var(--font-inter)'],
