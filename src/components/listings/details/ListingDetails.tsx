@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 
 import ImageDetails from '@components/listings/details/ImageDetails';
 import OverviewCard from '@components/listings/details/OverviewCard';
-import FacilitiesCard from '@components/listings/details/FacilitiesCard';
+// import FacilitiesCard from '@components/listings/details/FacilitiesCard';
 import NeighborhoodCard from '@components/listings/details/NeighborhoodCard';
 import PriceTaxHistoryCard from '@components/listings/details/PriceTaxHistoryCard';
 import SimilarHouses from '@components/listings/details/SimilarHouses';
@@ -14,6 +14,7 @@ import ContactCard from '@components/listings/details/ContactCard';
 import ListingInfo from '@components/listings/details/ListingInfo';
 import { IListing } from '@/types/listings';
 import { dummyListings } from '../../../utils/placeholder-data';
+import ShareAndFavorite from './ShareAndFavorite';
 
 type ListingDetailsProps = {
   listing?: IListing;
@@ -39,51 +40,56 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   return (
     <div className="flex flex-col items-center space-y-5">
       <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
-        <div className="flex items-center space-x-5">
-          <button onClick={() => router.back()}>
-            <Image
-              src="/images/listing/details/left-arrow.png"
-              alt="left arrow"
-              width={32}
-              height={32}
-            />
-          </button>
-          <p className="text-xl">Property Details</p>
-        </div>
-        <div className="flex text-lg">
-          {listing?.county && (
-            <div className="flex">
-              <p>{listing.county}</p>
-            </div>
-          )}
-          {listing?.area && (
-            <div className="flex">
-              <div className="flex items-center">
+        <div className="flex justify-between items-center">
+          <div>
+            <div className="flex items-center space-x-5">
+              <button onClick={() => router.back()}>
                 <Image
-                  src="/images/listing/details/breadcrumb_arrow.png"
+                  src="/images/listing/details/left-arrow.png"
                   alt="left arrow"
-                  width={20}
-                  height={20}
-                  className="w-full h-auto"
+                  width={32}
+                  height={32}
                 />
-              </div>
-              <p>{listing.area}</p>
+              </button>
+              <p className="text-xl">Property Details</p>
             </div>
-          )}
-          {listing?.address && (
-            <div className="flex">
-              <div className="flex items-center">
-                <Image
-                  src="/images/listing/details/breadcrumb_arrow.png"
-                  alt="left arrow"
-                  width={20}
-                  height={20}
-                  className="w-full h-auto"
-                />
-              </div>
-              <p className="font-bold">{listing.address}</p>
+            <div className="flex text-lg">
+              {listing?.county && (
+                <div className="flex">
+                  <p>{listing.county}</p>
+                </div>
+              )}
+              {listing?.area && (
+                <div className="flex">
+                  <div className="flex items-center">
+                    <Image
+                      src="/images/listing/details/breadcrumb_arrow.png"
+                      alt="left arrow"
+                      width={20}
+                      height={20}
+                      className="w-full h-auto"
+                    />
+                  </div>
+                  <p>{listing.area}</p>
+                </div>
+              )}
+              {listing?.address && (
+                <div className="flex">
+                  <div className="flex items-center">
+                    <Image
+                      src="/images/listing/details/breadcrumb_arrow.png"
+                      alt="left arrow"
+                      width={20}
+                      height={20}
+                      className="w-full h-auto"
+                    />
+                  </div>
+                  <p className="font-bold">{listing.address}</p>
+                </div>
+              )}
             </div>
-          )}
+          </div>
+          <ShareAndFavorite />
         </div>
 
         <ImageDetails photos={listing?.photos} />
@@ -114,7 +120,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     onClick={() => {
                       handleTabClick('overview');
                     }}
-                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                    className={`w-1/3 text-center cursor-pointer py-1 ${
                       activeTab === 'overview'
                         ? activeTabStyle
                         : inactiveTabStyle
@@ -122,7 +128,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   >
                     Overview
                   </h3>
-                  <h3
+                  {/* <h3
                     onClick={() => {
                       handleTabClick('facilities');
                     }}
@@ -133,12 +139,12 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     }`}
                   >
                     Facilities
-                  </h3>
+                  </h3> */}
                   <h3
                     onClick={() => {
                       handleTabClick('neighborhood');
                     }}
-                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                    className={`w-1/3 text-center cursor-pointer py-1 ${
                       activeTab === 'neighborhood'
                         ? activeTabStyle
                         : inactiveTabStyle
@@ -150,7 +156,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                     onClick={() => {
                       handleTabClick('price_and_tax_history');
                     }}
-                    className={`w-1/4 text-center cursor-pointer py-1 ${
+                    className={`w-1/3 text-center cursor-pointer py-1 ${
                       activeTab === 'price_and_tax_history'
                         ? activeTabStyle
                         : inactiveTabStyle
@@ -170,12 +176,12 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   </div>
                 </div>
 
-                <div id="facilities">
+                {/* <div id="facilities">
                   <h2 className="text-2xl font-semibold">Facilities</h2>
                   <div>
                     <FacilitiesCard />
                   </div>
-                </div>
+                </div> */}
 
                 <div id="neighborhood">
                   <h2 className="text-2xl font-semibold">Neighborhood</h2>
