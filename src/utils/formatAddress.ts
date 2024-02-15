@@ -20,7 +20,7 @@ export const formatAddress = (
     if (formattedAddress) {
       formattedAddress += ', ';
     }
-    formattedAddress += country;
+    formattedAddress += country.slice(0, 2);
   }
 
   return formattedAddress;

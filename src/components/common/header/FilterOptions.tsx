@@ -11,7 +11,7 @@ type DropdownProps = {
 const FilterOptions = ({ dropdownRef }: DropdownProps) => {
   return (
     <div
-      className="fixed lg:absolute bg-white border rounded-xl w-full lg:w-72 px-2 mt-14 lg:mt-3 z-10 right-0 left-0 bottom-0 top-7 lg:left-auto lg:bottom-auto lg:top-auto space-y-3 py-6 lg:py-0"
+      className="fixed lg:absolute bg-white border rounded-xl w-full lg:w-72 px-2 mt-14 lg:mt-8 z-10 right-0 left-0 bottom-0 top-7 lg:left-auto lg:bottom-auto lg:top-auto space-y-3 py-6 lg:py-0"
       ref={dropdownRef}
     >
       <div>
@@ -29,7 +29,7 @@ const FilterOptions = ({ dropdownRef }: DropdownProps) => {
         </button>
       </div>
 
-      <button className="lg:hidden px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
+      <button className="xl-2xl:hidden px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center space-x-3">
             <div>

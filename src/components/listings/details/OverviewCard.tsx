@@ -1,15 +1,21 @@
 import React from 'react';
 import Image from 'next/image';
+import { formatDate } from '@/utils/formatDate';
 
 type OverviewCardProps = {
-  additionalText?: string;
+  overviewData: {
+    yearBuilt?: string;
+    style?: string;
+    garage?: number;
+    additionalText?: string;
+  };
 };
 
-const OverviewCard = ({ additionalText }: OverviewCardProps) => {
+const OverviewCard = ({ overviewData }: OverviewCardProps) => {
   return (
     <div className="py-5">
-      <div className="grid grid-cols-2 gap-5 lg:flex lg:space-x-2">
-        <div className="border rounded-lg p-4 lg:w-1/3">
+      <div className="flex space-x-2 lg:space-x-5">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/built_year.png"
@@ -19,11 +25,14 @@ const OverviewCard = ({ additionalText }: OverviewCardProps) => {
             />
           </div>
           <div>
-            <p className="text-lg text-gray-600">Years Built</p>
-            <p className="text-xl font-medium">23 January 2018</p>
+            <p className="text-sm lg:text-base text-gray-600">Years Built</p>
+            <p className="text-base lg:text-lg font-medium">
+              {/* {formatDate(overviewData.yearBuilt)} */}
+              23 January 2018
+            </p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 lg:w-1/3">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/house.png"
@@ -33,11 +42,13 @@ const OverviewCard = ({ additionalText }: OverviewCardProps) => {
             />
           </div>
           <div>
-            <p className="text-lg text-gray-600">Home type</p>
-            <p className="text-xl font-medium">Single Family</p>
+            <p className="text-sm lg:text-base text-gray-600">Style</p>
+            <p className="text-base lg:text-lg font-medium">
+              {overviewData.style}
+            </p>
           </div>
         </div>
-        <div className="border rounded-lg p-4 lg:w-1/3">
+        <div className="border rounded-lg p-2 lg:p-4 w-1/3">
           <div className="mb-3">
             <Image
               src="/images/listing/details/car.png"
@@ -47,8 +58,10 @@ const OverviewCard = ({ additionalText }: OverviewCardProps) => {
             />
           </div>
           <div>
-            <p className="text-lg text-gray-600">Garage</p>
-            <p className="text-xl font-medium">Single Garage</p>
+            <p className="text-sm lg:text-base text-gray-600">Garage</p>
+            <p className="text-base lg:text-lg font-medium">
+              {overviewData.garage}
+            </p>
           </div>
         </div>
         {/* <div className="border rounded-lg p-4 lg:w-1/4">
@@ -67,7 +80,7 @@ const OverviewCard = ({ additionalText }: OverviewCardProps) => {
         </div> */}
       </div>
       <div className="space-y-5 py-5">
-        <p>{additionalText}</p>
+        <p>{overviewData.additionalText}</p>
       </div>
     </div>
   );

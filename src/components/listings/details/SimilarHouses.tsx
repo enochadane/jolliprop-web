@@ -8,19 +8,19 @@ const SimilarHouses = ({ listings }: IListingsListProps) => {
     <div className="pt-10 space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-4xl font-bold">Similar House</h1>
-          <p className="text-gray-600 text-lg">
-            We found similar house for you
+          <h1 className="text-2xl lg:text-4xl font-bold">Similar Homes</h1>
+          <p className="text-gray-600 text-sm lg:text-lg">
+            We found similar homes for you
           </p>
         </div>
         <div>
-          <button className="text-secondary font-semibold bg-sale-tag-bg px-5 py-2 rounded-full">
+          <button className="text-secondary font-semibold text-sm lg:text-base bg-sale-tag-bg px-5 py-2 rounded-full">
             See All
           </button>
         </div>
       </div>
       <div className="w-full flex justify-center lg:justify-start">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl-2xl:grid-cols-4  gap-x-4 gap-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl-2xl:grid-cols-4 gap-x-4 gap-y-6 w-full">
           {listings?.map((listing) => (
             <ListingItem key={listing.uuid} listing={listing} liked={false} />
           ))}

@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 
-import PrimaryButton from '../../../components/common/PrimaryButton';
+import PrimaryButton from '@components/common/PrimaryButton';
+import { formatAddress } from '@/utils/formatAddress';
 
-const ContactCard = () => {
+type ContactCardProps = {
+  listingAddress: {
+    address?: string;
+    county?: string;
+    area?: string;
+  };
+};
+
+const ContactCard = ({ listingAddress }: ContactCardProps) => {
+  const formattedAddress = formatAddress(
+    listingAddress.address,
+    listingAddress.area,
+    listingAddress.county
+  );
+
+  useEffect(() => {}, [listingAddress]);
+
   return (
     <div className="w-full bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px] sticky top-24">
       <div>
@@ -55,10 +72,12 @@ const ContactCard = () => {
         </div>
 
         <div className="flex items-start justify-start space-x-2 rounded-2xl bg-input-bg px-4 py-2 h-28 focus:outline-none">
-          <textarea
-            defaultValue="I would like more information regarding a property at 4302-33 Lombard Street, Toronto, ON"
-            className="bg-transparent focus:outline-none w-full h-24"
-          />
+          {formattedAddress && (
+            <textarea
+              defaultValue={`I would like more information regarding a property at ${formattedAddress}`}
+              className="bg-transparent focus:outline-none w-full h-24"
+            />
+          )}
         </div>
       </div>
       <div className="">

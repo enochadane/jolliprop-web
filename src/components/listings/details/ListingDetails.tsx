@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
@@ -27,6 +27,51 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState('overview');
 
+  // Refs for each section
+  const overviewRef = useRef(null);
+  const neighborhoodRef = useRef(null);
+  const priceAndTaxHistoryRef = useRef(null);
+
+  // Observer options
+  // const options = {
+  //   root: null,
+  //   rootMargin: '0px',
+  //   threshold: 0.5, // Intersection threshold
+  // };
+
+  // const handleIntersection = (entries: IntersectionObserverEntry[]) => {
+  //   entries.forEach((entry) => {
+  //     const { target, isIntersecting } = entry;
+  //     const id = target.getAttribute('id');
+
+  //     if (isIntersecting) {
+  //       setActiveTab(id as string);
+  //     }
+  //   });
+  // };
+
+  // useEffect(() => {
+  //   const observer = new IntersectionObserver(handleIntersection, options);
+
+  //   // Observe each section
+  //   if (overviewRef.current) {
+  //     observer.observe(overviewRef.current);
+  //   }
+
+  //   if (neighborhoodRef.current) {
+  //     observer.observe(neighborhoodRef.current);
+  //   }
+
+  //   if (priceAndTaxHistoryRef.current) {
+  //     observer.observe(priceAndTaxHistoryRef.current);
+  //   }
+
+  //   return () => {
+  //     // Cleanup on component unmount
+  //     observer.disconnect();
+  //   };
+  // }, []);
+
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
     const element = document.getElementById(tab.toLowerCase());
@@ -41,8 +86,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
     <div className="flex flex-col items-center space-y-5">
       <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
         <div className="flex flex-col sm:flex-row space-y-5 sm:space-y-0 justify-between sm:items-center">
-          <div>
-            <div className="flex items-center space-x-5">
+          <div className="flex items-center flex-wrap">
+            <div className="flex items-center space-x-2">
               <button onClick={() => router.back()}>
                 <Image
                   src="/images/listing/details/left-arrow.png"
@@ -51,12 +96,23 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   height={32}
                 />
               </button>
-              <p className="text-xl">Property Details</p>
+              <p className="text-lg">Back to Search</p>
             </div>
+            {listing?.county && (
+              <div className="flex items-center">
+                <Image
+                  src="/images/listing/details/breadcrumb_arrow.png"
+                  alt="left arrow"
+                  width={20}
+                  height={20}
+                  className="w-full h-auto"
+                />
+              </div>
+            )}
             <div className="flex text-lg">
               {listing?.county && (
                 <div className="flex">
-                  <p>{listing.county}</p>
+                  <p className="uppercase">{listing.county.slice(0, 2)}</p>
                 </div>
               )}
               {listing?.area && (
@@ -107,6 +163,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                 squareFeet: listing?.squareFeet,
                 price: listing?.price,
                 saleOrRent: listing?.saleOrRent,
+                date: listing?.createdAt,
               }}
             />
 
@@ -169,10 +226,17 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               </div>
 
               <div>
-                <div id="overview">
+                <div id="overview" ref={overviewRef}>
                   <h2 className="text-2xl font-semibold">Overview</h2>
                   <div>
-                    <OverviewCard additionalText={listing?.additionalText} />
+                    <OverviewCard
+                      overviewData={{
+                        yearBuilt: listing?.yearBuilt,
+                        style: listing?.style,
+                        garage: listing?.garage,
+                        additionalText: listing?.additionalText,
+                      }}
+                    />
                   </div>
                 </div>
 
@@ -183,14 +247,14 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   </div>
                 </div> */}
 
-                <div id="neighborhood">
+                <div id="neighborhood" ref={neighborhoodRef}>
                   <h2 className="text-2xl font-semibold">Neighborhood</h2>
                   <div>
                     <NeighborhoodCard />
                   </div>
                 </div>
 
-                <div id="price_and_tax_history">
+                <div id="price_and_tax_history" ref={priceAndTaxHistoryRef}>
                   <h2 className="text-2xl font-semibold">
                     Price and Tax History
                   </h2>
@@ -202,7 +266,13 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
             </div>
           </div>
           <div className="hidden lg-xl:flex justify-start w-[30%]">
-            <ContactCard />
+            <ContactCard
+              listingAddress={{
+                address: listing?.address,
+                county: listing?.county,
+                area: listing?.area,
+              }}
+            />
           </div>
         </div>
       </div>
