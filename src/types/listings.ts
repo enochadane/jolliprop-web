@@ -42,6 +42,9 @@ export interface IListing {
   area: string;
   county: string;
   rooms: number;
+  style: string;
+  yearBuilt: string;
+  garage: number;
   additionalRooms: number;
   photos: string[];
   createdAt: string;

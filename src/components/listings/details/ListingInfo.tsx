@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 import { formatAddress } from '@/utils/formatAddress';
 import { formatPrice } from '@/utils/formatBudget';
+import { calculateRelativeTime } from '@/utils/calculateRelativeTime';
 
 type ListingInfoProps = {
   listingInfo: {
@@ -17,12 +18,11 @@ type ListingInfoProps = {
     squareFeet?: string;
     price?: number;
     saleOrRent?: string;
+    date?: string;
   };
 };
 
 const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
-
-
   return (
     <div className="space-y-5">
       <div className="flex justify-between items-center w-full">
@@ -69,11 +69,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
           <div>
             <p className="text-2xl font-semibold">{listingInfo.address}</p>
             <p className="text-lg">
-              {formatAddress(
-                listingInfo.address,
-                listingInfo.area,
-                listingInfo.county
-              )}
+              {formatAddress(listingInfo.area, listingInfo.county)}
             </p>
           </div>
         </div>
@@ -118,26 +114,28 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                 {listingInfo.bathrooms} Bath
               </span>
             </div>
-          </div>
 
-          {listingInfo.squareFeet && (
-            <div className="flex items-center space-x-2">
-              <Image
-                src="/images/listing/details/resize-square-black.png"
-                alt="shower icon"
-                width={20}
-                height={20}
-              />
-              <span className="text-[16px]">
-                {listingInfo.squareFeet}
-                <sup>2</sup>
-              </span>
-            </div>
-          )}
+            {listingInfo.squareFeet && (
+              <div className="flex items-center space-x-2">
+                <Image
+                  src="/images/listing/details/resize-square-black.png"
+                  alt="shower icon"
+                  width={20}
+                  height={20}
+                />
+                <span className="text-[16px]">
+                  {listingInfo.squareFeet}
+                  <sup>2</sup>
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex lg:flex-col justify-between items-end space-y-1">
-          <p className="hidden lg:flex text-gray-500">Posted 2 hours ago</p>
+          <p className="hidden lg:flex text-gray-500">
+            Listed {calculateRelativeTime(listingInfo.date as string)} ago
+          </p>
 
           <div className="flex flex-col">
             <p className="text-3xl font-bold lg:hidden">

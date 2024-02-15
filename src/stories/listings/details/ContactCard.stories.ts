@@ -15,5 +15,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Base: Story = {
-  args: {},
+  args: {
+    listingAddress: {
+      address: '37 Fern Avenue',
+      area: 'Toronto',
+      county: 'ON',
+    },
+  },
 };

@@ -22,11 +22,9 @@ module.exports = {
       },
       screens: {
         xs: '365px',
-        'lg-xl': '1140px',
-        'xl-2xl': '1390px',
-      },
-      fontFamily: {
-        sans: ['var(--font-inter)'],
+        lg: '1064px',
+        'lg-xl': '1220px',
+        'xl-2xl': '1435px',
       },
     },
   },
