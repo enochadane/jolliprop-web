@@ -1,5 +1,5 @@
 const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and} = require('drizzle-orm');
+const { eq, desc, isNull, inArray, and, between, gte, lte} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
@@ -52,14 +52,22 @@ class RetsRepository {
     const tableWhere = [];
     const mappedFieldNames = {"city": "municipality"};
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
+    const page = searchCriteria.page ? searchCriteria.page : 0;
     Object.keys(searchCriteria).forEach((srchFld) => {
-      if (mappedFieldNames[srchFld]) {
-        tableWhere.push(eq(RetsData[mappedFieldNames[srchFld]], searchCriteria[srchFld]));
-      } else if (RetsData[srchFld]) {
-        tableWhere.push(eq(RetsData[srchFld], searchCriteria[srchFld]));
+      const retsSrchFld = (mappedFieldNames[srchFld])?mappedFieldNames[srchFld]:srchFld;
+      if (searchCriteria[srchFld]['eq']) {
+        tableWhere.push(eq(RetsData[retsSrchFld], searchCriteria[srchFld]['eq']));        
+      } else if (searchCriteria[srchFld]['set']) {
+        tableWhere.push(inArray(RetsData[retsSrchFld], searchCriteria[srchFld]['set']))
+      } else if (searchCriteria[srchFld]['min'] && searchCriteria[srchFld]['max']) {
+        tableWhere.push(between(RetsData[retsSrchFld], searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']))
+      } else if (searchCriteria[srchFld]['min']) {
+        tableWhere.push(gte(RetsData[retsSrchFld], searchCriteria[srchFld]['min']))
+      } else if (searchCriteria[srchFld]['max']) {
+        tableWhere.push(lte(RetsData[retsSrchFld], searchCriteria[srchFld]['max']))
       }
     })
-    const result = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).orderBy(desc(RetsData.createdAt));
+    const result = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).offset((page * limit)).orderBy(desc(RetsData.createdAt));
     
     return result;
   }

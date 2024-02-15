@@ -8,3 +8,5 @@ export default {
     connectionString: process.env.NEON_URL as string,
   }  
 } satisfies Config;
+
+
