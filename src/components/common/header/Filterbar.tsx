@@ -61,8 +61,8 @@ const Filterbar = () => {
   };
 
   return (
-    <div className="flex justify-end lg:justify-start space-x-4 items-center w-full">
-      <div className="hidden lg:flex space-x-4">
+    <div className="flex justify-end lg:justify-between space-x-4 2xl:space-x-8 items-center lg:w-full">
+      <div className="hidden lg:flex space-x-4 2xl:space-x-8">
         <div className="relative" ref={dropdownRef}>
           <button
             className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[160px] text-gray-600 hover:text-gray-800 focus:outline-none relative dropdown-button"
@@ -205,8 +205,8 @@ const Filterbar = () => {
           )}
         </div>
       </div>
-      <div className="flex">
-        <div className="lg:hidden relative flex items-center">
+      <div className="flex w-7">
+        <div className="lg:hidden relative flex items-center w-full">
           <button
             className="cursor-pointer dropdown-button"
             onClick={() => {
@@ -235,9 +235,9 @@ const Filterbar = () => {
             <FilterOptions dropdownRef={dropdownRef} />
           )}
         </div>
-        <div className="relative">
+        <div className="hidden lg:flex relative w-full">
           <button
-            className="hidden lg:flex h-full items-center cursor-pointer dropdown-button"
+            className="h-full w-full items-center cursor-pointer dropdown-button"
             onClick={() => {
               handleDropdownToggle('filters');
             }}

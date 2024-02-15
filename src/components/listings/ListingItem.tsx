@@ -14,7 +14,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
   return (
     <Link href={`/for-sale/${listing.mlsNumber}`}>
-      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412px] h-[467px] cursor-pointer">
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412p h-[467px] cursor-pointer">
         <div className="relative">
           <div
             className={`${
@@ -135,9 +135,18 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             </div>
           </div>
 
-          <div className="border-gray-200 px-4">
+          <div className="px-4">
             <p className="text-base truncate">
               {formatAddress(listing.address, listing.area, listing.county)}
+            </p>
+          </div>
+
+          <div className="px-4">
+            <p className="text-xs text-gray-500 truncate">
+              <span>
+                MLS<sup>®</sup>
+              </span>
+              {` #: ${listing.mlsNumber}`}
             </p>
           </div>
 
