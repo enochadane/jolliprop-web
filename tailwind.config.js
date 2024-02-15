@@ -9,6 +9,11 @@ module.exports = {
         footer: '#C7DEF4',
         'favorite-bg': '#FFE8E8',
         'input-bg': '#F5F5F5',
+        'sale-tag-bg': '#D6EAF8',
+        'rent-tag-bg': '#E4F2C6',
+        'rent-text': '#4C8216',
+        'open-house-bg': '#C7DEF4',
+        'filter-dropdown-bg': '#E5F2FF',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -16,11 +21,10 @@ module.exports = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       screens: {
-        'lg-xl': '1140px',
-        'xl-2xl': '1350px',
-      },
-      fontFamily: {
-        sans: ['var(--font-inter)'],
+        xs: '365px',
+        lg: '1064px',
+        'lg-xl': '1220px',
+        'xl-2xl': '1435px',
       },
     },
   },

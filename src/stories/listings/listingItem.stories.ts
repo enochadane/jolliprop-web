@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import ListingItem from '../../components/listings/ListingItem';
-import { dummyListingData } from '../../utils/placeholder-data';
+import { dummyListings } from '../../utils/placeholder-data';
 
 const meta = {
   title: 'Listings/ListingItem',
@@ -18,13 +18,13 @@ type Story = StoryObj<typeof meta>;
 export const Base: Story = {
   args: {
     liked: false,
-    listing: dummyListingData[0],
+    listing: dummyListings[0],
   },
 };
 
 export const LikedListing: Story = {
   args: {
     liked: true,
-    listing: dummyListingData[0],
+    listing: dummyListings[0],
   },
 };

@@ -1,3 +1,5 @@
+import { Dispatch, SetStateAction } from 'react';
+
 export interface IListing {
   uuid: string;
   totalParkingSpaces: string;
@@ -40,6 +42,9 @@ export interface IListing {
   area: string;
   county: string;
   rooms: number;
+  style: string;
+  yearBuilt: string;
+  garage: number;
   additionalRooms: number;
   photos: string[];
   createdAt: string;
@@ -52,4 +57,13 @@ export interface IListingsListProps {
 export interface IListingItemProps {
   listing: IListing;
   liked: boolean;
+}
+
+export interface IListingsContextProps {
+  listings: IListing[];
+  setListings: Dispatch<SetStateAction<any>>;
+  searchQuery: string;
+  setSearchQuery: Dispatch<SetStateAction<any>>;
+  loading: boolean;
+  setLoading: Dispatch<SetStateAction<any>>;
 }

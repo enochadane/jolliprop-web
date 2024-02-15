@@ -5,9 +5,7 @@ import NewsLetterSubscription from './NewsLetterSubscription';
 import LogoAndSocials from './LogoAndSocials';
 import Policies from './Policies';
 
-type FooterProps = {};
-
-const Footer = (props: FooterProps) => {
+const Footer = () => {
   return (
     <div>
       <PopularSearchList />

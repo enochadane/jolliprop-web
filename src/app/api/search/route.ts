@@ -6,12 +6,14 @@ export const POST = async (req: Request) => {
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings(data);
 
-  const processedResults = await Promise.all(results.map(async (listing) => {
-    const photos = await retsDB.getPhotos(listing.ml_num);
-    return {
+  const processedResults = await Promise.all(
+    results.map(async (listing) => {
+      const photos = await retsDB.getPhotos(listing.ml_num);
+      return {
         ...listing,
-        photos: photos
-    }
-  }));
+        photos: photos,
+      };
+    })
+  );
   return NextResponse.json({ listings: processedResults }, { status: 200 });
 }

@@ -14,20 +14,21 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
   return (
     <Link href={`/for-sale/${listing.mlsNumber}`}>
-      <div className="bg-white rounded-lg shadow-md overflow-hidden w-[312px] h-[467px] mr-2 cursor-pointer">
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412p h-[467px] cursor-pointer">
         <div className="relative">
           <div
             className={`${
               liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
             } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
           ></div>
-          {liked ? (
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
-              onClick={() => {
-                setLiked(!liked);
-              }}
-            >
+          <div
+            className="absolute top-4 right-4 cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault();
+              setLiked(!liked);
+            }}
+          >
+            {liked ? (
               <Image
                 src="/images/listing/favorite-red.png"
                 alt="door icon"
@@ -35,14 +36,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 height={32}
                 className="w-full h-auto"
               />
-            </div>
-          ) : (
-            <div
-              className="absolute top-4 right-4 cursor-pointer"
-              onClick={() => {
-                setLiked(!liked);
-              }}
-            >
+            ) : (
               <Image
                 src="/images/listing/favorite.png"
                 alt="door icon"
@@ -50,8 +44,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                 height={32}
                 className="w-full h-auto"
               />
-            </div>
-          )}
+            )}
+          </div>
           {true && (
             <div className="flex absolute top-4 left-4 bg-white px-2 py-1.5 space-x-1 rounded">
               <Image
@@ -63,40 +57,53 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               <p className="font-semibold text-sm text-secondary">Open House</p>
             </div>
           )}
-          <div
-            className={`absolute font-semibold text-sm top-4 text-gray-500 bg-white px-2 py-1.5 rounded ${
-              true ? 'left-36' : 'left-4'
-            }`}
-          >
+          <div className="absolute font-semibold text-sm top-4 text-gray-500 bg-white px-2 py-1.5 rounded left-36">
             {calculateRelativeTime(listing.createdAt)}
           </div>
-          <div className=''>
-            <Image
-              src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing.photos[0]}`}
-              alt="Listing Image"
-              width={312}
-              height={260}
-              className="w-full h-auto"
-            />
+          <div className="">
+            {listing?.photos && listing.photos?.length > 0 ? (
+              <Image
+                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing?.photos[0]}`}
+                alt="Listing Image"
+                width={312}
+                height={260}
+                className="w-full h-64"
+              />
+            ) : (
+              <Image
+                src="https://complego.com/jolli/images/listing-01.jpg"
+                alt="Listing Image"
+                width={312}
+                height={260}
+                className="w-full h-64"
+              />
+            )}
           </div>
-          <div className="flex justify-center absolute bottom-2 w-full">
-            <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
-              <p className="font-semibold text-white opacity-100">
-                <span>1</span>
-                <span className="mx-1">of</span>
-                <span>{listing.photos.length}</span>
-              </p>
+          {listing.photos && listing.photos.length > 0 && (
+            <div className="flex justify-center absolute bottom-2 w-full">
+              <div className="bg-black bg-opacity-30 px-3 py-1 rounded-full">
+                <p className="font-semibold text-white opacity-100">
+                  <span>1</span>
+                  <span className="mx-1">of</span>
+                  <span>{listing?.photos?.length}</span>
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
-        <div className="p-4 space-y-5">
-          <div className="space-y-2">
-            <p className="text-3xl font-extrabold">
-              {formatPrice(listing.price)}
-            </p>
+        <div className="pt-5 space-y-4 h-[207px] relative">
+          <div className="space-y-2 px-4">
+            <div className="flex items-start">
+              <p className="text-[26px] font-bold">
+                {formatPrice(listing.price)}
+              </p>
+              {listing.saleOrRent !== 'Sale' && (
+                <span className="text-base font-medium ml-1">/mo</span>
+              )}
+            </div>
 
-            <div className="flex items-center justify-start space-x-5">
+            <div className="flex items-center justify-start space-x-2.5">
               <div className="flex space-x-2">
                 <Image
                   src="/images/listing/bed.png"
@@ -128,23 +135,56 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             </div>
           </div>
 
-          <div className="border-gray-200">
-            <p className="text-[16px]">
+          <div className="px-4">
+            <p className="text-base truncate">
               {formatAddress(listing.address, listing.area, listing.county)}
             </p>
           </div>
 
-          <div className="flex items-center justify-between">
-            <div className="flex space-x-2 items-center bg-blue-100 py-1 px-2 rounded-md">
-              <Image
-                src="/images/listing/$.png"
-                alt="shower icon"
-                width={16}
-                height={16}
-              />
-              <span className="text-secondary tracking-tighter font-semibold">
-                {listing.saleOrRent === 'Sale' ? 'For Sale' : 'For Rent'}
+          <div className="px-4">
+            <p className="text-xs text-gray-500 truncate">
+              <span>
+                MLS<sup>®</sup>
               </span>
+              {` #: ${listing.mlsNumber}`}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between w-full px-4 absolute bottom-4">
+            <div>
+              {listing.saleOrRent === 'Sale' ? (
+                <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
+                  <div className="flex space-x-1">
+                    <div>
+                      <Image
+                        src="/images/listing/$.png"
+                        alt="USD icon"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <span className="text-secondary text-sm font-semibold">
+                      For Sale
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex space-x-2 items-center bg-rent-tag-bg py-1 px-2 rounded-md">
+                  <div className="flex space-x-1">
+                    <div>
+                      <Image
+                        src="/images/listing/rent.png"
+                        alt="rent icon"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <span className="text-rent-text text-sm font-semibold">
+                      For Rent
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
             {listing.squareFeet && (
               <div className="flex items-center space-x-2">

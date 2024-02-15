@@ -1,8 +1,6 @@
 import React from 'react';
 
-type Props = {};
-
-const FacilitiesCard = (props: Props) => {
+const FacilitiesCard = () => {
   return (
     <div className="border rounded-2xl my-5">
       <div className="flex flex-col lg:flex-row border-b">
