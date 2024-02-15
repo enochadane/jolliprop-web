@@ -19,7 +19,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
         <Link href="/">
           <div className="hidden lg-xl:block">
             <Image
-              src="/images/logo_with_nam.png"
+              src="/images/logo_with_name.png"
               alt="Jolliprop Logo"
               width={200}
               height={55}
