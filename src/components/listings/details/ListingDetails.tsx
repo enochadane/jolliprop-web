@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+
+import { useInView } from 'react-intersection-observer';
 
 import ImageDetails from '@components/listings/details/ImageDetails';
 import OverviewCard from '@components/listings/details/OverviewCard';
@@ -27,50 +29,27 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState('overview');
 
-  // Refs for each section
-  const overviewRef = useRef(null);
-  const neighborhoodRef = useRef(null);
-  const priceAndTaxHistoryRef = useRef(null);
+  const [overviewRef, inViewOverview] = useInView({
+    threshold: 0.5,
+  });
 
-  // Observer options
-  // const options = {
-  //   root: null,
-  //   rootMargin: '0px',
-  //   threshold: 0.5, // Intersection threshold
-  // };
+  const [neighborhoodRef, inViewNeighborhood] = useInView({
+    threshold: 1,
+  });
 
-  // const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-  //   entries.forEach((entry) => {
-  //     const { target, isIntersecting } = entry;
-  //     const id = target.getAttribute('id');
+  const [priceAndTaxRef, inViewPriceAndTax] = useInView({
+    threshold: 1,
+  });
 
-  //     if (isIntersecting) {
-  //       setActiveTab(id as string);
-  //     }
-  //   });
-  // };
-
-  // useEffect(() => {
-  //   const observer = new IntersectionObserver(handleIntersection, options);
-
-  //   // Observe each section
-  //   if (overviewRef.current) {
-  //     observer.observe(overviewRef.current);
-  //   }
-
-  //   if (neighborhoodRef.current) {
-  //     observer.observe(neighborhoodRef.current);
-  //   }
-
-  //   if (priceAndTaxHistoryRef.current) {
-  //     observer.observe(priceAndTaxHistoryRef.current);
-  //   }
-
-  //   return () => {
-  //     // Cleanup on component unmount
-  //     observer.disconnect();
-  //   };
-  // }, []);
+  const activeTabScroll = () => {
+    if (inViewOverview) {
+      return 'overview';
+    } else if (inViewNeighborhood && !inViewOverview) {
+      return 'neighborhood';
+    } else if (inViewPriceAndTax && !inViewNeighborhood && !inViewOverview) {
+      return 'price_and_tax_history';
+    }
+  };
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
@@ -85,7 +64,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
   return (
     <div className="flex flex-col items-center space-y-5">
       <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
-        <div className="flex flex-col sm:flex-row space-y-5 sm:space-y-0 justify-between sm:items-center">
+        <div className="flex flex-col md:flex-row space-y-5 md:space-y-0 justify-between md:items-center">
           <div className="flex items-center flex-wrap">
             <div className="flex items-center space-x-2">
               <button onClick={() => router.back()}>
@@ -178,7 +157,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                       handleTabClick('overview');
                     }}
                     className={`w-1/3 text-center cursor-pointer py-1 ${
-                      activeTab === 'overview'
+                      activeTab === 'overview' &&
+                      activeTabScroll() === 'overview'
                         ? activeTabStyle
                         : inactiveTabStyle
                     }`}
@@ -202,7 +182,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                       handleTabClick('neighborhood');
                     }}
                     className={`w-1/3 text-center cursor-pointer py-1 ${
-                      activeTab === 'neighborhood'
+                      activeTab === 'neighborhood' ||
+                      activeTabScroll() === 'neighborhood'
                         ? activeTabStyle
                         : inactiveTabStyle
                     }`}
@@ -214,7 +195,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                       handleTabClick('price_and_tax_history');
                     }}
                     className={`w-1/3 text-center cursor-pointer py-1 ${
-                      activeTab === 'price_and_tax_history'
+                      activeTab === 'price_and_tax_history' ||
+                      activeTabScroll() === 'price_and_tax_history'
                         ? activeTabStyle
                         : inactiveTabStyle
                     }`}
@@ -254,7 +236,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   </div>
                 </div>
 
-                <div id="price_and_tax_history" ref={priceAndTaxHistoryRef}>
+                <div id="price_and_tax_history" ref={priceAndTaxRef}>
                   <h2 className="text-2xl font-semibold">
                     Price and Tax History
                   </h2>
