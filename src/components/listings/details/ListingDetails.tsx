@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { useInView } from 'react-intersection-observer';
@@ -91,7 +92,9 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
             <div className="flex text-lg">
               {listing?.county && (
                 <div className="flex">
-                  <p className="uppercase">{listing.county.slice(0, 2)}</p>
+                  <Link href="#" className="uppercase">
+                    {listing.county.slice(0, 2)}
+                  </Link>
                 </div>
               )}
               {listing?.area && (
@@ -105,7 +108,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                       className="w-full h-auto"
                     />
                   </div>
-                  <p>{listing.area}</p>
+                  <Link href="#">{listing.municipality}</Link>
                 </div>
               )}
               {listing?.address && (
@@ -240,7 +243,10 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   <h2 className="text-2xl font-semibold">
                     Price and Tax History
                   </h2>
-                  <div>
+                  <div
+                    className="overflow-x-auto"
+                    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                  >
                     <PriceTaxHistoryCard />
                   </div>
                 </div>
