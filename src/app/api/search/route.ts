@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-const { RetsRepository } = require('@/repositories/RetsRepository');
+import { NextResponse } from 'next/server';
+import { RetsRepository } from '../../../repositories/RetsRepository';
 
 export const POST = async (req: Request) => {
   const data = await req.json();
@@ -7,7 +7,7 @@ export const POST = async (req: Request) => {
   const results = await retsDB.getListings(data);
 
   const processedResults = await Promise.all(
-    results.map(async (listing) => {
+    results['listings'].map(async (listing: any) => {
       const photos = await retsDB.getPhotos(listing.ml_num);
       return {
         ...listing,
@@ -15,5 +15,5 @@ export const POST = async (req: Request) => {
       };
     })
   );
-  return NextResponse.json({ listings: processedResults }, { status: 200 });
-}
+  return NextResponse.json({ 'numResults': results['numResults'], 'listings': processedResults }, { status: 200 });
+};

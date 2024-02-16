@@ -1,5 +1,5 @@
 const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and, between, gte, lte} = require('drizzle-orm');
+const { eq, desc, isNull, inArray, and, between, gte, lte, count} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
@@ -83,9 +83,12 @@ class RetsRepository {
         tableWhere.push(lte(RetsData[retsSrchFld], searchCriteria[srchFld]['max']))
       }
     })
-    const result = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).offset((page * limit)).orderBy(desc(RetsData.createdAt));
+
+    const numberOfListings = await this.db.select({ value: count() }).from(RetsData).where(and(...tableWhere));
+
+    const listings = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).offset((page * limit)).orderBy(desc(RetsData.createdAt));
     
-    return result;
+    return {"numResults": numberOfListings[0].value, "listings": listings};
   };
 
   getPhotos = async (mlnum) => {
