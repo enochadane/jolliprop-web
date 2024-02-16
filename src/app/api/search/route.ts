@@ -7,7 +7,7 @@ export const POST = async (req: Request) => {
   const results = await retsDB.getListings(data);
 
   const processedResults = await Promise.all(
-    results.map(async (listing) => {
+    results.map(async (listing: any) => {
       const photos = await retsDB.getPhotos(listing.ml_num);
       return {
         ...listing,
