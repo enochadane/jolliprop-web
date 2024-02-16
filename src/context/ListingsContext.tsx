@@ -22,9 +22,19 @@ export const ListingsContextWrapper = (props: any) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          `/api/search?city=${searchQuery}&limit=52`
-        );
+        const requestBody = {
+          city: { eq: searchQuery },
+          limit: 52,
+        };
+
+        const response = await fetch('/api/search', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestBody),
+        });
+
         const data = await response.json();
 
         setListings(mapListings(data.listings));

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 const popularSearch = [
@@ -52,7 +53,7 @@ const PopularSearchList = () => {
           </h3>
           {popularSearch.map((searchText: string) => (
             <p key={searchText} className="py-1">
-              {searchText}
+              <Link href="#">{searchText}</Link>
             </p>
           ))}
         </div>
@@ -62,7 +63,7 @@ const PopularSearchList = () => {
           </h3>
           {popularCities.map((city: string) => (
             <p key={city} className="py-1">
-              {city}
+              <Link href="#">{city}</Link>
             </p>
           ))}
         </div>
@@ -72,7 +73,7 @@ const PopularSearchList = () => {
           </h3>
           {nearbyCities.map((city: string) => (
             <p key={city} className="py-1">
-              {city}
+              <Link href="#">{city}</Link>
             </p>
           ))}
         </div>
