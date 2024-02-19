@@ -41,7 +41,7 @@ const data = [
 
 const PriceTaxHistoryCard = () => {
   return (
-    <div className="w-full bg-white pt-5">
+    <div className="w-[768px] md:w-full bg-white pt-5">
       <table className="table-fixed w-full border rounded-xl">
         <thead>
           <tr className="bg-input-bg">
