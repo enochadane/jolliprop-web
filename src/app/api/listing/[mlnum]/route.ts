@@ -10,7 +10,7 @@ export const GET = async (
   const retsDB = new RetsRepository();
   const results = await retsDB.getListings({ ml_num: params.mlnum }, 1);
   const processedResults = await Promise.all(
-    results.map(async (listing: any) => {
+    results['listings'].map(async (listing: any) => {
       const photos = await retsDB.getPhotos(listing.ml_num);
       return {
         ...listing,
