@@ -59,11 +59,25 @@ export interface IListingItemProps {
   liked: boolean;
 }
 
+export interface IPaginationData {
+  currentPage: number;
+  itemsPerPage: number;
+  totalItems: number;
+}
+
+export interface IFilter {
+  page: number;
+}
+
 export interface IListingsContextProps {
   listings: IListing[];
   setListings: Dispatch<SetStateAction<any>>;
   searchQuery: string;
   setSearchQuery: Dispatch<SetStateAction<any>>;
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<any>>;
+  paginationData: IPaginationData;
+  setPaginationData: Dispatch<SetStateAction<IPaginationData>>;
 }
