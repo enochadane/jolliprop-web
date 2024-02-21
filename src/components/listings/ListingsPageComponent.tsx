@@ -7,7 +7,7 @@ import Pagination from '@components/common/Pagination';
 import { useListingsContext } from '@/context/ListingsContext';
 
 const ListingsPageComponent = () => {
-  const { searchQuery } = useListingsContext();
+  const { searchQuery, paginationData } = useListingsContext();
 
   return (
     <div className="w-full">
@@ -17,7 +17,7 @@ const ListingsPageComponent = () => {
             <span className="capitalize">{searchQuery}</span> Homes for Sale
           </h2>
           <p className="text-gray-500 text-base lg:text-lg">
-            We found 1,294 Homes in Toronto for you
+            We found {paginationData.totalItems} Homes in Toronto for you
           </p>
         </div>
         <div className="hidden lg:flex space-x-2">

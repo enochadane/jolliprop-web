@@ -1,9 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+
 import ListingDetails from '@/components/listings/details/ListingDetails';
 import { IListing } from '@/types/listings';
 import { mapListingData } from '@/utils/mapListingData';
+import { constructUrl } from '@/utils/constructSeoUrl';
 
 type ListingDetailsPageProps = {
   params: {
@@ -12,8 +15,21 @@ type ListingDetailsPageProps = {
 };
 
 const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
+  const router = useRouter();
   const mlsNumber = params.mlsNumber;
   const [listing, setListing] = useState<IListing>();
+
+  useEffect(() => {
+    if (listing) {
+      const seoUrl = constructUrl({
+        address: listing?.address,
+        city: listing?.municipality,
+        county: listing?.county,
+        mlsNumber: listing?.mlsNumber,
+      });
+      router.push(seoUrl);
+    }
+  }, [listing, router]);
 
   useEffect(() => {
     const fetchData = async () => {
