@@ -8,7 +8,7 @@ export const GET = async (
   { params }: { params: { mlnum: string } }
 ) => {
   const retsDB = new RetsRepository();
-  const results = await retsDB.getListings({ ml_num: params.mlnum }, 1);
+  const results = await retsDB.getListings({ ml_num: {"eq": params.mlnum }}, 1);
   const processedResults = await Promise.all(
     results['listings'].map(async (listing: any) => {
       const photos = await retsDB.getPhotos(listing.ml_num);

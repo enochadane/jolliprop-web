@@ -1,5 +1,5 @@
 const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and, between, gte, lte, count} = require('drizzle-orm');
+const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
@@ -69,6 +69,18 @@ class RetsRepository {
     const mappedFieldNames = { city: 'municipality' };
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     const page = searchCriteria.page ? searchCriteria.page : 0;
+    let sort = desc(RetsData['createdAt']);
+    if (searchCriteria.sort) {
+      if (searchCriteria.sortDir) {
+        if (searchCriteria.sortDir === "desc") {
+          sort = desc(RetsData[searchCriteria.sort]);
+        } else {
+          sort = asc(RetsData[searchCriteria.sort]);
+        }
+      } else {
+        sort = asc(RetsData[searchCriteria.sort]);
+      }
+    }
     Object.keys(searchCriteria).forEach((srchFld) => {
       const retsSrchFld = (mappedFieldNames[srchFld])?mappedFieldNames[srchFld]:srchFld;
       if (searchCriteria[srchFld]['eq']) {
@@ -86,7 +98,7 @@ class RetsRepository {
 
     const numberOfListings = await this.db.select({ value: count() }).from(RetsData).where(and(...tableWhere));
 
-    const listings = await this.db.select().from(RetsData).where(and(...tableWhere)).limit(limit).offset((page * limit)).orderBy(desc(RetsData.createdAt));
+    const listings = await this.db.select().from(RetsData).where(and(...tableWhere)).orderBy(sort).limit(limit).offset((page * limit));
     
     return {"numResults": numberOfListings[0].value, "listings": listings};
   };
