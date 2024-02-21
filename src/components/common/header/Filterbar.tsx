@@ -61,7 +61,7 @@ const Filterbar = () => {
 
   const handleTypeSelect = (type: dropdownItemType) => {
     setSelectedType(type);
-    setFilters({ ...filters, page: 0, type_own1_out: type.value });
+    setFilters({ ...filters, page: 0, type_own1_out: { eq: type.value } });
     setOpenDropdown(null);
   };
 
