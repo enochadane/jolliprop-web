@@ -8,12 +8,20 @@ import { IListingItemProps } from '@/types/listings';
 import { formatPrice } from '@/utils/formatBudget';
 import { formatAddress } from '@/utils/formatAddress';
 import { calculateRelativeTime } from '@/utils/calculateRelativeTime';
+import { constructUrl } from '@/utils/constructSeoUrl';
 
 const ListingItem = ({ listing }: IListingItemProps) => {
   const [liked, setLiked] = useState(false);
 
+  const seoUrl = constructUrl({
+    address: listing.address,
+    city: listing.municipality,
+    county: listing.county,
+    mlsNumber: listing.mlsNumber,
+  });
+
   return (
-    <Link href={`/for-sale/${listing.mlsNumber}`}>
+    <Link href={seoUrl}>
       <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412p h-[467px] cursor-pointer">
         <div className="relative">
           <div
