@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
+import { useListingsContext } from '@/context/ListingsContext';
+
 type Option = {
   text: string;
   value: string;
@@ -10,13 +12,13 @@ type Option = {
 
 type ListingsSortProps = {
   options: Option[];
-  onSort?: Function;
 };
 
-const ListingsSort = ({ options, onSort }: ListingsSortProps) => {
+const ListingsSort = ({ options }: ListingsSortProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const [selectedOption, setSelectedOption] = useState('Recommendation');
   const dropdownRef = useRef(null);
+  const { filters, setFilters } = useListingsContext();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -38,8 +40,16 @@ const ListingsSort = ({ options, onSort }: ListingsSortProps) => {
     setSelectedOption(option.text);
     setOpenDropdown(false);
 
-    if (onSort) {
-      onSort(option);
+    if (option.value === 'pricesLowestToHigher') {
+      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'asc' });
+    } else if (option.value === 'pricesHigherToLowest') {
+      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'desc' });
+    } else if (option.value === 'newestToOldest') {
+      setFilters({ ...filters, sort: 'createdAt', sortDir: 'asc' });
+    } else if (option.value === 'oldestToNewest') {
+      setFilters({ ...filters, sort: 'createdAt', sortDir: 'desc' });
+    } else {
+      setFilters({ ...filters, sort: '', sortDir: '' });
     }
   };
 

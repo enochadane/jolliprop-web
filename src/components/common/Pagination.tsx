@@ -32,7 +32,7 @@ const Pagination = () => {
       ...paginationData,
       currentPage: pageNumber,
     });
-    setFilters({ page: pageNumber - 1 });
+    setFilters({ ...filters, page: pageNumber - 1 });
   };
 
   // const pageNumbers = [];
@@ -81,6 +81,7 @@ const Pagination = () => {
     }
     pageNumbers.push(totalPages);
   }
+
   return (
     <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0 px-10 xl:px-16 py-10">
       <div className="text-gray-700 text-base font-medium">
