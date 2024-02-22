@@ -15,7 +15,7 @@ type HeaderProps = {
 const Header = ({ loggedInUser }: HeaderProps) => {
   return (
     <header className="flex justify-between items-center border-b bg-white px-5 md:px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
-      <div className="flex space-x-4 2xl:space-x-8 w-full lg:w-auto">
+      <div className="flex space-x-4 w-full lg:w-auto">
         <Link href="/">
           <div className="hidden lg-xl:block">
             <Image
@@ -34,7 +34,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
             />
           </div>
         </Link>
-        <div className="flex items-center space-x-4 2xl:space-x-8 w-full">
+        <div className="flex items-center space-x-4 w-full">
           <Searchbar />
           <Filterbar />
         </div>
