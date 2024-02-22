@@ -1,14 +1,21 @@
 import React from 'react';
 
 type DropdownProps = {
-  dropdownList: string[];
-  onSelect: (selectedItem: string) => void;
+  dropdownList: { text: string; value: string | number }[];
+  onSelect: (selectedItem: { text: string; value: string | number }) => void;
   dropdownRef: any;
 };
 
-const FilterDropdown = ({ dropdownList, onSelect, dropdownRef }: DropdownProps) => {
+const FilterDropdown = ({
+  dropdownList,
+  onSelect,
+  dropdownRef,
+}: DropdownProps) => {
   return (
-    <div className="absolute bg-white border rounded-xl w-48 mt-2 z-10" ref={dropdownRef}>
+    <div
+      className="absolute bg-white border rounded-xl w-48 mt-2 z-10"
+      ref={dropdownRef}
+    >
       {dropdownList.map((item, index) => (
         <p
           key={index}
@@ -17,7 +24,7 @@ const FilterDropdown = ({ dropdownList, onSelect, dropdownRef }: DropdownProps) 
             index !== 0 ? 'border-t' : ''
           } p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
         >
-          {item}
+          {item.text}
         </p>
       ))}
     </div>

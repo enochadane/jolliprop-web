@@ -7,10 +7,17 @@ import { MdKeyboardArrowDown } from 'react-icons/md';
 import FilterDropdown from '@components/common/header/FilterDropdown';
 import { formatBudget } from '@/utils/formatBudget';
 import FilterOptions from '@components/common/header/FilterOptions';
+import { useListingsContext } from '@/context/ListingsContext';
+
+type dropdownItemType = {
+  text: string;
+  value: string | number;
+};
 
 const Filterbar = () => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef(null);
+  const { filters, setFilters } = useListingsContext();
 
   const handleDropdownToggle = (dropdown: string) => {
     setOpenDropdown((prevDropdown) =>
@@ -35,28 +42,44 @@ const Filterbar = () => {
     };
   }, []);
 
-  const [selectedType, setSelectedType] = useState('House');
-  const [selectedBudget, setSelectedBudget] = useState('$250,000');
-  const [selectedBeds, setSelectedBeds] = useState('5 Beds');
-  const [selectedBaths, setSelectedBaths] = useState('2 Baths');
+  const [selectedType, setSelectedType] = useState<dropdownItemType>({
+    text: 'House',
+    value: '',
+  });
+  const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
+    text: '$250,000',
+    value: 0,
+  });
+  const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
+    text: '1 Bed',
+    value: 0,
+  });
+  const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
+    text: '1 Bath',
+    value: 0,
+  });
 
-  const handleTypeSelect = (type: string) => {
+  const handleTypeSelect = (type: dropdownItemType) => {
     setSelectedType(type);
+    setFilters({ ...filters, page: 0, type_own1_out: { eq: type.value } });
     setOpenDropdown(null);
   };
 
-  const handleBudgetSelect = (budget: string) => {
+  const handleBudgetSelect = (budget: dropdownItemType) => {
     setSelectedBudget(budget);
+    setFilters({ ...filters, page: 0, lp_dol: { min: budget.value } });
     setOpenDropdown(null);
   };
 
-  const handleBedsSelect = (beds: string) => {
+  const handleBedsSelect = (beds: dropdownItemType) => {
     setSelectedBeds(beds);
+    setFilters({ ...filters, page: 0, br: { min: beds.value } });
     setOpenDropdown(null);
   };
 
-  const handleBathsSelect = (baths: string) => {
+  const handleBathsSelect = (baths: dropdownItemType) => {
     setSelectedBaths(baths);
+    setFilters({ ...filters, page: 0, bath_tot: { min: baths.value } });
     setOpenDropdown(null);
   };
 
@@ -81,7 +104,7 @@ const Filterbar = () => {
                 <p>Type</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-                <p>{selectedType}</p>
+                <p>{selectedType.text}</p>
               </div>
             </div>
             <div>
@@ -90,7 +113,12 @@ const Filterbar = () => {
           </button>
           {openDropdown === 'type' && (
             <FilterDropdown
-              dropdownList={['Detached', 'Semi', 'Townhouse', 'Condo']}
+              dropdownList={[
+                { text: 'Detached', value: 'Detached' },
+                { text: 'Semi', value: 'Semi-Detached' },
+                { text: 'Townhouse', value: 'Condo Townhouse' },
+                { text: 'Condo', value: 'Condo Apt' },
+              ]}
               onSelect={handleTypeSelect}
               dropdownRef={dropdownRef}
             />
@@ -113,7 +141,7 @@ const Filterbar = () => {
                 <p>Budget</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{formatBudget(selectedBudget)}</p>
+                <p>{formatBudget(selectedBudget.text)}</p>
               </div>
             </div>
             <div>
@@ -123,11 +151,11 @@ const Filterbar = () => {
           {openDropdown === 'budget' && (
             <FilterDropdown
               dropdownList={[
-                '$250,000',
-                '$300,000',
-                '$350,000',
-                '$400,000',
-                '$450,000',
+                { text: '$250,000', value: 250000 },
+                { text: '$300,000', value: 300000 },
+                { text: '$350,000', value: 350000 },
+                { text: '$400,000', value: 400000 },
+                { text: '$450,000', value: 450000 },
               ]}
               onSelect={handleBudgetSelect}
               dropdownRef={dropdownRef}
@@ -151,7 +179,7 @@ const Filterbar = () => {
                 <p>Beds</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{selectedBeds}</p>
+                <p>{selectedBeds.text}</p>
               </div>
             </div>
             <div>
@@ -160,7 +188,13 @@ const Filterbar = () => {
           </button>
           {openDropdown === 'beds' && (
             <FilterDropdown
-              dropdownList={['1 Bed', '2 Beds', '3 Beds', '4 Beds', '5 Beds+']}
+              dropdownList={[
+                { text: '1 Bed', value: 1 },
+                { text: '2 Beds', value: 2 },
+                { text: '3 Beds', value: 3 },
+                { text: '4 Beds', value: 4 },
+                { text: '5 Beds+', value: 5 },
+              ]}
               onSelect={handleBedsSelect}
               dropdownRef={dropdownRef}
             />
@@ -183,7 +217,7 @@ const Filterbar = () => {
                 <p>Baths</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{selectedBaths}</p>
+                <p>{selectedBaths.text}</p>
               </div>
             </div>
             <div>
@@ -193,11 +227,11 @@ const Filterbar = () => {
           {openDropdown === 'baths' && (
             <FilterDropdown
               dropdownList={[
-                '1 Bath',
-                '2 Baths',
-                '3 Baths',
-                '4 Baths',
-                '5 Baths+',
+                { text: '1 Bath', value: 1 },
+                { text: '2 Baths', value: 2 },
+                { text: '3 Baths', value: 3 },
+                { text: '4 Baths', value: 4 },
+                { text: '5 Baths+', value: 5 },
               ]}
               onSelect={handleBathsSelect}
               dropdownRef={dropdownRef}
