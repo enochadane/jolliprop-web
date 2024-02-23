@@ -60,7 +60,7 @@ const OverviewCard = ({ overviewData }: OverviewCardProps) => {
           <div>
             <p className="text-sm lg:text-base text-gray-600">Garage</p>
             <p className="text-base lg:text-lg font-medium">
-              {overviewData.garage}
+              {overviewData.garage ? `${overviewData.garage}` : 'N/A'}
             </p>
           </div>
         </div>
