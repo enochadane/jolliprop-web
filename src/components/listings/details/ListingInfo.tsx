@@ -86,34 +86,46 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
       <div className="flex flex-col lg:flex-row justify-between">
         <div className="space-y-4">
           <div className="flex items-center justify-start space-x-5">
-            <div className="flex space-x-2">
-              <Image
-                src="/images/listing/bed.png"
-                alt="bed icon"
-                width={20}
-                height={20}
-              />
-              <span className="font-medium text-[16px]">
-                {`${listingInfo.bedrooms} ${
-                  listingInfo.additionalBedrooms
-                    ? `+ ${listingInfo.additionalBedrooms} `
-                    : ''
-                }`}
-                Bed
-              </span>
-            </div>
-            <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
-            <div className="flex space-x-2">
-              <Image
-                src="/images/listing/shower.png"
-                alt="shower icon"
-                width={20}
-                height={20}
-              />
-              <span className="font-medium text-[16px]">
-                {listingInfo.bathrooms} Bath
-              </span>
-            </div>
+            {listingInfo.bedrooms && (
+              <div className="flex space-x-2">
+                <Image
+                  src="/images/listing/bed.png"
+                  alt="bed icon"
+                  width={20}
+                  height={20}
+                />
+                <span className="font-medium text-[16px]">
+                  {`${listingInfo.bedrooms} ${
+                    listingInfo.additionalBedrooms
+                      ? `+ ${listingInfo.additionalBedrooms} `
+                      : ''
+                  }`}
+                  Bed
+                </span>
+              </div>
+            )}
+
+            {listingInfo.bathrooms && (
+              <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
+            )}
+
+            {listingInfo.bathrooms && (
+              <div className="flex space-x-2">
+                <Image
+                  src="/images/listing/shower.png"
+                  alt="shower icon"
+                  width={20}
+                  height={20}
+                />
+                <span className="font-medium text-[16px]">
+                  {listingInfo.bathrooms} Bath
+                </span>
+              </div>
+            )}
+
+            {listingInfo.squareFeet && (
+              <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
+            )}
 
             {listingInfo.squareFeet && (
               <div className="flex items-center space-x-2">

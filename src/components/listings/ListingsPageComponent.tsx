@@ -27,17 +27,17 @@ const ListingsPageComponent = () => {
               { text: 'Newest to Oldest', value: 'newestToOldest' },
               { text: 'Oldest to Newest', value: 'oldestToNewest' },
               {
-                text: 'Prices Lowest to Higher',
-                value: 'pricesLowestToHigher',
+                text: 'Lowest to Highest Prices',
+                value: 'lowestToHighestPrices',
               },
               {
-                text: 'Prices Higher to Lowest',
-                value: 'pricesHigherToLowest',
+                text: 'Highest to Lowest Prices',
+                value: 'highestToLowestPrices',
               },
             ]}
           />
 
-          <div className="flex items-center">
+          {/* <div className="flex items-center">
             <button className="flex justify-center items-center space-x-2 px-3 py-2 border rounded-md">
               <div>
                 <Image
@@ -49,7 +49,7 @@ const ListingsPageComponent = () => {
               </div>
               <p className="text-base">Map View</p>
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
       <div className="mt-8">

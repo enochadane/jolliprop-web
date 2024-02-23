@@ -67,17 +67,20 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
       <div className="space-y-5 w-[90%] xl-2xl:w-3/4">
         <div className="flex flex-col md:flex-row space-y-5 md:space-y-0 justify-between md:items-center">
           <div className="flex items-center flex-wrap">
-            <div className="flex items-center space-x-2">
-              <button onClick={() => router.back()}>
+            <button
+              className="flex items-center space-x-2"
+              onClick={() => router.back()}
+            >
+              <div>
                 <Image
                   src="/images/listing/details/left-arrow.png"
                   alt="left arrow"
                   width={32}
                   height={32}
                 />
-              </button>
+              </div>
               <p className="text-lg">Back to Search</p>
-            </div>
+            </button>
             {listing?.county && (
               <div className="flex items-center">
                 <Image

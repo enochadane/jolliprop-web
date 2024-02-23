@@ -25,11 +25,11 @@ const OverviewCard = ({ overviewData }: OverviewCardProps) => {
           </div>
           <div>
             <p className="text-sm lg:text-base text-gray-600">Age</p>
-            {overviewData.yearBuilt && (
-              <p className="text-base lg:text-lg font-medium">
-                {overviewData.yearBuilt} years old
-              </p>
-            )}
+            <p className="text-base lg:text-lg font-medium">
+              {overviewData.yearBuilt
+                ? `${overviewData.yearBuilt} years old`
+                : 'Not provided'}
+            </p>
           </div>
         </div>
         <div className="border rounded-lg p-2 lg:p-4 w-1/3">

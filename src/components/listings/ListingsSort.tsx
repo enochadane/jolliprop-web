@@ -40,9 +40,9 @@ const ListingsSort = ({ options }: ListingsSortProps) => {
     setSelectedOption(option.text);
     setOpenDropdown(false);
 
-    if (option.value === 'pricesLowestToHigher') {
+    if (option.value === 'lowestToHighestPrices') {
       setFilters({ ...filters, sort: 'lp_dol', sortDir: 'asc' });
-    } else if (option.value === 'pricesHigherToLowest') {
+    } else if (option.value === 'highestToLowestPrices') {
       setFilters({ ...filters, sort: 'lp_dol', sortDir: 'desc' });
     } else if (option.value === 'newestToOldest') {
       setFilters({ ...filters, sort: 'createdAt', sortDir: 'asc' });
