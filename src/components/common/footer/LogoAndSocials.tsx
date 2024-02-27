@@ -55,37 +55,45 @@ const LogoAndSocials = () => {
         <div className="flex flex-col justify-around lg:flex-row space-y-6 lg:space-y-0 w-1/2">
           <div className="space-y-3">
             <h3 className="font-semibold">Buy House</h3>
-            {buyHouseList.map((list: string) => (
-              <p key={list} className="text-gray-700">
-                {list}
-              </p>
-            ))}
+            <ul className="list-none space-y-3">
+              {buyHouseList.map((list: string) => (
+                <li key={list} className="text-gray-700">
+                  {list}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="space-y-3">
             <h3 className="font-semibold">Rent House</h3>
-            {rentHouseList.map((list: string) => (
-              <p key={list} className="text-gray-700">
-                {list}
-              </p>
-            ))}
+            <ul className="list-none space-y-3">
+              {rentHouseList.map((list: string) => (
+                <li key={list} className="text-gray-700">
+                  {list}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="flex flex-col justify-around pl-6 lg:flex-row space-y-6 lg:space-y-0 w-1/2">
           <div className="space-y-3">
             <h3 className="font-semibold">Sell House</h3>
-            {buyHouseList.map((list: string) => (
-              <p key={list} className="text-gray-700">
-                {list}
-              </p>
-            ))}
+            <ul className="list-none space-y-3">
+              {buyHouseList.map((list: string) => (
+                <li key={list} className="text-gray-700">
+                  {list}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="space-y-3">
             <h3 className="font-semibold">Company</h3>
-            {companyList.map((list: string) => (
-              <p key={list} className="text-gray-700">
-                {list}
-              </p>
-            ))}
+            <ul className="list-none space-y-3">
+              {companyList.map((list: string) => (
+                <li key={list} className="text-gray-700">
+                  {list}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
