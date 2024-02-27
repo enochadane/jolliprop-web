@@ -267,7 +267,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           </div>
         </div>
       </div>
-      <div className="flex justify-center px-10 xl:px-16">
+      <div className="flex justify-center px-10 xl:px-16 w-full">
         <SimilarHouses listings={dummyListings} />
       </div>
     </div>
