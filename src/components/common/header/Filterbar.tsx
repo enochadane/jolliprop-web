@@ -43,19 +43,19 @@ const Filterbar = () => {
   }, []);
 
   const [selectedType, setSelectedType] = useState<dropdownItemType>({
-    text: 'House',
+    text: 'Any',
     value: '',
   });
   const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
-    text: '$250,000',
+    text: 'Any',
     value: 0,
   });
   const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
-    text: '1 Bed',
+    text: 'Any',
     value: 0,
   });
   const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
-    text: '1 Bath',
+    text: 'Any',
     value: 0,
   });
 
@@ -67,7 +67,7 @@ const Filterbar = () => {
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
     setSelectedBudget(budget);
-    setFilters({ ...filters, page: 0, lp_dol: { min: budget.value } });
+    setFilters({ ...filters, page: 0, lp_dol: { max: budget.value } });
     setOpenDropdown(null);
   };
 
@@ -84,8 +84,8 @@ const Filterbar = () => {
   };
 
   return (
-    <div className="flex justify-end lg:justify-between space-x-4 2xl:space-x-8 items-center lg:w-full">
-      <div className="hidden lg:flex space-x-4 2xl:space-x-8">
+    <div className="flex justify-end lg:justify-between space-x-4 items-center lg:w-full">
+      <div className="hidden lg:flex space-x-4">
         <div className="relative" ref={dropdownRef}>
           <button
             className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[160px] text-gray-600 hover:text-gray-800 focus:outline-none relative dropdown-button"
@@ -114,6 +114,7 @@ const Filterbar = () => {
           {openDropdown === 'type' && (
             <FilterDropdown
               dropdownList={[
+                { text: 'Any', value: '' },
                 { text: 'Detached', value: 'Detached' },
                 { text: 'Semi', value: 'Semi-Detached' },
                 { text: 'Townhouse', value: 'Condo Townhouse' },
@@ -151,6 +152,7 @@ const Filterbar = () => {
           {openDropdown === 'budget' && (
             <FilterDropdown
               dropdownList={[
+                { text: 'Any', value: 0 },
                 { text: '$250,000', value: 250000 },
                 { text: '$300,000', value: 300000 },
                 { text: '$350,000', value: 350000 },
@@ -159,6 +161,7 @@ const Filterbar = () => {
               ]}
               onSelect={handleBudgetSelect}
               dropdownRef={dropdownRef}
+              type="budget"
             />
           )}
         </div>
@@ -189,10 +192,11 @@ const Filterbar = () => {
           {openDropdown === 'beds' && (
             <FilterDropdown
               dropdownList={[
-                { text: '1 Bed', value: 1 },
-                { text: '2 Beds', value: 2 },
-                { text: '3 Beds', value: 3 },
-                { text: '4 Beds', value: 4 },
+                { text: 'Any', value: 0 },
+                { text: '1 Bed+', value: 1 },
+                { text: '2 Beds+', value: 2 },
+                { text: '3 Beds+', value: 3 },
+                { text: '4 Beds+', value: 4 },
                 { text: '5 Beds+', value: 5 },
               ]}
               onSelect={handleBedsSelect}
@@ -227,10 +231,11 @@ const Filterbar = () => {
           {openDropdown === 'baths' && (
             <FilterDropdown
               dropdownList={[
-                { text: '1 Bath', value: 1 },
-                { text: '2 Baths', value: 2 },
-                { text: '3 Baths', value: 3 },
-                { text: '4 Baths', value: 4 },
+                { text: 'Any', value: 0 },
+                { text: '1 Bath+', value: 1 },
+                { text: '2 Baths+', value: 2 },
+                { text: '3 Baths+', value: 3 },
+                { text: '4 Baths+', value: 4 },
                 { text: '5 Baths+', value: 5 },
               ]}
               onSelect={handleBathsSelect}

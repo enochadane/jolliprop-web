@@ -22,6 +22,7 @@ module.exports = {
       },
       screens: {
         xs: '365px',
+        'xs-sm': '425px',
         lg: '1064px',
         'lg-xl': '1220px',
         'xl-2xl': '1435px',

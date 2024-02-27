@@ -85,7 +85,7 @@ export const ListingsContextWrapper = (props: any) => {
         setListings(mapListings(data.listings));
         setPaginationData({
           currentPage: 1,
-          itemsPerPage: 12,
+          itemsPerPage: 24,
           totalItems: data.numResults,
         });
         setLoading(false);
