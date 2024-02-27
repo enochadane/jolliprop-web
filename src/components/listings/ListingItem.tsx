@@ -100,10 +100,10 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           )}
         </div>
 
-        <div className="pt-3 space-y-4 h-[207px] relative">
+        <div className="pt-4 space-y-4 h-[207px] relative">
           <div className="space-y-2 px-4">
-            <div className="flex items-start">
-              <p className="text-[26px] font-bold">
+            <div className="flex items-center">
+              <p className="text-2xl font-bold">
                 {formatPrice(listing.price)}
               </p>
               {listing.saleOrRent !== 'Sale' && (
