@@ -51,3 +51,7 @@ export const mapListingData = (data: any): IListing => {
     createdAt: data.createdAt,
   };
 };
+
+export const mapListings = (listings: any[]) => {
+  return listings?.map((listing) => mapListingData(listing));
+};

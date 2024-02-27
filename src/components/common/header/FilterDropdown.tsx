@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 type DropdownProps = {
   dropdownList: { text: string; value: string | number }[];
+  // eslint-disable-next-line no-unused-vars
   onSelect: (selectedItem: { text: string; value: string | number }) => void;
   dropdownRef: any;
   type?: string;

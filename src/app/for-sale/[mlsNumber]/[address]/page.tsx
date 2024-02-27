@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 
 import ListingDetails from '@/components/listings/details/ListingDetails';
 import { IListing } from '@/types/listings';
-import { mapListingData } from '@/utils/mapListingData';
+import { mapListingData, mapListings } from '@/utils/mapListingData';
 import { constructUrl } from '@/utils/constructSeoUrl';
 
 type ListingDetailsPageProps = {
@@ -52,5 +52,22 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
     </div>
   );
 };
+
+export async function generateStaticParams() {
+  const response = await fetch('/api/search', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  const data = await response.json();
+  const listings = mapListings(data.listings);
+
+  return listings.map((listing) => ({
+    mlsNumber: listing.mlsNumber,
+    address: `${listing.municipality}-${listing.county}-${listing.address}`,
+  }));
+}
 
 export default ListingDetailsPage;

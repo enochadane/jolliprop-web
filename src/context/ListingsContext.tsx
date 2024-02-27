@@ -13,7 +13,7 @@ import {
   IListingsContextProps,
   IPaginationData,
 } from '@/types/listings';
-import { mapListingData } from '@/utils/mapListingData';
+import { mapListings } from '@/utils/mapListingData';
 
 export const ListingsContext = createContext<IListingsContextProps>({
   listings: [] as IListing[],
@@ -96,10 +96,6 @@ export const ListingsContextWrapper = (props: any) => {
 
     fetchData();
   }, [filters, paginationData.itemsPerPage, searchQuery]);
-
-  const mapListings = (listings: any[]) => {
-    return listings?.map((listing) => mapListingData(listing));
-  };
 
   return (
     <ListingsContext.Provider value={sharedState}>
