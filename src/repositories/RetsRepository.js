@@ -1,5 +1,5 @@
 const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc} = require('drizzle-orm');
+const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc, sql} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
@@ -9,7 +9,7 @@ require('dotenv').config({
   path: '.env.local',
 });
 
-const sql = neon(process.env.NEON_URL);
+const neonConnection = neon(process.env.NEON_URL);
 
 const s3Bucket = new S3Client({
   region: 'us-west-2',
@@ -21,7 +21,7 @@ const s3Bucket = new S3Client({
 
 class RetsRepository {
   constructor() {
-    this.db = drizzle(sql, { schema });
+    this.db = drizzle(neonConnection, { schema, logger: true });
   }
 
   findRetsDataByMLNum = async (mlNum) => {
@@ -66,7 +66,9 @@ class RetsRepository {
 
   getListings = async (searchCriteria) => {
     const tableWhere = [];
+    let tableHaving;
     const mappedFieldNames = { city: 'municipality' };
+    const customFields = {br: 'br_combined'}
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     const page = searchCriteria.page ? searchCriteria.page : 0;
     let sort = desc(RetsData['createdAt']);
@@ -82,24 +84,38 @@ class RetsRepository {
       }
     }
     Object.keys(searchCriteria).forEach((srchFld) => {
-      const retsSrchFld = (mappedFieldNames[srchFld])?mappedFieldNames[srchFld]:srchFld;
+      let retsSrchFld = (mappedFieldNames[srchFld])?RetsData[mappedFieldNames[srchFld]]:RetsData[srchFld];
+      if (customFields[srchFld]) {
+        retsSrchFld = customFields[srchFld];
+      }
+      let tmpWhere;
+      let havingFunc;
       if (searchCriteria[srchFld]['eq']) {
-        tableWhere.push(eq(RetsData[retsSrchFld], searchCriteria[srchFld]['eq']));        
+        tmpWhere = eq(retsSrchFld, searchCriteria[srchFld]['eq']);     
+        havingFunc = ({ br_combined }) => eq(br_combined, searchCriteria[srchFld]['eq']);   
       } else if (searchCriteria[srchFld]['set']) {
-        tableWhere.push(inArray(RetsData[retsSrchFld], searchCriteria[srchFld]['set']))
+        tmpWhere = inArray(retsSrchFld, searchCriteria[srchFld]['set']);
+        havingFunc = ({ br_combined }) => inArray(br_combined, searchCriteria[srchFld]['set']);   
       } else if (searchCriteria[srchFld]['min'] && searchCriteria[srchFld]['max']) {
-        tableWhere.push(between(RetsData[retsSrchFld], searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']))
+        tmpWhere = between(retsSrchFld, searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']);
+        havingFunc = ({ br_combined }) => between(br_combined, searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']);   
       } else if (searchCriteria[srchFld]['min']) {
-        tableWhere.push(gte(RetsData[retsSrchFld], searchCriteria[srchFld]['min']))
+        tmpWhere = gte(retsSrchFld, searchCriteria[srchFld]['min']);
+        havingFunc = ({ br_combined }) => gte(br_combined, searchCriteria[srchFld]['min']);   
       } else if (searchCriteria[srchFld]['max']) {
-        tableWhere.push(lte(RetsData[retsSrchFld], searchCriteria[srchFld]['max']))
+        tmpWhere = lte(retsSrchFld, searchCriteria[srchFld]['max']);
+        havingFunc = ({ br_combined }) => lte(br_combined, searchCriteria[srchFld]['max']);   
+      }
+      if (srchFld == 'br') {
+        tableHaving = havingFunc; 
+      } else {
+        tableWhere.push(tmpWhere);
       }
     })
 
     const numberOfListings = await this.db.select({ value: count() }).from(RetsData).where(and(...tableWhere));
 
-    const listings = await this.db.select().from(RetsData).where(and(...tableWhere)).orderBy(sort).limit(limit).offset((page * limit));
-    
+    const listings = await this.db.select({...RetsData, br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`}).from(RetsData).where(and(...tableWhere)).groupBy(RetsData.uuid).having(tableHaving).orderBy(sort).limit(limit).offset((page * limit));
     return {"numResults": numberOfListings[0].value, "listings": listings};
   };
 
