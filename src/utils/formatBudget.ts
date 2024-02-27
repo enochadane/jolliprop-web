@@ -6,7 +6,7 @@ export const formatBudget = (budget: string) => {
     return `$${formattedBudget}K`;
   }
 
-  return `$${numericBudget}`;
+  return budget === 'Any' ? 'Any' : `$${numericBudget}`;
 };
 
 export const formatPrice = (price?: number | string) => {
