@@ -79,7 +79,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   height={32}
                 />
               </div>
-              <p className="text-lg">Back to Search</p>
+              <p className="hidden md:flex text-lg">Back to Search</p>
             </button>
             {listing?.county && (
               <div className="flex items-center">
@@ -88,7 +88,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   alt="left arrow"
                   width={20}
                   height={20}
-                  className="w-full h-auto"
+                  className="w-full h-auto hidden md:flex"
                 />
               </div>
             )}
@@ -267,7 +267,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           </div>
         </div>
       </div>
-      <div className="flex justify-center px-10 xl:px-16">
+      <div className="flex justify-center px-10 xl:px-16 w-full">
         <SimilarHouses listings={dummyListings} />
       </div>
     </div>
