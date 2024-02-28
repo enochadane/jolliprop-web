@@ -9,7 +9,7 @@ import { useInView } from 'react-intersection-observer';
 
 import ImageDetails from '@components/listings/details/ImageDetails';
 import OverviewCard from '@components/listings/details/OverviewCard';
-// import FacilitiesCard from '@components/listings/details/FacilitiesCard';
+import FacilitiesCard from '@components/listings/details/FacilitiesCard';
 import NeighborhoodCard from '@components/listings/details/NeighborhoodCard';
 import PriceTaxHistoryCard from '@components/listings/details/PriceTaxHistoryCard';
 import SimilarHouses from '@components/listings/details/SimilarHouses';
@@ -228,12 +228,12 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
                   </div>
                 </div>
 
-                {/* <div id="facilities">
+                <div id="facilities">
                   <h2 className="text-2xl font-semibold">Facilities</h2>
                   <div>
                     <FacilitiesCard />
                   </div>
-                </div> */}
+                </div>
 
                 <div id="neighborhood" ref={neighborhoodRef}>
                   <h2 className="text-2xl font-semibold">Neighborhood</h2>
