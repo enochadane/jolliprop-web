@@ -35,7 +35,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
       }`}
     >
       <div className="flex justify-between">
-        <div className="flex flex-col justify-center items-center space-y-1.5">
+        {/* <div className="flex flex-col justify-center items-center space-y-1.5">
           <Image
             src="/images/icons/map.png"
             alt="map icon"
@@ -43,7 +43,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
             height={25}
           />
           <p className="text-gray-700 text-sm">Maps</p>
-        </div>
+        </div> */}
         <div className="flex flex-col justify-center items-center space-y-1.5">
           <Image
             src="/images/icons/notification.png"
