@@ -5,8 +5,9 @@ import Image from 'next/image';
 import { MdKeyboardArrowDown } from 'react-icons/md';
 
 import FilterDropdown from '@components/common/header/FilterDropdown';
-import { formatBudget } from '@/utils/formatBudget';
 import FilterOptions from '@components/common/header/FilterOptions';
+
+import { formatBudget } from '@/utils/formatBudget';
 import { useListingsContext } from '@/context/ListingsContext';
 
 type dropdownItemType = {
@@ -42,10 +43,12 @@ const Filterbar = () => {
     };
   }, []);
 
-  const [selectedType, setSelectedType] = useState<dropdownItemType>({
-    text: 'Any',
-    value: '',
-  });
+  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([
+    {
+      text: 'Any',
+      value: '',
+    },
+  ]);
   const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
     text: 'Any',
     value: 0,
@@ -59,9 +62,24 @@ const Filterbar = () => {
     value: 0,
   });
 
-  const handleTypeSelect = (type: dropdownItemType) => {
-    setSelectedType(type);
-    setFilters({ ...filters, page: 0, type_own1_out: { eq: type.value } });
+  const handleTypeCheckboxChange = (item: dropdownItemType) => {
+    if (
+      selectedTypes.some((selectedItem) => selectedItem.value === item.value)
+    ) {
+      const updatedSelectedTypes = selectedTypes.filter(
+        (selectedItem) => selectedItem.value !== item.value
+      );
+      setSelectedTypes(updatedSelectedTypes);
+    } else {
+      setSelectedTypes([...selectedTypes, item]);
+    }
+  };
+
+  const applyTypeFilters = () => {
+    setFilters({
+      ...filters,
+      type_own1_out: { set: selectedTypes.map((type) => type.value) },
+    });
     setOpenDropdown(null);
   };
 
@@ -104,7 +122,7 @@ const Filterbar = () => {
                 <p>Type</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-                <p>{selectedType.text}</p>
+                <p>{selectedTypes[0].text}</p>
               </div>
             </div>
             <div>
@@ -120,8 +138,12 @@ const Filterbar = () => {
                 { text: 'Townhouse', value: 'Condo Townhouse' },
                 { text: 'Condo', value: 'Condo Apt' },
               ]}
-              onSelect={handleTypeSelect}
+              onSelect={handleTypeCheckboxChange}
+              onCheckboxChange={handleTypeCheckboxChange}
+              selectedTypes={selectedTypes}
               dropdownRef={dropdownRef}
+              applyTypeFilters={applyTypeFilters}
+              type="type"
             />
           )}
         </div>
