@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { MdKeyboardArrowDown } from 'react-icons/md';
+import { useRouter } from 'next/navigation';
 
 import FilterDropdown from '@components/common/header/FilterDropdown';
 import FilterOptions from '@components/common/header/FilterOptions';
@@ -16,6 +17,7 @@ type dropdownItemType = {
 };
 
 const Filterbar = () => {
+  const router = useRouter();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef(null);
   const { filters, setFilters } = useListingsContext();
@@ -81,72 +83,33 @@ const Filterbar = () => {
       type_own1_out: { set: selectedTypes.map((type) => type.value) },
     });
     setOpenDropdown(null);
+    router.push('/for-sale');
   };
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
     setSelectedBudget(budget);
     setFilters({ ...filters, page: 0, lp_dol: { max: budget.value } });
     setOpenDropdown(null);
+    router.push('/for-sale');
   };
 
   const handleBedsSelect = (beds: dropdownItemType) => {
     setSelectedBeds(beds);
     setFilters({ ...filters, page: 0, br: { min: beds.value } });
     setOpenDropdown(null);
+    router.push('/for-sale');
   };
 
   const handleBathsSelect = (baths: dropdownItemType) => {
     setSelectedBaths(baths);
     setFilters({ ...filters, page: 0, bath_tot: { min: baths.value } });
     setOpenDropdown(null);
+    router.push('/for-sale');
   };
 
   return (
     <div className="flex justify-end lg:justify-between space-x-4 items-center lg:w-full">
       <div className="hidden lg:flex space-x-4">
-        <div className="relative" ref={dropdownRef}>
-          <button
-            className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[160px] text-gray-600 hover:text-gray-800 focus:outline-none relative dropdown-button"
-            onClick={() => handleDropdownToggle('type')}
-          >
-            <Image
-              src="/images/filters/house-icon.png"
-              alt="House Icon"
-              height={25}
-              width={25}
-              className=""
-            />
-
-            <div className="flex flex-col items-start">
-              <div className="text-xs text-gray-400">
-                <p>Type</p>
-              </div>
-              <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-                <p>{selectedTypes[0].text}</p>
-              </div>
-            </div>
-            <div>
-              <MdKeyboardArrowDown className="text-primary" />
-            </div>
-          </button>
-          {openDropdown === 'type' && (
-            <FilterDropdown
-              dropdownList={[
-                { text: 'Any', value: '' },
-                { text: 'Detached', value: 'Detached' },
-                { text: 'Semi', value: 'Semi-Detached' },
-                { text: 'Townhouse', value: 'Condo Townhouse' },
-                { text: 'Condo', value: 'Condo Apt' },
-              ]}
-              onSelect={handleTypeCheckboxChange}
-              onCheckboxChange={handleTypeCheckboxChange}
-              selectedTypes={selectedTypes}
-              dropdownRef={dropdownRef}
-              applyTypeFilters={applyTypeFilters}
-              type="type"
-            />
-          )}
-        </div>
         <div className="relative" ref={dropdownRef}>
           <button
             className="flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[135px] text-gray-600 hover:text-gray-800 focus:outline-none dropdown-button"
@@ -175,11 +138,11 @@ const Filterbar = () => {
             <FilterDropdown
               dropdownList={[
                 { text: 'Any', value: 0 },
-                { text: '$250,000', value: 250000 },
-                { text: '$300,000', value: 300000 },
-                { text: '$350,000', value: 350000 },
-                { text: '$400,000', value: 400000 },
                 { text: '$450,000', value: 450000 },
+                { text: '$500,000', value: 500000 },
+                { text: '$550,000', value: 550000 },
+                { text: '$600,000', value: 600000 },
+                { text: '$650,000', value: 650000 },
               ]}
               onSelect={handleBudgetSelect}
               dropdownRef={dropdownRef}
@@ -262,6 +225,49 @@ const Filterbar = () => {
               ]}
               onSelect={handleBathsSelect}
               dropdownRef={dropdownRef}
+            />
+          )}
+        </div>
+        <div className="relative" ref={dropdownRef}>
+          <button
+            className="hidden xl-2xl:flex justify-around items-center rounded-full border px-3 space-x-2 py-1 w-[160px] text-gray-600 hover:text-gray-800 focus:outline-none relative dropdown-button"
+            onClick={() => handleDropdownToggle('type')}
+          >
+            <Image
+              src="/images/filters/house-icon.png"
+              alt="House Icon"
+              height={25}
+              width={25}
+              className=""
+            />
+
+            <div className="flex flex-col items-start">
+              <div className="text-xs text-gray-400">
+                <p>Type</p>
+              </div>
+              <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
+                <p>{selectedTypes[0].text}</p>
+              </div>
+            </div>
+            <div>
+              <MdKeyboardArrowDown className="text-primary" />
+            </div>
+          </button>
+          {openDropdown === 'type' && (
+            <FilterDropdown
+              dropdownList={[
+                { text: 'Any', value: '' },
+                { text: 'Detached', value: 'Detached' },
+                { text: 'Semi', value: 'Semi-Detached' },
+                { text: 'Townhouse', value: 'Condo Townhouse' },
+                { text: 'Condo', value: 'Condo Apt' },
+              ]}
+              onSelect={handleTypeCheckboxChange}
+              onCheckboxChange={handleTypeCheckboxChange}
+              selectedTypes={selectedTypes}
+              dropdownRef={dropdownRef}
+              applyTypeFilters={applyTypeFilters}
+              type="type"
             />
           )}
         </div>
