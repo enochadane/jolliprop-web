@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import PrimaryButton from '@components/common/PrimaryButton';
 
 type dropdownItemType = {
   text: string;
-  value: string | number;
+  value?: string | number;
 };
 
 type DropdownProps = {
@@ -42,11 +41,6 @@ const FilterDropdown = ({
     }
   };
 
-  // const applyTypeFilters = () => {
-  //   console.log(selectedTypes, 'selected types');
-  //   // setFilters({ ...filters, types: selectedTypes });
-  // };
-
   return (
     <div
       className="absolute bg-white border rounded-xl overflow-y-auto max-h-60 w-48 mt-2 z-10"
@@ -60,21 +54,26 @@ const FilterDropdown = ({
             index !== 0 ? 'border-t' : ''
           } flex p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
           onClick={() => {
-            if (type !== 'type') {
+            if (type === 'type' && index === 0) {
+              onSelect(item);
+            } else if (type !== 'type') {
               onSelect(item);
             }
           }}
         >
-          {onCheckboxChange && selectedTypes && index !== 0 && (
-            <input
-              type="checkbox"
-              checked={selectedTypes.some(
-                (selectedItem) => selectedItem.value === item.value
-              )}
-              onChange={() => onCheckboxChange(item)}
-              className="mr-2"
-            />
-          )}
+          {onCheckboxChange &&
+            selectedTypes &&
+            applyTypeFilters &&
+            index !== 0 && (
+              <input
+                type="checkbox"
+                checked={selectedTypes.some(
+                  (selectedItem) => selectedItem.value === item.value
+                )}
+                onChange={() => onCheckboxChange(item)}
+                className="mr-2"
+              />
+            )}
           <p>{item.text}</p>
         </label>
       ))}
@@ -93,18 +92,6 @@ const FilterDropdown = ({
           >
             Add
           </button>
-        </div>
-      )}
-      {type === 'type' && (
-        <div className="flex items-center justify-center border-t p-2">
-          {selectedTypes && applyTypeFilters && (
-            <div>
-              <PrimaryButton
-                label={`Apply(${selectedTypes?.length - 1})`}
-                onClick={() => applyTypeFilters()}
-              />
-            </div>
-          )}
         </div>
       )}
     </div>
