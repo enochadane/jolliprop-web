@@ -13,7 +13,7 @@ import { useListingsContext } from '@/context/ListingsContext';
 
 type dropdownItemType = {
   text: string;
-  value: string | number;
+  value?: string | number;
 };
 
 const Filterbar = () => {
@@ -45,12 +45,7 @@ const Filterbar = () => {
     };
   }, []);
 
-  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([
-    {
-      text: 'Any',
-      value: '',
-    },
-  ]);
+  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
   const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
     text: 'Any',
     value: 0,
@@ -65,25 +60,41 @@ const Filterbar = () => {
   });
 
   const handleTypeCheckboxChange = (item: dropdownItemType) => {
-    if (
-      selectedTypes.some((selectedItem) => selectedItem.value === item.value)
-    ) {
-      const updatedSelectedTypes = selectedTypes.filter(
-        (selectedItem) => selectedItem.value !== item.value
-      );
-      setSelectedTypes(updatedSelectedTypes);
+    if (item.text === 'Any') {
+      setSelectedTypes([]);
+      setOpenDropdown(null);
     } else {
-      setSelectedTypes([...selectedTypes, item]);
+      if (
+        selectedTypes.some(
+          (selectedItem) => selectedItem.value === item.value
+        ) &&
+        item.text !== 'Any'
+      ) {
+        const updatedSelectedTypes = selectedTypes.filter((selectedItem) => {
+          return selectedItem.value !== item.value;
+        });
+        setSelectedTypes(updatedSelectedTypes);
+      } else {
+        setSelectedTypes([...selectedTypes, item]);
+      }
     }
+
+    console.log(item, selectedTypes, 'item selected');
+    applyTypeFilters();
   };
 
   const applyTypeFilters = () => {
-    setFilters({
-      ...filters,
-      type_own1_out: { set: selectedTypes.map((type) => type.value) },
-    });
-    setOpenDropdown(null);
-    router.push('/for-sale');
+    if (selectedTypes.length > 0) {
+      setFilters({
+        ...filters,
+        type_own1_out: { set: selectedTypes.map((type) => type.value) },
+      });
+    } else {
+      setFilters({
+        ...filters,
+        type_own1_out: {},
+      });
+    }
   };
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
@@ -246,7 +257,7 @@ const Filterbar = () => {
                 <p>Type</p>
               </div>
               <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-                <p>{selectedTypes[0].text}</p>
+                <p>{selectedTypes[0] ? selectedTypes[0].text : 'Any'}</p>
               </div>
             </div>
             <div>

@@ -65,6 +65,7 @@ export const ListingsContextWrapper = (props: any) => {
 
   useEffect(() => {
     const fetchData = async () => {
+      console.log(filters, 'filters context');
       try {
         const requestBody = {
           city: { eq: searchQuery },
