@@ -145,7 +145,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
           <div className="px-4">
             <p className="text-base truncate">
-              {formatAddress(listing.address, listing.area, listing.county)}
+              {formatAddress(listing.address, listing.municipality, listing.county)}
             </p>
           </div>
 

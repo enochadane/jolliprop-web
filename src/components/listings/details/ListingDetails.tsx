@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { useInView } from 'react-intersection-observer';
@@ -15,9 +14,10 @@ import PriceTaxHistoryCard from '@components/listings/details/PriceTaxHistoryCar
 import SimilarHouses from '@components/listings/details/SimilarHouses';
 import ContactCard from '@components/listings/details/ContactCard';
 import ListingInfo from '@components/listings/details/ListingInfo';
+import ShareAndFavorite from '@components/listings/details/ShareAndFavorite';
+import Breadcrumb from '@components/listings/details/Breadcrumb';
 import { IListing } from '@/types/listings';
 import { dummyListings } from '../../../utils/placeholder-data';
-import ShareAndFavorite from '@components/listings/details/ShareAndFavorite';
 
 type ListingDetailsProps = {
   listing?: IListing;
@@ -81,54 +81,14 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               </div>
               <p className="hidden md:flex text-lg">Back to Search</p>
             </button>
-            {listing?.county && (
-              <div className="flex items-center">
-                <Image
-                  src="/images/listing/details/breadcrumb_arrow.png"
-                  alt="left arrow"
-                  width={20}
-                  height={20}
-                  className="w-full h-auto hidden md:flex"
-                />
-              </div>
-            )}
-            <div className="flex text-lg">
-              {listing?.county && (
-                <div className="flex">
-                  <Link href="#" className="uppercase">
-                    {listing.county.slice(0, 2)}
-                  </Link>
-                </div>
-              )}
-              {listing?.area && (
-                <div className="flex">
-                  <div className="flex items-center">
-                    <Image
-                      src="/images/listing/details/breadcrumb_arrow.png"
-                      alt="left arrow"
-                      width={20}
-                      height={20}
-                      className="w-full h-auto"
-                    />
-                  </div>
-                  <Link href="#">{listing.municipality}</Link>
-                </div>
-              )}
-              {listing?.address && (
-                <div className="flex">
-                  <div className="flex items-center">
-                    <Image
-                      src="/images/listing/details/breadcrumb_arrow.png"
-                      alt="left arrow"
-                      width={20}
-                      height={20}
-                      className="w-full h-auto"
-                    />
-                  </div>
-                  <p className="font-bold">{listing.address}</p>
-                </div>
-              )}
-            </div>
+
+            <Breadcrumb
+              breadcrumbData={{
+                county: listing?.county,
+                municipality: listing?.municipality,
+                address: listing?.address,
+              }}
+            />
           </div>
           <ShareAndFavorite />
         </div>
