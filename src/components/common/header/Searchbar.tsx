@@ -1,12 +1,13 @@
 'use client';
 
-import { useListingsContext } from '@/context/ListingsContext';
 import React, { useState } from 'react';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
+import { useListingsContext } from '@/context/ListingsContext';
+
 const Searchbar = () => {
   const [searchText, setSearchText] = useState('');
-  const { setSearchQuery } = useListingsContext();
+  const { searchQuery, setSearchQuery } = useListingsContext();
 
   const handleSearchTextChange = (e: any) => {
     setSearchText(e.target.value);
@@ -29,7 +30,7 @@ const Searchbar = () => {
         <input
           type="text"
           placeholder="City, Neighborhood, ZIP"
-          defaultValue={searchText}
+          defaultValue={searchQuery !== 'Toronto' ? searchQuery : ''}
           className="bg-transparent focus:outline-none w-full"
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}
