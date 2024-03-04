@@ -48,6 +48,6 @@ export const mapListingData = (data: any): IListing => {
     style: data.style,
     additionalRooms: data.rooms_plus,
     photos: data.photos,
-    createdAt: data.createdAt,
+    createdAt: data.timestamp_sql,
   };
 };

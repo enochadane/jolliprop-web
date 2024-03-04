@@ -10,30 +10,35 @@ import FilterOptions from '@components/common/header/FilterOptions';
 
 import { formatBudget } from '@/utils/formatBudget';
 import { useListingsContext } from '@/context/ListingsContext';
-
-type dropdownItemType = {
-  text: string;
-  value?: string | number;
-};
+import { dropdownItemType } from '@/types/listings';
 
 const Filterbar = () => {
   const router = useRouter();
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const dropdownRef = useRef(null);
   const { filters, setFilters } = useListingsContext();
 
-  const handleDropdownToggle = (dropdown: string) => {
-    setOpenDropdown((prevDropdown) =>
-      prevDropdown === dropdown ? null : dropdown
-    );
-  };
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
+  const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
+    text: 'Any',
+    value: 10000000000,
+  });
+  const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
+    text: 'Any',
+    value: 0,
+  });
+  const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
+    text: 'Any',
+    value: 0,
+  });
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
         !(dropdownRef.current as any).contains(event.target as Node) &&
-        !(event.target as HTMLElement).closest('.dropdown-button')
+        !(event.target as HTMLElement).closest('.dropdown-button') &&
+        !(event.target as HTMLElement).closest('.filter-dropdown-container')
       ) {
         setOpenDropdown(null);
       }
@@ -45,19 +50,11 @@ const Filterbar = () => {
     };
   }, []);
 
-  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
-  const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
-  const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
-  const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
+  const handleDropdownToggle = (dropdown: string | null) => {
+    setOpenDropdown((prevDropdown) =>
+      prevDropdown === dropdown ? null : dropdown
+    );
+  };
 
   const handleTypeCheckboxChange = (item: dropdownItemType) => {
     if (item.text === 'Any') {
@@ -79,7 +76,6 @@ const Filterbar = () => {
       }
     }
 
-    console.log(item, selectedTypes, 'item selected');
     applyTypeFilters();
   };
 
@@ -116,6 +112,10 @@ const Filterbar = () => {
     setFilters({ ...filters, page: 0, bath_tot: { min: baths.value } });
     setOpenDropdown(null);
     router.push('/for-sale');
+  };
+
+  const closeFilters = () => {
+    handleDropdownToggle(null);
   };
 
   return (
@@ -284,7 +284,7 @@ const Filterbar = () => {
         </div>
       </div>
       <div className="flex w-7">
-        <div className="lg:hidden relative flex items-center w-full">
+        <div className="lg:hidden relative flex items-center w-full filter-dropdown-container">
           <button
             className="cursor-pointer dropdown-button"
             onClick={() => {
@@ -310,10 +310,13 @@ const Filterbar = () => {
             )}
           </button>
           {openDropdown === 'filters' && (
-            <FilterOptions dropdownRef={dropdownRef} />
+            <FilterOptions
+              dropdownRef={dropdownRef}
+              closeFilters={closeFilters}
+            />
           )}
         </div>
-        <div className="hidden lg:flex relative w-full">
+        <div className="hidden lg:flex relative w-full filter-dropdown-container">
           <button
             className="cursor-pointer dropdown-button"
             onClick={() => {
@@ -329,7 +332,10 @@ const Filterbar = () => {
             />
           </button>
           {openDropdown === 'filters' && (
-            <FilterOptions dropdownRef={dropdownRef} />
+            <FilterOptions
+              dropdownRef={dropdownRef}
+              closeFilters={closeFilters}
+            />
           )}
         </div>
       </div>
