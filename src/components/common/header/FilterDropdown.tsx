@@ -1,15 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-
-type dropdownItemType = {
-  text: string;
-  value?: string | number;
-};
+import { dropdownItemType } from '@/types/listings';
 
 type DropdownProps = {
   dropdownList: { text: string; value: string | number }[];
-  onSelect: (selectedItem: { text: string; value: string | number }) => void;
+  onSelect: (selectedItem: dropdownItemType) => void;
   dropdownRef: any;
   onCheckboxChange?: (type: dropdownItemType) => void;
   selectedTypes?: dropdownItemType[];
@@ -43,7 +39,7 @@ const FilterDropdown = ({
 
   return (
     <div
-      className="absolute bg-white border rounded-xl overflow-y-auto max-h-60 w-48 mt-2 z-10"
+      className="absolute bg-white border rounded-xl overflow-y-auto max-h-60 w-[90%] lg:w-48 left-[10%] lg:left-0 mt-2 z-10"
       style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       ref={dropdownRef}
     >

@@ -69,6 +69,11 @@ export interface IFilter {
   page: number;
 }
 
+export type dropdownItemType = {
+  text: string;
+  value?: string | number;
+};
+
 export interface IListingsContextProps {
   listings: IListing[];
   setListings: Dispatch<SetStateAction<any>>;
