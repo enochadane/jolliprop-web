@@ -6,24 +6,19 @@ const rets = require('@rechat/rets-client');
 const through2 = require('through2');
 const moment = require('moment');
 const { v4: uuidv4 } = require('uuid');
-const { RetsService } = require('../repositories/RetsRepository');
-const { neon } = require('@neondatabase/serverless');
-const { RetsData: schema } = require('../schemas/retsdata');
-const { drizzle } = require('drizzle-orm/neon-http');
+const { RetsData: schema } = require('@/schemas/retsdata');
+const { RetsRepository } = require('@/repositories/RetsRepository');
+const { NextResponse } = require('next/server');
 //const fs = require('fs');
 
-const sql = neon(
-  'postgresql://wocketships:Axw9Hp4nICkZ@ep-tight-scene-a5k5hdz7.us-east-2.aws.neon.tech/jolliprop?sslmode=require'
-);
-const db = drizzle(sql, { schema });
-const retsDB = new RetsService(db);
+const retsDB = new RetsRepository();
 
 function outputFields(obj, opts) {
   if (!obj) {
     console.log(`      ${JSON.stringify(obj)}`);
   } else {
     // if (!opts) opts = {};
-
+    console.log(obj);
     let excludeFields;
     let loopFields;
     if (opts.exclude) {
@@ -112,8 +107,8 @@ function doAsyncProcessing(
   });
 }
 
-const handler = async () => {
-  //console.log(event)
+const handler = async (event) => {
+  console.log(event)
   const processedProperties = [];
   const stringFields = [];
   const dateFields = [];
@@ -125,7 +120,8 @@ const handler = async () => {
       dateFields.push(attObjKey);
     }
   });
-
+  console.log(stringFields);
+  console.log(dateFields);
   /*
   itemdata = fs.readFileSync('./retsdata.json', 'utf-8');
   const items = JSON.parse(itemdata);
@@ -220,11 +216,15 @@ const handler = async () => {
   );
 
   return {
-    statusCode: 200,
-    body: JSON.stringify({ total: count, properties: processedProperties }),
+    status: 200,
+    body: { total: count, properties: processedProperties },
   };
 };
 
-handler();
 
-exports.handler = handler;
+export const GET = async () => {
+  console.log('Hello');
+    const resp = handler();
+
+    return NextResponse.json(resp.body, { status: resp.status });
+};

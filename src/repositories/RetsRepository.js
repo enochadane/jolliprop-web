@@ -71,7 +71,7 @@ class RetsRepository {
     const customFields = {br: 'br_combined'}
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     const page = searchCriteria.page ? searchCriteria.page : 0;
-    let sort = desc(RetsData['createdAt']);
+    let sort = desc(RetsData['timestamp_sql']);
     if (searchCriteria.sort) {
       if (searchCriteria.sortDir) {
         if (searchCriteria.sortDir === "desc") {
