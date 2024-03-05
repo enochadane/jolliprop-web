@@ -30,7 +30,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
           ></div>
           <div
-            className="absolute top-4 right-4 cursor-pointer"
+            className="absolute top-4 right-4 cursor-pointer w-7"
             onClick={(e) => {
               e.preventDefault();
               setLiked(!liked);
@@ -103,9 +103,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
         <div className="pt-4 space-y-4 h-[207px] relative">
           <div className="space-y-2 px-4">
             <div className="flex items-center">
-              <p className="text-2xl font-bold">
-                {formatPrice(listing.price)}
-              </p>
+              <p className="text-2xl font-bold">{formatPrice(listing.price)}</p>
               {listing.saleOrRent !== 'Sale' && (
                 <span className="text-base font-medium ml-1">/mo</span>
               )}
@@ -145,7 +143,11 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
           <div className="px-4">
             <p className="text-base truncate">
-              {formatAddress(listing.address, listing.municipality, listing.county)}
+              {formatAddress(
+                listing.address,
+                listing.municipality,
+                listing.county
+              )}
             </p>
           </div>
 

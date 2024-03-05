@@ -168,7 +168,7 @@ const Filterbar = () => {
       <div className="flex w-7">
         <div className="lg:hidden relative flex items-center w-full filter-dropdown-container">
           <button
-            className="cursor-pointer dropdown-button"
+            className="cursor-pointer w-full dropdown-button"
             onClick={() => {
               handleDropdownToggle('filters');
             }}
