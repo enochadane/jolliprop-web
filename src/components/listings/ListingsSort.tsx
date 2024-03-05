@@ -45,9 +45,9 @@ const ListingsSort = ({ options }: ListingsSortProps) => {
     } else if (option.value === 'highestToLowestPrices') {
       setFilters({ ...filters, sort: 'lp_dol', sortDir: 'desc' });
     } else if (option.value === 'newestToOldest') {
-      setFilters({ ...filters, sort: 'createdAt', sortDir: 'asc' });
+      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'desc' });
     } else if (option.value === 'oldestToNewest') {
-      setFilters({ ...filters, sort: 'createdAt', sortDir: 'desc' });
+      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'asc' });
     } else {
       setFilters({ ...filters, sort: '', sortDir: '' });
     }
