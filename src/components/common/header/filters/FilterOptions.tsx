@@ -7,10 +7,12 @@ import { MdKeyboardArrowDown } from 'react-icons/md';
 import { useRouter } from 'next/navigation';
 
 import PrimaryButton from '@components/common/PrimaryButton';
-import { formatBudget } from '@/utils/formatBudget';
 import { dropdownItemType } from '@/types/listings';
 import { useListingsContext } from '@/context/ListingsContext';
-import FilterDropdown from '@/components/common/header/FilterDropdown';
+import BudgetFilter from '@components/common/header/filters/BudgetFilter';
+import BedsFilter from '@components/common/header/filters/BedsFilter';
+import BathsFilter from '@components/common/header/filters/BathsFilter';
+import TypeFilter from '@components/common/header/filters/TypeFilter';
 
 type DropdownProps = {
   dropdownRef: any;
@@ -170,178 +172,38 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         </button>
       </div>
 
-      <div className="relative">
-        <button
-          className="lg:hidden flex justify-between items-center px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full dropdown-button"
-          onClick={() => handleDropdownToggle('budget')}
-        >
-          <div className="flex items-center space-x-3">
-            <Image
-              src="/images/filters/price.png"
-              alt="Budget Icon"
-              height={25}
-              width={25}
-            />
+      <BudgetFilter
+        dropdownRef={dropdownRef}
+        handleDropdownToggle={handleDropdownToggle}
+        openDropdown={openDropdown}
+        selectedBudget={selectedBudget}
+        handleBudgetSelect={handleBudgetSelect}
+      />
 
-            <div className="flex flex-col items-start">
-              <div className="text-xs text-gray-400">
-                <p>Budget</p>
-              </div>
-              <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{formatBudget(selectedBudget.text)}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <MdKeyboardArrowDown className="text-primary" />
-          </div>
-        </button>
-        {openDropdown === 'budget' && (
-          <FilterDropdown
-            dropdownList={[
-              { text: 'Any', value: 10000000000 },
-              { text: '$450,000', value: 450000 },
-              { text: '$500,000', value: 500000 },
-              { text: '$550,000', value: 550000 },
-              { text: '$600,000', value: 600000 },
-              { text: '$650,000', value: 650000 },
-            ]}
-            onSelect={handleBudgetSelect}
-            dropdownRef={dropdownRef}
-            type="budget"
-          />
-        )}
-      </div>
+      <BedsFilter
+        dropdownRef={dropdownRef}
+        handleDropdownToggle={handleDropdownToggle}
+        openDropdown={openDropdown}
+        selectedBeds={selectedBeds}
+        handleBedsSelect={handleBedsSelect}
+      />
 
-      <div className="relative">
-        <button
-          className="lg:hidden flex justify-between items-center px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full dropdown-button"
-          onClick={() => handleDropdownToggle('beds')}
-        >
-          <div className="flex items-center space-x-3">
-            <Image
-              src="/images/filters/single-bed.png"
-              alt="Bed Icon"
-              height={25}
-              width={25}
-            />
+      <BathsFilter
+        dropdownRef={dropdownRef}
+        handleDropdownToggle={handleDropdownToggle}
+        openDropdown={openDropdown}
+        selectedBaths={selectedBaths}
+        handleBathsSelect={handleBathsSelect}
+      />
 
-            <div className="flex flex-col items-start">
-              <div className="text-xs text-gray-400">
-                <p>Beds</p>
-              </div>
-              <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{selectedBeds.text}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <MdKeyboardArrowDown className="text-primary" />
-          </div>
-        </button>
-        {openDropdown === 'beds' && (
-          <FilterDropdown
-            dropdownList={[
-              { text: 'Any', value: 0 },
-              { text: '1 Bed+', value: 1 },
-              { text: '2 Beds+', value: 2 },
-              { text: '3 Beds+', value: 3 },
-              { text: '4 Beds+', value: 4 },
-              { text: '5 Beds+', value: 5 },
-            ]}
-            onSelect={handleBedsSelect}
-            dropdownRef={dropdownRef}
-          />
-        )}
-      </div>
-
-      <div className="relative">
-        <button
-          className="lg:hidden flex justify-between items-center px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full dropdown-button"
-          onClick={() => handleDropdownToggle('baths')}
-        >
-          <div className="flex items-center space-x-3">
-            <Image
-              src="/images/filters/bathroom, shower.png"
-              alt="Shower Icon"
-              height={25}
-              width={25}
-            />
-
-            <div className="flex flex-col items-start">
-              <div className="text-xs text-gray-400">
-                <p>Baths</p>
-              </div>
-              <div className="flex text-sm font-bold text-gray-800 w-[60px] truncate">
-                <p>{selectedBaths.text}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <MdKeyboardArrowDown className="text-primary" />
-          </div>
-        </button>
-        {openDropdown === 'baths' && (
-          <FilterDropdown
-            dropdownList={[
-              { text: 'Any', value: 0 },
-              { text: '1 Bath+', value: 1 },
-              { text: '2 Baths+', value: 2 },
-              { text: '3 Baths+', value: 3 },
-              { text: '4 Baths+', value: 4 },
-              { text: '5 Baths+', value: 5 },
-            ]}
-            onSelect={handleBathsSelect}
-            dropdownRef={dropdownRef}
-          />
-        )}
-      </div>
-
-      <div className="relative">
-        <button
-          className="xl-2xl:hidden flex justify-between items-center px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full dropdown-button"
-          onClick={() => handleDropdownToggle('type')}
-        >
-          <div className="flex items-center space-x-3">
-            <Image
-              src="/images/filters/house-icon.png"
-              alt="House Icon"
-              height={25}
-              width={25}
-              className=""
-            />
-
-            <div className="flex flex-col items-start">
-              <div className="text-xs text-gray-400">
-                <p>Type</p>
-              </div>
-              <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-                <p>{selectedTypes[0] ? selectedTypes[0].text : 'Any'}</p>
-              </div>
-            </div>
-          </div>
-          <div>
-            <MdKeyboardArrowDown className="text-primary" />
-          </div>
-        </button>
-        {openDropdown === 'type' && (
-          <FilterDropdown
-            dropdownList={[
-              { text: 'Any', value: '' },
-              { text: 'Detached', value: 'Detached' },
-              { text: 'Semi', value: 'Semi-Detached' },
-              { text: 'Townhouse', value: 'Condo Townhouse' },
-              { text: 'Condo', value: 'Condo Apt' },
-            ]}
-            onSelect={handleTypeCheckboxChange}
-            onCheckboxChange={handleTypeCheckboxChange}
-            selectedTypes={selectedTypes}
-            applyTypeFilters={handleApplyFilters}
-            dropdownRef={dropdownRef}
-            type="type"
-          />
-        )}
-      </div>
+      <TypeFilter
+        dropdownRef={dropdownRef}
+        handleDropdownToggle={handleDropdownToggle}
+        openDropdown={openDropdown}
+        selectedTypes={selectedTypes}
+        handleTypeCheckboxChange={handleTypeCheckboxChange}
+        applyTypeFilters={handleApplyFilters}
+      />
 
       <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">

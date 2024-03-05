@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Filterbar from '../../components/common/header/Filterbar';
+import Filterbar from '../../components/common/header/filters/Filterbar';
 
 const meta = {
   title: 'Common/Header/Filterbar',

@@ -2,13 +2,13 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { IoNotificationsOutline } from 'react-icons/io5';
 
 import Searchbar from './Searchbar';
-import Filterbar from './Filterbar';
+import Filterbar from './filters/Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
-import PrimaryButton from '../PrimaryButton';
-import Link from 'next/link';
+import PrimaryButton from '@components/common/PrimaryButton';
 
 type HeaderProps = {
   loggedInUser: boolean;
