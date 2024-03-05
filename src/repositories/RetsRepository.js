@@ -1,5 +1,5 @@
 const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc, sql} = require('drizzle-orm');
+const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc, sql, ilike} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
@@ -91,7 +91,15 @@ class RetsRepository {
       let tmpWhere;
       let havingFunc;
       if (searchCriteria[srchFld]['eq']) {
-        tmpWhere = eq(retsSrchFld, searchCriteria[srchFld]['eq']);     
+        if ((srchFld == "municipality") || (srchFld == "city")) {
+          //sql`lower(${users.name}) = 'aaron'`
+          //tmpWhere = sql`lower(${retsSrchFld}) = '${searchCriteria[srchFld]['eq'].toLowerCase()}'`
+          tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['eq'].toLowerCase())
+          console.log(tmpWhere)
+          //tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['eq']);     
+        } else {
+          tmpWhere = eq(retsSrchFld, searchCriteria[srchFld]['eq']);     
+        }
         havingFunc = ({ br_combined }) => eq(br_combined, searchCriteria[srchFld]['eq']);   
       } else if (searchCriteria[srchFld]['set']) {
         tmpWhere = inArray(retsSrchFld, searchCriteria[srchFld]['set']);
