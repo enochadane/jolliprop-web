@@ -55,7 +55,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                 </div>
               </div>
             )}
-            <div className="flex bg-open-house-bg px-2 py-1 space-x-1 rounded">
+            {/* <div className="flex bg-open-house-bg px-2 py-1 space-x-1 rounded">
               <Image
                 src="/images/listing/door.png"
                 alt="door icon"
@@ -63,7 +63,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                 height={20}
               />
               <p className="font-semibold text-sm text-secondary">Open House</p>
-            </div>
+            </div> */}
           </div>
 
           <div>

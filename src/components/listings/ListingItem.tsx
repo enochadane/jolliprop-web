@@ -54,7 +54,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               />
             )}
           </div>
-          {true && (
+          {/* {true && (
             <div className="flex absolute top-4 left-4 bg-white px-2 py-1.5 space-x-1 rounded">
               <Image
                 src="/images/listing/door.png"
@@ -64,8 +64,8 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               />
               <p className="font-semibold text-sm text-secondary">Open House</p>
             </div>
-          )}
-          <div className="absolute font-semibold text-sm top-4 text-gray-500 bg-white px-2 py-1.5 rounded left-36">
+          )} */}
+          <div className="absolute font-semibold text-sm top-4 left-4 text-gray-500 bg-white px-2 py-1.5 rounded">
             {calculateRelativeTime(listing.createdAt)}
           </div>
           <div className="">

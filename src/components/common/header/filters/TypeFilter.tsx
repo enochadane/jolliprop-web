@@ -24,12 +24,14 @@ const TypeFilter = ({
   applyTypeFilters,
   variant,
 }: TypeFilterProps) => {
+  const selectedTypesText = selectedTypes.map((type) => type.text).join(', ');
+
   return (
     <div className="relative" ref={dropdownRef}>
       <button
         className={`flex items-center border rounded-full dropdown-button ${
           variant === 'bar'
-            ? 'hidden xl-2xl:flex justify-around px-3 space-x-2 py-1 w-[135px]'
+            ? 'hidden xl-2xl:flex justify-around px-3 space-x-2 py-1 w-[160px]'
             : 'xl-2xl:hidden justify-between px-6 h-16 lg:h-14 w-full font-semibold'
         }`}
         onClick={() => handleDropdownToggle('type')}
@@ -47,8 +49,8 @@ const TypeFilter = ({
             <div className="text-xs text-gray-400">
               <p>Type</p>
             </div>
-            <div className="flex text-sm font-bold text-gray-800 w-[80px] truncate">
-              <p>{selectedTypes[0] ? selectedTypes[0].text : 'Any'}</p>
+            <div className="flex text-sm font-bold text-gray-800 w-[80px]">
+              <p className="truncate">{selectedTypesText || 'Any'}</p>
             </div>
           </div>
         </div>
