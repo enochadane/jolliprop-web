@@ -16,7 +16,11 @@ const ListingsPageComponent = () => {
             <span className="capitalize">{searchQuery}</span> Homes for Sale
           </h2>
           <p className="text-gray-500 text-base lg:text-lg">
-            We found {paginationData.totalItems} Homes in Toronto for you
+            We found {paginationData.totalItems} Homes{' '}
+            <span className="capitalize">
+              {searchQuery && `in ${searchQuery}`}
+            </span>{' '}
+            for you
           </p>
         </div>
         <div className="hidden lg:flex space-x-2">

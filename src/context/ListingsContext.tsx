@@ -39,7 +39,7 @@ export const ListingsContextWrapper = (props: any) => {
   const [filters, setFilters] = useState({
     page: 0,
   });
-  const [searchQuery, setSearchQuery] = useState('Toronto');
+  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
     currentPage: 1,
