@@ -31,6 +31,7 @@ const Filterbar = () => {
     text: 'Any',
     value: 0,
   });
+  const [isApplyingFilters, setIsApplyingFilters] = useState(false);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -49,6 +50,13 @@ const Filterbar = () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (isApplyingFilters) {
+      applyTypeFilters();
+      setIsApplyingFilters(false);
+    }
+  }, [isApplyingFilters]);
 
   const handleDropdownToggle = (dropdown: string | null) => {
     setOpenDropdown((prevDropdown) =>
@@ -75,8 +83,7 @@ const Filterbar = () => {
         setSelectedTypes([...selectedTypes, item]);
       }
     }
-
-    applyTypeFilters();
+    setIsApplyingFilters(true);
   };
 
   const applyTypeFilters = () => {
