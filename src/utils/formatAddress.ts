@@ -1,7 +1,7 @@
 export const formatAddress = (
   address?: string,
-  area?: string,
-  country?: string
+  municipality?: string,
+  county?: string
 ) => {
   let formattedAddress = '';
 
@@ -9,18 +9,18 @@ export const formatAddress = (
     formattedAddress += address;
   }
 
-  if (area) {
+  if (municipality) {
     if (formattedAddress) {
       formattedAddress += ', ';
     }
-    formattedAddress += area;
+    formattedAddress += municipality;
   }
 
-  if (country) {
+  if (county) {
     if (formattedAddress) {
       formattedAddress += ', ';
     }
-    formattedAddress += country.slice(0, 2).toUpperCase();
+    formattedAddress += county.slice(0, 2).toUpperCase();
   }
 
   return formattedAddress;
