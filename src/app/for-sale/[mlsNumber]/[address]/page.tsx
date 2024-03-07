@@ -20,7 +20,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
   const mlsNumber = params.mlsNumber;
   const [listing, setListing] = useState<IListing>();
 
-  const isImageListView = searchParams.has('view', 'imagelist');
+  const isImageListView = searchParams.has('view');
 
   useEffect(() => {
     if (listing) {
