@@ -34,12 +34,15 @@ const BudgetFilter = ({
         onClick={() => handleDropdownToggle('budget')}
       >
         <div className="flex items-center space-x-3">
-          <Image
-            src="/images/filters/price.png"
-            alt="Budget Icon"
-            height={25}
-            width={25}
-          />
+          <div className="w-6">
+            <Image
+              src="/images/filters/price.png"
+              alt="Budget Icon"
+              height={25}
+              width={24}
+              className="w-full h-auto"
+            />
+          </div>
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">
