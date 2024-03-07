@@ -8,7 +8,7 @@ module.exports = {
         secondary: '#3479B9',
         footer: '#C7DEF4',
         'favorite-bg': '#FFE8E8',
-        'input-bg': '#F5F5F5',
+        'misty-gray': '#F5F5F5',
         'sale-tag-bg': '#D6EAF8',
         'rent-tag-bg': '#E4F2C6',
         'rent-text': '#4C8216',

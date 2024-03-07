@@ -33,7 +33,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
         </p>
       </div>
       <div className="space-y-4 py-5">
-        <div className="flex items-center justify-start space-x-2 rounded-full bg-input-bg px-4 py-2 focus:outline-none">
+        <div className="flex items-center justify-start space-x-2 rounded-full bg-misty-gray px-4 py-2 focus:outline-none">
           <Image
             src="/images/icons/profile.png"
             alt="shower icon"
@@ -46,7 +46,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
             className="bg-transparent focus:outline-none w-48 md:w-64"
           />
         </div>
-        <div className="flex items-center justify-start space-x-2 rounded-full bg-input-bg px-4 py-2 focus:outline-none">
+        <div className="flex items-center justify-start space-x-2 rounded-full bg-misty-gray px-4 py-2 focus:outline-none">
           <Image
             src="/images/listing/email.png"
             alt="shower icon"
@@ -59,7 +59,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
             className="bg-transparent focus:outline-none w-48 md:w-64"
           />
         </div>
-        <div className="flex items-center justify-start space-x-2 rounded-full bg-input-bg px-4 py-2 focus:outline-none">
+        <div className="flex items-center justify-start space-x-2 rounded-full bg-misty-gray px-4 py-2 focus:outline-none">
           <Image
             src="/images/listing/details/phone.png"
             alt="shower icon"
@@ -73,7 +73,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
           />
         </div>
 
-        <div className="flex items-start justify-start space-x-2 rounded-2xl bg-input-bg px-4 py-2 h-28 focus:outline-none">
+        <div className="flex items-start justify-start space-x-2 rounded-2xl bg-misty-gray px-4 py-2 h-28 focus:outline-none">
           {formattedAddress && (
             <textarea
               defaultValue={`I would like more information regarding a property at ${formattedAddress}`}
@@ -86,7 +86,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
         <PrimaryButton
           label="Send Request"
           onClick={() => {}}
-          className="w-full"
+          className="w-full py-3"
         />
       </div>
     </div>

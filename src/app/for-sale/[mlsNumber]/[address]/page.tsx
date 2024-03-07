@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import ListingDetails from '@/components/listings/details/ListingDetails';
 import { IListing } from '@/types/listings';
@@ -16,8 +16,11 @@ type ListingDetailsPageProps = {
 
 const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const mlsNumber = params.mlsNumber;
   const [listing, setListing] = useState<IListing>();
+
+  const isImageListView = searchParams.has('view', 'imagelist');
 
   useEffect(() => {
     if (listing) {
@@ -27,9 +30,13 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
         county: listing?.county,
         mlsNumber: listing?.mlsNumber,
       });
-      router.push(seoUrl);
+      if (isImageListView) {
+        router.push(`${seoUrl}?view=imagelist`);
+      } else {
+        router.push(seoUrl);
+      }
     }
-  }, [listing, router]);
+  }, [isImageListView, listing, router]);
 
   useEffect(() => {
     const fetchData = async () => {

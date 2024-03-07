@@ -23,7 +23,7 @@ const NewsLetterSubscription = () => {
           />
         </div>
         <div className="">
-          <PrimaryButton label="Submit" onClick={() => {}} />
+          <PrimaryButton label="Submit" className='py-3' onClick={() => {}} />
         </div>
       </div>
       <Image

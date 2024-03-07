@@ -66,7 +66,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
             </div>
           </div>
         ) : (
-          <PrimaryButton label="Sign in" onClick={() => {}} />
+          <PrimaryButton label="Sign in" className="py-3" onClick={() => {}} />
         )}
       </div>
     </header>

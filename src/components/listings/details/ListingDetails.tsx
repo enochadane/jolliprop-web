@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 import { useInView } from 'react-intersection-observer';
 
-import ImageDetails from '@components/listings/details/ImageDetails';
+import ImagePreview from '@/components/listings/details/ImagePreview';
 import OverviewCard from '@components/listings/details/OverviewCard';
 // import FacilitiesCard from '@components/listings/details/FacilitiesCard';
 import NeighborhoodCard from '@components/listings/details/NeighborhoodCard';
@@ -18,6 +18,7 @@ import ShareAndFavorite from '@components/listings/details/ShareAndFavorite';
 import Breadcrumb from '@components/listings/details/Breadcrumb';
 import { IListing } from '@/types/listings';
 import { dummyListings } from '../../../utils/placeholder-data';
+import ImageDetails from './ImageDetails';
 
 type ListingDetailsProps = {
   listing?: IListing;
@@ -28,6 +29,7 @@ const inactiveTabStyle = 'text-gray-500';
 
 const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState('overview');
 
   const [overviewRef, inViewOverview] = useInView({
@@ -51,6 +53,8 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
       return 'price_and_tax_history';
     }
   };
+
+  const isImageListView = searchParams.has('view', 'imagelist');
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
@@ -93,7 +97,22 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           <ShareAndFavorite />
         </div>
 
-        <ImageDetails photos={listing?.photos} />
+        {isImageListView ? (
+          <ImageDetails
+            photos={listing?.photos}
+            listingInfo={{
+              address: listing?.address,
+              county: listing?.county,
+              municipality: listing?.municipality,
+              bedrooms: listing?.bedrooms,
+              additionalBedrooms: listing?.additionalBedrooms,
+              bathrooms: listing?.bathrooms,
+              squareFeet: listing?.squareFeet,
+            }}
+          />
+        ) : (
+          <ImagePreview photos={listing?.photos} />
+        )}
 
         <div className="flex space-x-5">
           <div className="w-full lg-xl:w-[70%] space-y-5">
