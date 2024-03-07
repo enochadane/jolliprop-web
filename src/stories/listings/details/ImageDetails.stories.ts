@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import ImageDetails from '../../../components/listings/details/ImageDetails';
+import ImageDetails from '../../../components/listings/details/ImagePreview';
 
 const meta = {
   title: 'Listings/ImageDetails',
