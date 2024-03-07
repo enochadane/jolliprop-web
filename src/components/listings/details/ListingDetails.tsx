@@ -54,7 +54,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
     }
   };
 
-  const isImageListView = searchParams.has('view', 'imagelist');
+  const isImageListView = searchParams.has('view');
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
