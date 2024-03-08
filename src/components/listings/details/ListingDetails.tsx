@@ -73,7 +73,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
           <div className="flex items-center flex-wrap">
             <button
               className="flex items-center space-x-2"
-              onClick={() => router.back()}
+              onClick={() => router.push('/for-sale')}
             >
               <div>
                 <Image
