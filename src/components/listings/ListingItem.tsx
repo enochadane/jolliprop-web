@@ -22,15 +22,15 @@ const ListingItem = ({ listing }: IListingItemProps) => {
 
   return (
     <Link href={seoUrl}>
-      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] max-w-[412p h-[467px] cursor-pointer">
+      <div className="bg-white rounded-lg shadow-md overflow-hidden mx-auto min-w-[280px] h-[467px] cursor-pointer">
         <div className="relative">
           <div
             className={`${
               liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
-            } absolute top-2.5 right-2.5 w-10 h-10 rounded-full`}
+            } absolute z-10 top-2.5 right-2.5 w-10 h-10 rounded-full`}
           ></div>
           <div
-            className="absolute top-4 right-4 cursor-pointer w-7"
+            className="absolute z-10 top-4 right-4 cursor-pointer w-7"
             onClick={(e) => {
               e.preventDefault();
               setLiked(!liked);
@@ -65,25 +65,31 @@ const ListingItem = ({ listing }: IListingItemProps) => {
               <p className="font-semibold text-sm text-secondary">Open House</p>
             </div>
           )} */}
-          <div className="absolute font-semibold text-sm top-4 left-4 text-gray-500 bg-white px-2 py-1.5 rounded">
+          <div className="absolute z-10 font-semibold text-sm top-4 left-4 text-gray-500 bg-white px-2 py-1.5 rounded">
             {calculateRelativeTime(listing.createdAt)}
           </div>
-          <div className="">
+          <div className="h-64 relative">
             {listing?.photos && listing.photos?.length > 0 ? (
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing?.photos[0]}`}
                 alt="Listing Image"
-                width={312}
-                height={260}
-                className="w-full h-64"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
             ) : (
               <Image
                 src="https://complego.com/jolli/images/listing-01.jpg"
                 alt="Listing Image"
-                width={312}
-                height={260}
-                className="w-full h-64"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
             )}
           </div>

@@ -16,76 +16,94 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
 
   return (
     <div className="flex flex-col lg:flex-row items-start lg:space-x-5">
-      <div className="w-full lg:w-[70%]">
+      <div className="w-full lg:w-[70%] h-[537px] relative">
         {photos && photos.length > 0 && (
           <Image
             src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[0]}`}
-            alt="house image"
-            width={500}
-            height={20}
-            className="w-full lg:h-[537px] rounded-xl"
+            alt="house image 1"
+            fill
+            sizes="100vw"
+            className="rounded-xl"
+            style={{
+              objectFit: 'cover',
+            }}
           />
         )}
       </div>
 
       <div className="flex lg:flex-col space-y-3 w-full lg:w-[30%]">
-        <div className="hidden lg:flex">
+        <div className="hidden lg:flex h-[243px] relative">
           {photos && photos.length > 1 && (
             <Image
               src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[1]}`}
-              alt="house image"
-              width={250}
-              height={20}
-              className="w-full h-[243px] rounded-lg"
+              alt="house image 2"
+              fill
+              sizes="100vw"
+              className="rounded-lg"
+              style={{
+                objectFit: 'cover',
+              }}
             />
           )}
         </div>
 
         <div className="hidden lg:flex space-x-3">
-          <div className="w-1/2">
+          <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 2 && (
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[2]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
+                alt="house image 3"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
             )}
           </div>
-          <div className="w-1/2">
+          <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 3 && (
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[3]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
+                alt="house image 4"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
             )}
           </div>
         </div>
 
         <div className="hidden lg:flex space-x-3">
-          <div className="w-1/2">
+          <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 4 && (
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[4]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
+                alt="house image 5"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
             )}
           </div>
           {photos && photos.length > 5 && (
-            <div className="flex justify-center items-center relative w-1/2">
+            <div className="flex justify-center items-center relative w-1/2 h-[135px]">
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
+                alt="house image 6"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
               <button
                 className="flex flex-col items-center w-full absolute z-10"
@@ -96,7 +114,6 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
                   alt="image icon"
                   width={36}
                   height={36}
-                  // className="w-full h-auto"
                 />
                 <span className="text-white font-medium text-base">
                   +{photos?.length - 5} Photos
@@ -110,28 +127,34 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
         <div className="flex lg:hidden justify-between space-x-3 w-full">
           {photos &&
             photos.slice(2, 5).map((photo, index) => (
-              <div key={index} className="w-1/4">
+              <div key={index} className="w-1/4 h-[135px] relative">
                 <Image
                   src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photo}`}
                   alt={`image-${index + 3}`}
-                  width={100}
-                  height={25}
-                  className="w-full sm:h-[135px] rounded-lg"
+                  fill
+                  sizes="100vw"
+                  className="rounded-lg"
+                  style={{
+                    objectFit: 'cover',
+                  }}
                 />
               </div>
             ))}
 
           {photos && photos.length > 5 && (
             <button
-              className="flex justify-center items-center relative w-1/4"
+              className="flex justify-center items-center relative w-1/4 h-[135px]"
               onClick={handleOpenImageViewer}
             >
               <Image
                 src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full sm:h-[135px] rounded-lg"
+                alt="house image 5"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'cover',
+                }}
               />
               <div className="flex flex-col items-center w-full absolute z-10">
                 <Image
@@ -139,13 +162,12 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
                   alt="image icon"
                   width={36}
                   height={36}
-                  // className="w-5 h-5"
                 />
                 <span className="text-white font-medium text-xs lg:text-base">
                   +{photos?.length - 5} Photos
                 </span>
               </div>
-              {/* <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 rounded-lg"></div> */}
+              <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 rounded-lg"></div>
             </button>
           )}
         </div>
