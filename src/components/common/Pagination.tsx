@@ -49,7 +49,7 @@ const Pagination = () => {
       <div className="space-x-2 text-base font-semibold text-gray-500">
         {paginationRange?.map((pageNumber) => (
           <button
-            key={pageNumber}
+            key={pageNumber !== '...' ? pageNumber : Math.random() * 10}
             onClick={() => handlePageChange(pageNumber)}
             disabled={filters.page + 1 === pageNumber || pageNumber === '...'}
             className={`px-4 py-3 border rounded-lg cursor-pointer ${
