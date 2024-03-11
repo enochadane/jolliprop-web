@@ -24,8 +24,6 @@ const ListingItem = ({ listing }: IListingItemProps) => {
     fetchBucketName();
   }, []);
 
-  console.log(bucketURL, 'bucket url');
-
   const seoUrl = constructUrl({
     address: listing.address,
     city: listing.municipality,
@@ -82,7 +80,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             {calculateRelativeTime(listing.createdAt)}
           </div>
           <div className="h-64 relative">
-            {listing?.photos && listing.photos?.length > 0 ? (
+            {listing?.photos && listing.photos?.length > 0 && bucketURL ? (
               <Image
                 src={`${bucketURL}/${listing?.photos[0]}`}
                 alt="Listing Image"
