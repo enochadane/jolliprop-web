@@ -169,7 +169,8 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           className="grid grid-cols-1 gap-4 h-full w-full md:w-5/6 overflow-y-auto"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {photos &&
+          {bucketURL &&
+            photos &&
             photos.map((photo, index) => (
               <div key={index} id={`leftImage-${index}`}>
                 <Image
@@ -186,7 +187,8 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           className="hidden md:grid grid-cols-1 gap-2 h-full w-1/6 overflow-y-auto"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {photos &&
+          {bucketURL &&
+            photos &&
             photos.map((photo, index) => (
               <div key={index} onClick={() => handleImageClick(index)}>
                 <Image
