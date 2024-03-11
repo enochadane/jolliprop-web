@@ -84,6 +84,7 @@ const Filterbar = () => {
       }
     }
     setIsApplyingFilters(true);
+    router.push('/for-sale');
   };
 
   const applyTypeFilters = () => {

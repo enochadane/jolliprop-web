@@ -3,7 +3,7 @@ export const formatBudget = (budget: string) => {
 
   if (numericBudget >= 1000000) {
     const formattedBudget = (numericBudget / 1000000).toFixed(1);
-    return `${formattedBudget}M`;
+    return `$${formattedBudget}M`;
   } else if (numericBudget >= 1000) {
     const formattedBudget = numericBudget / 1000;
     return `$${formattedBudget}K`;

@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
+import { useRouter } from 'next/navigation';
 
 import { useListingsContext } from '@/context/ListingsContext';
 
 const Searchbar = () => {
+  const router = useRouter();
   const [searchText, setSearchText] = useState('');
   const { searchQuery, setSearchQuery } = useListingsContext();
 
@@ -16,10 +18,11 @@ const Searchbar = () => {
   const handleListingsSearch = () => {
     setSearchQuery(searchText);
   };
-
+  
   const handleKeyDown = (e: any) => {
     if (e.key === 'Enter') {
       handleListingsSearch();
+      router.push('/for-sale');
     }
   };
 
