@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 import { formatAddress } from '@/utils/formatAddress';
@@ -27,6 +27,18 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
+
+  const [bucketURL, setBucketURL] = useState(null);
+
+  useEffect(() => {
+    async function fetchBucketName() {
+      const response = await fetch('/api/get-bucket-name');
+      const data = await response.json();
+      setBucketURL(data.bucketName);
+    }
+
+    fetchBucketName();
+  }, []);
 
   const handleCloseImageViewer = () => {
     router.push(pathName);
@@ -161,7 +173,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
             photos.map((photo, index) => (
               <div key={index} id={`leftImage-${index}`}>
                 <Image
-                  src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photo}`}
+                  src={`${bucketURL}/${photo}`}
                   alt={`Image ${index}`}
                   width={700}
                   height={200}
@@ -178,7 +190,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
             photos.map((photo, index) => (
               <div key={index} onClick={() => handleImageClick(index)}>
                 <Image
-                  src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photo}`}
+                  src={`${bucketURL}/${photo}`}
                   alt={`Image ${index}`}
                   width={250}
                   height={200}

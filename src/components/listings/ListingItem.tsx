@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,6 +12,17 @@ import { constructUrl } from '@/utils/constructSeoUrl';
 
 const ListingItem = ({ listing }: IListingItemProps) => {
   const [liked, setLiked] = useState(false);
+  const [bucketURL, setBucketURL] = useState(null);
+
+  useEffect(() => {
+    async function fetchBucketName() {
+      const response = await fetch('/api/get-bucket-name');
+      const data = await response.json();
+      setBucketURL(data.bucketName);
+    }
+
+    fetchBucketName();
+  }, []);
 
   const seoUrl = constructUrl({
     address: listing.address,
@@ -69,9 +80,9 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             {calculateRelativeTime(listing.createdAt)}
           </div>
           <div className="h-64 relative">
-            {listing?.photos && listing.photos?.length > 0 ? (
+            {listing?.photos && listing.photos?.length > 0 && bucketURL ? (
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${listing?.photos[0]}`}
+                src={`${bucketURL}/${listing?.photos[0]}`}
                 alt="Listing Image"
                 fill
                 sizes="100vw"

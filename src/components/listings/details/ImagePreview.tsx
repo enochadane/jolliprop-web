@@ -1,4 +1,6 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 
@@ -9,6 +11,17 @@ type ImagePreviewProps = {
 const ImagePreview = ({ photos }: ImagePreviewProps) => {
   const router = useRouter();
   const pathName = usePathname();
+  const [bucketURL, setBucketURL] = useState(null);
+
+  useEffect(() => {
+    async function fetchBucketName() {
+      const response = await fetch('/api/get-bucket-name');
+      const data = await response.json();
+      setBucketURL(data.bucketName);
+    }
+
+    fetchBucketName();
+  }, []);
 
   const handleOpenImageViewer = () => {
     router.push(`${pathName}?view=imagelist`);
@@ -19,7 +32,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
       <div className="w-full lg:w-[70%] h-[537px] relative">
         {photos && photos.length > 0 && (
           <Image
-            src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[0]}`}
+            src={`${bucketURL}/${photos[0]}`}
             alt="house image 1"
             fill
             sizes="100vw"
@@ -35,7 +48,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
         <div className="hidden lg:flex h-[243px] relative">
           {photos && photos.length > 1 && (
             <Image
-              src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[1]}`}
+              src={`${bucketURL}/${photos[1]}`}
               alt="house image 2"
               fill
               sizes="100vw"
@@ -51,7 +64,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
           <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 2 && (
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[2]}`}
+                src={`${bucketURL}/${photos[2]}`}
                 alt="house image 3"
                 fill
                 sizes="100vw"
@@ -65,7 +78,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
           <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 3 && (
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[3]}`}
+                src={`${bucketURL}/${photos[3]}`}
                 alt="house image 4"
                 fill
                 sizes="100vw"
@@ -82,7 +95,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
           <div className="w-1/2 h-[135px] relative">
             {photos && photos.length > 4 && (
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[4]}`}
+                src={`${bucketURL}/${photos[4]}`}
                 alt="house image 5"
                 fill
                 sizes="100vw"
@@ -96,7 +109,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
           {photos && photos.length > 5 && (
             <div className="flex justify-center items-center relative w-1/2 h-[135px]">
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
+                src={`${bucketURL}/${photos[5]}`}
                 alt="house image 6"
                 fill
                 sizes="100vw"
@@ -129,7 +142,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
             photos.slice(2, 5).map((photo, index) => (
               <div key={index} className="w-1/4 h-[135px] relative">
                 <Image
-                  src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photo}`}
+                  src={`${bucketURL}/${photo}`}
                   alt={`image-${index + 3}`}
                   fill
                   sizes="100vw"
@@ -147,7 +160,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
               onClick={handleOpenImageViewer}
             >
               <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
+                src={`${bucketURL}/${photos[5]}`}
                 alt="house image 5"
                 fill
                 sizes="100vw"
