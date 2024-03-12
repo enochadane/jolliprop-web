@@ -287,7 +287,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         <PrimaryButton
           label={`Apply Filters (${selectedFilters})`}
           onClick={handleApplyFilters}
-          className="w-full py-3 font-semibold"
+          className="w-full py-3 text-white font-semibold"
         />
       </div>
     </div>

@@ -11,7 +11,7 @@ export const AuthPopupContext = createContext<{
 });
 
 export const AuthPopupContextWrapper = (props: any) => {
-  const [showAuthPopup, setShowAuthPopup] = useState(false);
+  const [showAuthPopup, setShowAuthPopup] = useState(true);
 
   return (
     <AuthPopupContext.Provider value={{ showAuthPopup, setShowAuthPopup }}>
