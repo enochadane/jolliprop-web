@@ -113,6 +113,8 @@ class RetsRepository {
       } else if (searchCriteria[srchFld]['max']) {
         tmpWhere = lte(retsSrchFld, searchCriteria[srchFld]['max']);
         havingFunc = ({ br_combined }) => lte(br_combined, searchCriteria[srchFld]['max']);   
+      } else if (searchCriteria[srchFld]['starts']) {
+        tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['starts']+"%");
       }
       if (srchFld == 'br') {
         tableHaving = havingFunc; 
