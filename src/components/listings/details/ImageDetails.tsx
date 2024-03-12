@@ -1,139 +1,207 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+
+import { formatAddress } from '@/utils/formatAddress';
+import PrimaryButton from '@/components/common/PrimaryButton';
+import { usePathname, useRouter } from 'next/navigation';
 
 type ImageDetailsProps = {
   photos?: string[];
+  listingInfo: {
+    address?: string;
+    county?: string;
+    municipality?: string;
+    bedrooms?: number;
+    additionalBedrooms?: number;
+    bathrooms?: number;
+    squareFeet?: string;
+  };
 };
 
-const ImageDetails = ({ photos }: ImageDetailsProps) => {
+const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
+  const router = useRouter();
+  const pathName = usePathname();
+
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
+    null
+  );
+
+  const [bucketURL, setBucketURL] = useState(null);
+
+  useEffect(() => {
+    async function fetchBucketName() {
+      const response = await fetch('/api/get-bucket-name');
+      const data = await response.json();
+      setBucketURL(data.bucketName);
+    }
+
+    fetchBucketName();
+  }, []);
+
+  const handleCloseImageViewer = () => {
+    router.push(pathName);
+  };
+
+  const handleImageClick = (index: number) => {
+    setSelectedImageIndex(index);
+
+    const leftImage = document.getElementById(`leftImage-${index}`);
+    if (leftImage) {
+      leftImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
-    <div className="flex flex-col lg:flex-row items-start lg:space-x-5">
-      <div className="w-full lg:w-[70%]">
-        {photos && photos.length > 0 && (
-          <Image
-            src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[0]}`}
-            alt="house image"
-            width={500}
-            height={20}
-            className="w-full lg:h-[537px] rounded-xl"
-          />
-        )}
-      </div>
-
-      <div className="flex lg:flex-col space-y-3 w-full lg:w-[30%]">
-        <div className="hidden lg:flex">
-          {photos && photos.length > 1 && (
-            <Image
-              src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[1]}`}
-              alt="house image"
-              width={250}
-              height={20}
-              className="w-full h-[243px] rounded-lg"
-            />
-          )}
-        </div>
-
-        <div className="hidden lg:flex space-x-3">
-          <div className='w-1/2'>
-            {photos && photos.length > 2 && (
-              <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[2]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
-              />
+    <div className="fixed inset-0 z-50 bg-white px-5 lg:px-10">
+      <div className="flex flex-col lg:flex-row justify-between">
+        <div className="space-y-2">
+          <p className="sm:text-2xl font-bold">
+            {formatAddress(
+              listingInfo.address,
+              listingInfo.municipality,
+              listingInfo.county
             )}
-          </div>
-          <div className='w-1/2'>
-            {photos && photos.length > 3 && (
-              <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[3]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
-              />
-            )}
-          </div>
-        </div>
+          </p>
+          <div className="">
+            <div className="flex items-center justify-start space-x-1 sm:space-x-5 text-xs sm:text-base font-medium">
+              {listingInfo.bedrooms && (
+                <div className="flex space-x-2">
+                  <Image
+                    src="/images/listing/bed.png"
+                    alt="bed icon"
+                    width={20}
+                    height={20}
+                  />
+                  <span className="">
+                    {`${listingInfo.bedrooms} ${
+                      listingInfo.additionalBedrooms
+                        ? `+ ${listingInfo.additionalBedrooms} `
+                        : ''
+                    }`}
+                    Bed
+                  </span>
+                </div>
+              )}
 
-        <div className="hidden lg:flex space-x-3">
-          <div className='w-1/2'>
-            {photos && photos.length > 4 && (
-              <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[4]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
-              />
-            )}
-          </div>
-          {photos && photos.length > 5 && (
-            <div className="flex justify-center items-center relative w-1/2">
-              <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full h-[135px] rounded-lg"
-              />
-              <div className="flex flex-col items-center w-full absolute z-10">
-                <Image
-                  src="/images/listing/details/image.png"
-                  alt="image icon"
-                  width={36}
-                  height={36}
-                  // className="w-full h-auto"
-                />
-                <span className="text-white font-medium text-base">
-                  +{photos?.length - 5} Photos
-                </span>
-              </div>
-              <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 rounded-lg"></div>
+              {listingInfo.bathrooms && (
+                <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
+              )}
+
+              {listingInfo.bathrooms && (
+                <div className="flex space-x-2">
+                  <Image
+                    src="/images/listing/shower.png"
+                    alt="shower icon"
+                    width={20}
+                    height={20}
+                  />
+                  <span className="">{listingInfo.bathrooms} Bath</span>
+                </div>
+              )}
+
+              {listingInfo.squareFeet && (
+                <div className="border rounded-full w-1.5 h-1.5 bg-gray-300"></div>
+              )}
+
+              {listingInfo.squareFeet && (
+                <div className="flex items-center space-x-2">
+                  <Image
+                    src="/images/listing/details/resize-square-black.png"
+                    alt="shower icon"
+                    width={20}
+                    height={20}
+                  />
+                  <span className="">
+                    {listingInfo.squareFeet}
+                    <sup>2</sup>
+                  </span>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
-
-        <div className="flex lg:hidden justify-between space-x-3 w-full">
-          {photos &&
-            photos.slice(2, 5).map((photo, index) => (
-              <div key={index} className="w-1/4">
+        <div className="flex items-center space-x-2 mt-2 lg:mt-0">
+          <div className="w-9">
+            <Image
+              src="/images/listing/details/gray-share.png"
+              alt="close-icon"
+              width={50}
+              height={50}
+              className="w-full h-auto"
+            />
+          </div>
+          <div className="w-9">
+            <Image
+              src="/images/listing/details/gray-favorite.png"
+              alt="close-icon"
+              width={50}
+              height={50}
+              className="w-full h-auto"
+            />
+          </div>
+          <div>
+            <PrimaryButton
+              label="Contact Ashley Reid"
+              className="py-2 text-xs sm:text-base font-semibold"
+              onClick={() => {}}
+            />
+          </div>
+          <button
+            className="bg-misty-gray p-2 rounded-full cursor-pointer"
+            onClick={handleCloseImageViewer}
+          >
+            <div className="w-6">
+              <Image
+                src="/images/listing/close.png"
+                alt="close-icon"
+                width={50}
+                height={50}
+                className="w-full h-auto"
+              />
+            </div>
+          </button>
+        </div>
+      </div>
+      <div className="flex items-center space-x-5 fixed inset-0 m-5 lg:m-10 mt-36 lg:mt-24">
+        <div
+          className="grid grid-cols-1 gap-4 h-full w-full md:w-5/6 overflow-y-auto"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {bucketURL &&
+            photos &&
+            photos.map((photo, index) => (
+              <div key={index} id={`leftImage-${index}`}>
                 <Image
-                  src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photo}`}
-                  alt={`image-${index + 3}`}
-                  width={100}
-                  height={25}
-                  className="w-full sm:h-[135px] rounded-lg"
+                  src={`${bucketURL}/${photo}`}
+                  alt={`Image ${index}`}
+                  width={700}
+                  height={200}
+                  className="w-full h-auto rounded-xl"
                 />
               </div>
             ))}
-
-          {photos && photos.length > 5 && (
-            <div className="flex justify-center items-center relative w-1/4">
-              <Image
-                src={`https://jolliprop-bucket-dev.s3.us-west-2.amazonaws.com/${photos[5]}`}
-                alt="house image"
-                width={100}
-                height={25}
-                className="w-full sm:h-[135px] rounded-lg"
-              />
-              <div className="flex flex-col items-center w-full absolute z-10">
+        </div>
+        <div
+          className="hidden md:grid grid-cols-1 gap-2 h-full w-1/6 overflow-y-auto"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
+          {bucketURL &&
+            photos &&
+            photos.map((photo, index) => (
+              <div key={index} onClick={() => handleImageClick(index)}>
                 <Image
-                  src="/images/listing/details/image.png"
-                  alt="image icon"
-                  width={36}
-                  height={36}
-                  // className="w-5 h-5"
+                  src={`${bucketURL}/${photo}`}
+                  alt={`Image ${index}`}
+                  width={250}
+                  height={200}
+                  className={`w-full h-auto rounded-lg cursor-pointer ${
+                    selectedImageIndex === index ? 'border border-primary' : ''
+                  }`}
                 />
-                <span className="text-white font-medium text-xs lg:text-base">
-                  +{photos?.length - 5} Photos
-                </span>
               </div>
-              <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50 rounded-lg"></div>
-            </div>
-          )}
+            ))}
         </div>
       </div>
     </div>

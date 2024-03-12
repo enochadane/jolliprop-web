@@ -33,12 +33,14 @@ const BathsFilter = ({
         onClick={() => handleDropdownToggle('baths')}
       >
         <div className="flex items-center space-x-3">
-          <Image
-            src="/images/filters/bathroom, shower.png"
-            alt="Shower Icon"
-            height={25}
-            width={25}
-          />
+          <div className="w-6">
+            <Image
+              src="/images/filters/bathroom, shower.png"
+              alt="Shower Icon"
+              height={25}
+              width={25}
+            />
+          </div>
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">

@@ -37,13 +37,15 @@ const TypeFilter = ({
         onClick={() => handleDropdownToggle('type')}
       >
         <div className="flex items-center space-x-3">
-          <Image
-            src="/images/filters/house-icon.png"
-            alt="House Icon"
-            height={25}
-            width={25}
-            className=""
-          />
+          <div className="w-6">
+            <Image
+              src="/images/filters/house-icon.png"
+              alt="House Icon"
+              height={25}
+              width={25}
+              className=""
+            />
+          </div>
 
           <div className="flex flex-col items-start">
             <div className="text-xs text-gray-400">

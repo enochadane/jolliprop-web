@@ -4,8 +4,8 @@ import { Inter } from 'next/font/google';
 
 import Header from '@/components/common/header/Header';
 import Footer from '@/components/common/footer/Footer';
-import Footbar from '@/components/common/footer/Footbar';
 import { ListingsContextWrapper } from '@/context/ListingsContext';
+import { AuthPopupContextWrapper } from '@/context/AuthPopupContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -24,9 +24,8 @@ export default function RootLayout({
       <body className={`pb-10 ${inter.className}`}>
         <ListingsContextWrapper>
           <Header loggedInUser={false} />
-          {children}
+          <AuthPopupContextWrapper>{children}</AuthPopupContextWrapper>
           <Footer />
-          <Footbar loggedInUser={false} />
         </ListingsContextWrapper>
       </body>
     </html>

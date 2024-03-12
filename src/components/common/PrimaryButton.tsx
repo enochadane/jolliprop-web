@@ -7,7 +7,7 @@ type PrimaryButtonProps = {
 };
 
 const PrimaryButton = ({ label, className, onClick }: PrimaryButtonProps) => {
-  const buttonClasses = `text-white font-semibold bg-black px-5 py-3 rounded-3xl ${className}`;
+  const buttonClasses = `text-white bg-black px-5 rounded-3xl ${className}`;
   return (
     <div className="w-full">
       <button className={buttonClasses} onClick={onClick}>

@@ -2,10 +2,12 @@
 
 import React, { useState } from 'react';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
+import { useRouter } from 'next/navigation';
 
 import { useListingsContext } from '@/context/ListingsContext';
 
 const Searchbar = () => {
+  const router = useRouter();
   const [searchText, setSearchText] = useState('');
   const { searchQuery, setSearchQuery } = useListingsContext();
 
@@ -16,16 +18,17 @@ const Searchbar = () => {
   const handleListingsSearch = () => {
     setSearchQuery(searchText);
   };
-
+  
   const handleKeyDown = (e: any) => {
     if (e.key === 'Enter') {
       handleListingsSearch();
+      router.push('/for-sale');
     }
   };
 
   return (
     <div className="flex items-center justify-start w-full">
-      <div className="flex items-center justify-start space-x-2 rounded-full border w-full bg-input-bg px-2 py-2 focus:outline-none">
+      <div className="flex items-center justify-start space-x-2 rounded-full border w-full bg-misty-gray px-2 py-2 focus:outline-none">
         <HiMiniMagnifyingGlass className="pl-2 h-7 w-7" />
         <input
           type="text"
