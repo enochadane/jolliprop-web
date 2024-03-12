@@ -41,14 +41,14 @@ const AuthPopup = () => {
         <div className="">
           <PrimaryButton
             label="Sign in"
-            className="w-full py-3 font-semibold"
+            className="w-full py-3 text-white font-semibold"
             onClick={() => {}}
           />
         </div>
         <div>
           <PrimaryButton
             label="Create account"
-            className="w-full py-3 bg-white text-slate-gray-600 font-medium border"
+            className="w-full py-3 bg-white text-slate-gray-700 font-medium border"
             onClick={() => {}}
           />
         </div>

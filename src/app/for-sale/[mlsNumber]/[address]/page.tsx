@@ -102,7 +102,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
           <PrimaryButton
             label="More about property"
             onClick={() => setShowContactCard(true)}
-            className="py-2.5 w-full font-semibold"
+            className="text-white py-2.5 w-full font-semibold"
           />
         </div>
       </div>

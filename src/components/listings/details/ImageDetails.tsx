@@ -144,7 +144,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           <div>
             <PrimaryButton
               label="Contact Ashley Reid"
-              className="py-2 text-xs sm:text-base font-semibold"
+              className="py-2 text-xs sm:text-base text-white font-semibold"
               onClick={() => {}}
             />
           </div>

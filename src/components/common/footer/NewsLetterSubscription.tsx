@@ -25,7 +25,7 @@ const NewsLetterSubscription = () => {
         <div className="">
           <PrimaryButton
             label="Submit"
-            className="py-3 font-semibold"
+            className="py-3 text-white font-semibold"
             onClick={() => {}}
           />
         </div>
