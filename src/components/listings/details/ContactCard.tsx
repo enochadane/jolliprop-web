@@ -131,7 +131,7 @@ const ContactCard = ({ listingAddress, onClose }: ContactCardProps) => {
         <PrimaryButton
           label="Send Request"
           onClick={() => (onClose ? onClose() : {})}
-          className="w-full py-3"
+          className="w-full py-3 font-semibold"
         />
       </div>
     </div>

@@ -9,10 +9,13 @@ import { formatPrice } from '@/utils/formatBudget';
 import { formatAddress } from '@/utils/formatAddress';
 import { calculateRelativeTime } from '@/utils/calculateRelativeTime';
 import { constructUrl } from '@/utils/constructSeoUrl';
+import { useAuthPopupContext } from '@/context/AuthPopupContext';
 
-const ListingItem = ({ listing }: IListingItemProps) => {
+const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
   const [liked, setLiked] = useState(false);
   const [bucketURL, setBucketURL] = useState(null);
+
+  const { setShowAuthPopup } = useAuthPopupContext();
 
   useEffect(() => {
     async function fetchBucketName() {
@@ -44,7 +47,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
             className="absolute z-10 top-4 right-4 cursor-pointer w-7"
             onClick={(e) => {
               e.preventDefault();
-              setLiked(!liked);
+              userIsLoggedIn ? setLiked(!liked) : setShowAuthPopup(true);
             }}
           >
             {liked ? (

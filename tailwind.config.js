@@ -9,6 +9,8 @@ module.exports = {
         footer: '#C7DEF4',
         'favorite-bg': '#FFE8E8',
         'misty-gray': '#F5F5F5',
+        'slate-gray-600': '#5E5E5E',
+        'slate-gray-700': '#5F5F5F',
         'sale-tag-bg': '#D6EAF8',
         'rent-tag-bg': '#E4F2C6',
         'rent-text': '#4C8216',

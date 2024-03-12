@@ -74,7 +74,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
     };
   }, []);
 
-  const handleCloseContactCardPopUp = () => {
+  const handleCloseContactCardPopup = () => {
     setShowContactCard(false);
   };
 
@@ -89,7 +89,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
               county: listing?.county,
               area: listing?.area,
             }}
-            onClose={handleCloseContactCardPopUp}
+            onClose={handleCloseContactCardPopup}
           />
         </div>
       )}
@@ -102,7 +102,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
           <PrimaryButton
             label="More about property"
             onClick={() => setShowContactCard(true)}
-            className="py-2.5 w-full"
+            className="py-2.5 w-full font-semibold"
           />
         </div>
       </div>
