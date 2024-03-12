@@ -54,7 +54,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-white px-10">
+    <div className="fixed inset-0 z-50 bg-white px-5 lg:px-10">
       <div className="flex flex-col lg:flex-row justify-between">
         <div className="space-y-2">
           <p className="sm:text-2xl font-bold">
@@ -164,7 +164,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           </button>
         </div>
       </div>
-      <div className="flex items-center space-x-5 fixed inset-0 m-10 mt-36 lg:mt-24">
+      <div className="flex items-center space-x-5 fixed inset-0 m-5 lg:m-10 mt-36 lg:mt-24">
         <div
           className="grid grid-cols-1 gap-4 h-full w-full md:w-5/6 overflow-y-auto"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}

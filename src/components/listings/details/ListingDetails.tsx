@@ -115,7 +115,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
         )}
 
         <div className="flex space-x-5">
-          <div className="w-full lg-xl:w-[70%] space-y-5">
+          <div className="w-full lg:w-[70%] space-y-5">
             <ListingInfo
               listingInfo={{
                 address: listing?.address,
@@ -235,14 +235,16 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               </div>
             </div>
           </div>
-          <div className="hidden lg-xl:flex justify-start w-[30%]">
-            <ContactCard
-              listingAddress={{
-                address: listing?.address,
-                county: listing?.county,
-                area: listing?.area,
-              }}
-            />
+          <div className="hidden lg:flex justify-start w-[30%]">
+            <div className="w-full">
+              <ContactCard
+                listingAddress={{
+                  address: listing?.address,
+                  county: listing?.county,
+                  area: listing?.area,
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

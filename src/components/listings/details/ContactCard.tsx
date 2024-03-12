@@ -12,9 +12,23 @@ type ContactCardProps = {
     county?: string;
     area?: string;
   };
+  onClose?: () => void;
 };
 
-const ContactCard = ({ listingAddress }: ContactCardProps) => {
+const ContactCard = ({ listingAddress, onClose }: ContactCardProps) => {
+  useEffect(() => {
+    const handleClickOutside = (event: any) => {
+      if (!event.target.closest('.contact-card')) {
+        onClose ? onClose() : {};
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [onClose]);
+
   const formattedAddress = formatAddress(
     listingAddress.address,
     listingAddress.area,
@@ -24,7 +38,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
   useEffect(() => {}, [listingAddress]);
 
   return (
-    <div className="w-full bg-white px-5 py-5 shadow-lg border rounded-xl h-[480px] sticky top-24">
+    <div className="w-full bg-white px-5 py-5 shadow-lg border rounded-xl sticky top-24 contact-card">
       <div>
         <p className="text-lg font-semibold">More about this property</p>
         <p className="text-sm text-gray-500">
@@ -33,6 +47,37 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
         </p>
       </div>
       <div className="space-y-4 py-5">
+        <div className="flex space-x-4">
+          <div className="h-12 w-12 relative">
+            <Image
+              src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
+              alt="Agent Profile"
+              fill
+              sizes="100vw"
+              className="rounded-full"
+              style={{
+                objectFit: 'contain',
+              }}
+            />
+          </div>
+          <div>
+            <div>
+              <p>Zaire Franci</p>
+            </div>
+            <div className="h-7 relative">
+              <Image
+                src="/images/contact-agent.png"
+                alt="Agency Profile"
+                fill
+                sizes="100vw"
+                className="w-auto"
+                style={{
+                  objectFit: 'contain',
+                }}
+              />
+            </div>
+          </div>
+        </div>
         <div className="flex items-center justify-start space-x-2 rounded-full bg-misty-gray px-4 py-2 focus:outline-none">
           <Image
             src="/images/icons/profile.png"
@@ -85,7 +130,7 @@ const ContactCard = ({ listingAddress }: ContactCardProps) => {
       <div className="">
         <PrimaryButton
           label="Send Request"
-          onClick={() => {}}
+          onClick={() => (onClose ? onClose() : {})}
           className="w-full py-3"
         />
       </div>
