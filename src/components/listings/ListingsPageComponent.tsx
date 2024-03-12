@@ -4,6 +4,7 @@ import ListingsList from '@components/listings/ListingsList';
 import ListingsSort from '@components/listings/ListingsSort';
 import Pagination from '@components/common/Pagination';
 import { useListingsContext } from '@/context/ListingsContext';
+import Footbar from '@components/common/footer/Footbar';
 
 const ListingsPageComponent = () => {
   const { searchQuery, paginationData } = useListingsContext();
@@ -60,6 +61,9 @@ const ListingsPageComponent = () => {
       </div>
       <div className="">
         <Pagination />
+      </div>
+      <div>
+        <Footbar loggedInUser={false} />
       </div>
     </div>
   );

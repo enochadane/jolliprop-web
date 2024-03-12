@@ -85,15 +85,21 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
 
       <div className="flex flex-col lg:flex-row justify-between">
         <div className="space-y-4">
-          <div className="flex items-center justify-start space-x-5">
+          <div className="flex items-center justify-start space-x-2 sm:space-x-5">
             {listingInfo.bedrooms && (
               <div className="flex space-x-2">
-                <Image
-                  src="/images/listing/bed.png"
-                  alt="bed icon"
-                  width={20}
-                  height={20}
-                />
+                <div className="h-5 w-5 relative">
+                  <Image
+                    src="/images/listing/bed.png"
+                    alt="bed icon"
+                    fill
+                    sizes="100vw"
+                    className="rounded-lg"
+                    style={{
+                      objectFit: 'cover',
+                    }}
+                  />
+                </div>
                 <span className="font-medium text-[16px]">
                   {`${listingInfo.bedrooms} ${
                     listingInfo.additionalBedrooms
@@ -111,12 +117,18 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
 
             {listingInfo.bathrooms && (
               <div className="flex space-x-2">
-                <Image
-                  src="/images/listing/shower.png"
-                  alt="shower icon"
-                  width={20}
-                  height={20}
-                />
+                <div className="h-5 w-5 relative">
+                  <Image
+                    src="/images/listing/shower.png"
+                    alt="shower icon"
+                    fill
+                    sizes="100vw"
+                    className="rounded-lg"
+                    style={{
+                      objectFit: 'cover',
+                    }}
+                  />
+                </div>
                 <span className="font-medium text-[16px]">
                   {listingInfo.bathrooms} Bath
                 </span>
@@ -129,12 +141,18 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
 
             {listingInfo.squareFeet && (
               <div className="flex items-center space-x-2">
-                <Image
-                  src="/images/listing/details/resize-square-black.png"
-                  alt="shower icon"
-                  width={20}
-                  height={20}
-                />
+                <div className="h-5 w-5 relative">
+                  <Image
+                    src="/images/listing/details/resize-square-black.png"
+                    alt="shower icon"
+                    fill
+                    sizes="100vw"
+                    className="rounded-lg"
+                    style={{
+                      objectFit: 'cover',
+                    }}
+                  />
+                </div>
                 <span className="text-[16px]">
                   {listingInfo.squareFeet}
                   <sup>2</sup>

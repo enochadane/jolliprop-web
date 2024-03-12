@@ -26,7 +26,6 @@ export default function RootLayout({
           <Header loggedInUser={false} />
           {children}
           <Footer />
-          <Footbar loggedInUser={false} />
         </ListingsContextWrapper>
       </body>
     </html>

@@ -29,8 +29,8 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
 
   return (
     <div className="flex flex-col lg:flex-row items-start lg:space-x-5">
-      <div className="w-full lg:w-[70%] h-[537px] relative">
-        {photos && photos.length > 0 && (
+      <div className="w-full lg:w-[70%] h-[242px] sm:h-[537px] relative">
+        {photos && photos.length > 0 && bucketURL && (
           <Image
             src={`${bucketURL}/${photos[0]}`}
             alt="house image 1"
@@ -140,7 +140,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
         <div className="flex lg:hidden justify-between space-x-3 w-full">
           {photos &&
             photos.slice(2, 5).map((photo, index) => (
-              <div key={index} className="w-1/4 h-[135px] relative">
+              <div key={index} className="w-1/4 h-[76px] sm:h-[135px] relative">
                 <Image
                   src={`${bucketURL}/${photo}`}
                   alt={`image-${index + 3}`}
@@ -156,7 +156,7 @@ const ImagePreview = ({ photos }: ImagePreviewProps) => {
 
           {photos && photos.length > 5 && (
             <button
-              className="flex justify-center items-center relative w-1/4 h-[135px]"
+              className="flex justify-center items-center relative w-1/4 h-[76px] sm:h-[135px]"
               onClick={handleOpenImageViewer}
             >
               <Image
