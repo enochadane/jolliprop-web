@@ -18,7 +18,7 @@ import { mapListingData } from '@/utils/mapListingData';
 export const ListingsContext = createContext<IListingsContextProps>({
   listings: [] as IListing[],
   loading: true,
-  searchQuery: '',
+  searchQuery: {},
   filters: {
     page: 0,
   },
@@ -39,19 +39,34 @@ export const ListingsContextWrapper = (props: any) => {
   const [filters, setFilters] = useState({
     page: 0,
   });
-  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
     currentPage: 1,
     itemsPerPage: 0,
     totalItems: 0,
   });
+  const [city, setCity] = useState('');
+  const [county, setCounty] = useState('');
+  const [municipality, setMunicipality] = useState('');
+  const [address, setAddress] = useState('');
+
+  const setSearchQuery = (queryObj: any) => {
+    setCity(queryObj.city || '');
+    setCounty(queryObj.county || '');
+    setMunicipality(queryObj.municipality || '');
+    setAddress(queryObj.address || '');
+  };
 
   const sharedState: IListingsContextProps = useMemo(
     () => ({
       listings,
       setListings,
-      searchQuery,
+      searchQuery: {
+        city,
+        county,
+        municipality,
+        address,
+      },
       setSearchQuery,
       filters,
       setFilters,
@@ -60,14 +75,26 @@ export const ListingsContextWrapper = (props: any) => {
       paginationData,
       setPaginationData,
     }),
-    [filters, listings, loading, paginationData, searchQuery]
+    [
+      address,
+      city,
+      county,
+      filters,
+      listings,
+      loading,
+      municipality,
+      paginationData,
+    ]
   );
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const requestBody = {
-          city: { eq: searchQuery },
+          city: { eq: city },
+          county: { eq: county },
+          municipality: { eq: municipality },
+          addr: { eq: address },
           limit: paginationData.itemsPerPage,
           ...filters,
         };
@@ -95,7 +122,14 @@ export const ListingsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [filters, paginationData.itemsPerPage, searchQuery]);
+  }, [
+    address,
+    city,
+    county,
+    filters,
+    municipality,
+    paginationData.itemsPerPage,
+  ]);
 
   const mapListings = (listings: any[]) => {
     return listings?.map((listing) => mapListingData(listing));
