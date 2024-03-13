@@ -78,6 +78,9 @@ export const ListingsContextWrapper = (props: any) => {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(requestBody),
+          next: {
+            revalidate: 5,
+          },
         });
 
         const data = await response.json();

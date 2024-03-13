@@ -40,6 +40,7 @@ export interface IListing {
   municipalityCode: string;
   sharePercentage: string | null;
   area: string;
+  suite: string;
   county: string;
   rooms: number;
   style: string;
