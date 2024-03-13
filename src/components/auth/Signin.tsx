@@ -10,7 +10,7 @@ const Signin = () => {
         <div className="w-6">
           <Image
             src="/images/google.png"
-            alt="close-icon"
+            alt="eye"
             width={50}
             height={50}
             className="w-full h-auto"
