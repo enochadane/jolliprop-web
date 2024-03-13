@@ -16,8 +16,10 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
   const router = useRouter();
   const { setSearchQuery } = useListingsContext();
 
-  const handleBreadcrumbSearch = (searchText?: string) => {
-    setSearchQuery(searchText);
+  const handleBreadcrumbSearch = (searchBy: string, searchText?: string) => {
+    setSearchQuery({
+      [searchBy]: searchText,
+    });
     router.push('/for-sale');
   };
 
@@ -37,7 +39,9 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
             </div>
             <button
               className="uppercase"
-              onClick={() => handleBreadcrumbSearch(breadcrumbData.county)}
+              onClick={() =>
+                handleBreadcrumbSearch('county', breadcrumbData.county)
+              }
             >
               {breadcrumbData.county.slice(0, 2)}
             </button>
@@ -56,7 +60,10 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
             </div>
             <button
               onClick={() =>
-                handleBreadcrumbSearch(breadcrumbData.municipality)
+                handleBreadcrumbSearch(
+                  'municipality',
+                  breadcrumbData.municipality
+                )
               }
             >
               {breadcrumbData.municipality}
@@ -76,7 +83,9 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
             </div>
             <button
               className="font-bold"
-              onClick={() => handleBreadcrumbSearch(breadcrumbData.address)}
+              onClick={() =>
+                handleBreadcrumbSearch('addr', breadcrumbData.address)
+              }
             >
               {breadcrumbData.address}
             </button>

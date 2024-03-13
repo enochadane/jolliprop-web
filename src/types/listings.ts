@@ -79,7 +79,12 @@ export type dropdownItemType = {
 export interface IListingsContextProps {
   listings: IListing[];
   setListings: Dispatch<SetStateAction<any>>;
-  searchQuery: string;
+  searchQuery: {
+    city?: string;
+    county?: string;
+    municipality?: string;
+    address?: string;
+  };
   setSearchQuery: Dispatch<SetStateAction<any>>;
   filters: IFilter;
   setFilters: Dispatch<SetStateAction<any>>;
