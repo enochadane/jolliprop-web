@@ -28,15 +28,14 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
   useEffect(() => {
     if (listing) {
       const seoUrl = constructUrl({
-        address: listing?.address,
-        city: listing?.municipality,
-        county: listing?.county,
+        address: listing?.address.toLowerCase(),
+        city: listing?.municipality.toLowerCase(),
+        county: listing?.county.toLowerCase(),
+        suite: listing.suite,
         mlsNumber: listing?.mlsNumber,
       });
       if (isImageListView) {
         router.push(`${seoUrl}?view=imagelist`);
-      } else {
-        router.push(seoUrl);
       }
     }
   }, [isImageListView, listing, router]);

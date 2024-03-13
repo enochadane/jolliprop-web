@@ -28,9 +28,10 @@ const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
   }, []);
 
   const seoUrl = constructUrl({
-    address: listing.address,
-    city: listing.municipality,
-    county: listing.county,
+    address: listing.address.toLowerCase(),
+    city: listing.municipality.toLowerCase(),
+    county: listing.county.toLowerCase(),
+    suite: listing.suite,
     mlsNumber: listing.mlsNumber,
   });
 
