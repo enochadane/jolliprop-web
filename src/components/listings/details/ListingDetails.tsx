@@ -22,12 +22,13 @@ import ImageDetails from './ImageDetails';
 
 type ListingDetailsProps = {
   listing?: IListing;
+  userIsLoggedIn?: boolean;
 };
 
 const activeTabStyle = 'border-b-4 border-secondary font-semibold';
 const inactiveTabStyle = 'text-gray-500';
 
-const ListingDetails = ({ listing }: ListingDetailsProps) => {
+const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState('overview');
@@ -94,7 +95,7 @@ const ListingDetails = ({ listing }: ListingDetailsProps) => {
               }}
             />
           </div>
-          <ShareAndFavorite />
+          <ShareAndFavorite userIsLoggedIn={userIsLoggedIn} />
         </div>
 
         {isImageListView ? (

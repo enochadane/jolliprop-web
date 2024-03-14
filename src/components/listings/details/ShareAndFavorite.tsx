@@ -1,7 +1,16 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
-const ShareAndFavorite = () => {
+import { useAuthPopupContext } from '@/context/AuthPopupContext';
+
+type ShareAndFavoriteProps = {
+  userIsLoggedIn?: boolean;
+};
+
+const ShareAndFavorite = ({ userIsLoggedIn }: ShareAndFavoriteProps) => {
+  const { setShowAuthPopup } = useAuthPopupContext();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [liked, setLiked] = useState(false);
   const dropdownRef = useRef(null);
@@ -85,44 +94,74 @@ const ShareAndFavorite = () => {
           )}
         </div>
         <button
-          className="hidden lg-xl:flex items-center space-x-2 border px-5 py-2 rounded-full"
-          onClick={() => setLiked(!liked)}
+          className="hidden lg-xl:flex items-center space-x-2 border px-5 py-1 rounded-full"
+          onClick={() => {
+            userIsLoggedIn ? setLiked(!liked) : setShowAuthPopup(true);
+          }}
         >
           {liked ? (
-            <Image
-              src="/images/listing/favorite-red.png"
-              alt="favorite red icon"
-              width={24}
-              height={24}
-            />
+            <div className="w-8 h-8 relative">
+              <Image
+                src="/images/listing/favorite-red.png"
+                alt="favorite red icon"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'scale-down',
+                }}
+              />
+            </div>
           ) : (
-            <Image
-              src="/images/listing/details/favorite-red-outline.png"
-              alt="favorite red outline icon"
-              width={24}
-              height={24}
-            />
+            <div className="w-8 h-8 relative">
+              <Image
+                src="/images/listing/details/favorite-red-outline.png"
+                alt="favorite red outline icon"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'scale-down',
+                }}
+              />
+            </div>
           )}
-          <p className="text-lg">Add to Favorites</p>
+          <p className={`text-lg ${liked ? 'text-primary-red' : ''}`}>
+            Add to Favorites
+          </p>
         </button>
         <button
-          className="flex items-center space-x-2 border px-5 py-2 rounded-full lg-xl:hidden"
-          onClick={() => setLiked(!liked)}
+          className="flex justify-center items-center space-x-2 border w-10 h-10 rounded-full lg-xl:hidden"
+          onClick={() => {
+            userIsLoggedIn ? setLiked(!liked) : setShowAuthPopup(true);
+          }}
         >
           {liked ? (
-            <Image
-              src="/images/listing/favorite-red.png"
-              alt="favorite red icon"
-              width={24}
-              height={24}
-            />
+            <div className="w-8 h-8 relative">
+              <Image
+                src="/images/listing/favorite-red.png"
+                alt="favorite red icon"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'scale-down',
+                }}
+              />
+            </div>
           ) : (
-            <Image
-              src="/images/listing/details/favorite-outline.png"
-              alt="favorite outline icon"
-              width={24}
-              height={24}
-            />
+            <div className="h-8 w-8 relative">
+              <Image
+                src="/images/listing/details/favorite-outline.png"
+                alt="favorite outline icon"
+                fill
+                sizes="100vw"
+                className="rounded-lg"
+                style={{
+                  objectFit: 'scale-down',
+                }}
+              />
+            </div>
           )}
         </button>
       </div>
