@@ -19,6 +19,7 @@ module.exports = {
         'rent-text': '#4C8216',
         'open-house-bg': '#C7DEF4',
         'filter-dropdown-bg': '#E5F2FF',
+        'primary-red': '#FF4B4B',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
