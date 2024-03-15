@@ -9,16 +9,18 @@ import { useListingsContext } from '@/context/ListingsContext';
 const Searchbar = () => {
   const router = useRouter();
   const [searchText, setSearchText] = useState('');
-  const { searchQuery, setSearchQuery } = useListingsContext();
+  const { setSearchQuery } = useListingsContext();
 
   const handleSearchTextChange = (e: any) => {
     setSearchText(e.target.value);
   };
 
   const handleListingsSearch = () => {
-    setSearchQuery(searchText);
+    setSearchQuery({
+      city: searchText,
+    });
   };
-  
+
   const handleKeyDown = (e: any) => {
     if (e.key === 'Enter') {
       handleListingsSearch();
@@ -33,7 +35,6 @@ const Searchbar = () => {
         <input
           type="text"
           placeholder="City, Neighborhood, ZIP"
-          defaultValue={searchQuery !== 'Toronto' ? searchQuery : ''}
           className="bg-transparent focus:outline-none w-full"
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}

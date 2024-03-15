@@ -68,7 +68,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
         ) : (
           <PrimaryButton
             label="Sign in"
-            className="py-3 font-semibold"
+            className="py-3 text-white font-semibold"
             onClick={() => {}}
           />
         )}

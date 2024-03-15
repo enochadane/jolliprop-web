@@ -42,6 +42,7 @@ export const mapListingData = (data: any): IListing => {
     sharePercentage: data.share_perc,
     area: data.area,
     county: data.county,
+    suite: data.apt_num,
     rooms: data.rms,
     yearBuilt: data.yr_built,
     garage: data.gar_spaces,

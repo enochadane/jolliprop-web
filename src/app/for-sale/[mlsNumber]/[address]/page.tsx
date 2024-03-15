@@ -28,15 +28,14 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
   useEffect(() => {
     if (listing) {
       const seoUrl = constructUrl({
-        address: listing?.address,
-        city: listing?.municipality,
-        county: listing?.county,
+        address: listing?.address.toLowerCase(),
+        city: listing?.municipality.toLowerCase(),
+        county: listing?.county.toLowerCase(),
+        suite: listing.suite,
         mlsNumber: listing?.mlsNumber,
       });
       if (isImageListView) {
         router.push(`${seoUrl}?view=imagelist`);
-      } else {
-        router.push(seoUrl);
       }
     }
   }, [isImageListView, listing, router]);
@@ -80,7 +79,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
 
   return (
     <div className="flex flex-col py-20 mt-10">
-      <ListingDetails listing={listing} />
+      <ListingDetails listing={listing} userIsLoggedIn={false} />
       {showContactCard && (
         <div className="fixed inset-0 flex items-center justify-center px-8 bg-gray-900 bg-opacity-50 z-50">
           <ContactCard
@@ -102,7 +101,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
           <PrimaryButton
             label="More about property"
             onClick={() => setShowContactCard(true)}
-            className="py-2.5 w-full font-semibold"
+            className="text-white py-2.5 w-full font-semibold"
           />
         </div>
       </div>

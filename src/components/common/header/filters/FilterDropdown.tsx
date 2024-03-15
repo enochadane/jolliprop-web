@@ -43,12 +43,29 @@ const FilterDropdown = ({
       style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       ref={dropdownRef}
     >
+      {type === 'budget' && (
+        <div className="flex items-center justify-between border-b p-2">
+          <input
+            type="text"
+            value={customBudget}
+            onChange={handleCustomBudgetChange}
+            className="px-2 py-1 border rounded-md w-24 text-sm outline-none"
+            placeholder="ex: 600000"
+          />
+          <button
+            onClick={handleCustomBudgetSelect}
+            className="text-white font-semibold bg-black px-3 py-1 rounded-full text-sm ml-2"
+          >
+            Add
+          </button>
+        </div>
+      )}
       {dropdownList.map((item, index) => (
         <label
           key={index}
           className={`${
             index !== 0 ? 'border-t' : ''
-          } flex p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
+          } flex items-center p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
           onClick={() => {
             if (type === 'type' && index === 0) {
               onSelect(item);
@@ -73,23 +90,6 @@ const FilterDropdown = ({
           <p>{item.text}</p>
         </label>
       ))}
-      {type === 'budget' && (
-        <div className="flex items-center justify-between border-t p-2">
-          <input
-            type="text"
-            value={customBudget}
-            onChange={handleCustomBudgetChange}
-            className="px-2 py-1 border rounded-md w-24 text-sm outline-none"
-            placeholder="ex: 600000"
-          />
-          <button
-            onClick={handleCustomBudgetSelect}
-            className="text-white font-semibold bg-black px-3 py-1 rounded-full text-sm ml-2"
-          >
-            Add
-          </button>
-        </div>
-      )}
     </div>
   );
 };
