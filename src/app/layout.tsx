@@ -6,6 +6,7 @@ import Header from '@/components/common/header/Header';
 import Footer from '@/components/common/footer/Footer';
 import { ListingsContextWrapper } from '@/context/ListingsContext';
 import { AuthPopupContextWrapper } from '@/context/AuthPopupContext';
+import { FiltersContextWrapper } from '@/context/FiltersContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -23,7 +24,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={`pb-10 ${inter.className}`}>
         <ListingsContextWrapper>
-          <Header loggedInUser={false} />
+          <FiltersContextWrapper>
+            <Header loggedInUser={false} />
+          </FiltersContextWrapper>
           <AuthPopupContextWrapper>{children}</AuthPopupContextWrapper>
           <Footer />
         </ListingsContextWrapper>

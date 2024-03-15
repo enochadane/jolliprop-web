@@ -13,6 +13,7 @@ import BudgetFilter from '@components/common/header/filters/BudgetFilter';
 import BedsFilter from '@components/common/header/filters/BedsFilter';
 import BathsFilter from '@components/common/header/filters/BathsFilter';
 import TypeFilter from '@components/common/header/filters/TypeFilter';
+import { useFiltersContext } from '@/context/FiltersContext';
 
 type DropdownProps = {
   dropdownRef: any;
@@ -22,22 +23,20 @@ type DropdownProps = {
 const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
   const router = useRouter();
   const { filters, setFilters } = useListingsContext();
+  const {
+    selectedFilters,
+    selectedTypes,
+    selectedBudget,
+    selectedBeds,
+    selectedBaths,
+    setSelectedFilters,
+    setSelectedTypes,
+    setSelectedBudget,
+    setSelectedBeds,
+    setSelectedBaths,
+  } = useFiltersContext();
 
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [selectedFilters, setSelectedFilters] = useState<number>(0);
-  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
-  const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 10000000000,
-  });
-  const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
-  const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

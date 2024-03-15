@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 import FilterOptions from '@/components/common/header/filters/FilterOptions';
 import { useListingsContext } from '@/context/ListingsContext';
 import { dropdownItemType } from '@/types/listings';
+import { useFiltersContext } from '@/context/FiltersContext';
 import BudgetFilter from '@components/common/header/filters/BudgetFilter';
 import BedsFilter from '@components/common/header/filters/BedsFilter';
 import BathsFilter from '@components/common/header/filters/BathsFilter';
@@ -16,22 +17,20 @@ const Filterbar = () => {
   const router = useRouter();
   const dropdownRef = useRef(null);
   const { filters, setFilters } = useListingsContext();
-
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
-  const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 10000000000,
-  });
-  const [selectedBeds, setSelectedBeds] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
-  const [selectedBaths, setSelectedBaths] = useState<dropdownItemType>({
-    text: 'Any',
-    value: 0,
-  });
-  const [isApplyingFilters, setIsApplyingFilters] = useState(false);
+  const {
+    openDropdown,
+    selectedTypes,
+    selectedBudget,
+    selectedBeds,
+    selectedBaths,
+    isApplyingFilters,
+    setOpenDropdown,
+    setSelectedTypes,
+    setSelectedBudget,
+    setSelectedBeds,
+    setSelectedBaths,
+    setIsApplyingFilters,
+  } = useFiltersContext();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
