@@ -65,7 +65,7 @@ const FilterDropdown = ({
           key={index}
           className={`${
             index !== 0 ? 'border-t' : ''
-          } flex p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
+          } flex items-center p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
           onClick={() => {
             if (type === 'type' && index === 0) {
               onSelect(item);
