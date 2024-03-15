@@ -4,6 +4,7 @@ const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
 const { drizzle } = require('drizzle-orm/neon-http');
+const { resourceLimits } = require('worker_threads');
 
 require('dotenv').config({
   path: '.env.local',
@@ -123,10 +124,15 @@ class RetsRepository {
       }
     })
 
-    const numberOfListings = await this.db.select({ value: count() }).from(RetsData).where(and(...tableWhere));
+    const numberOfListingsRes = await this.db.select({ value: count(), br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)` }).from(RetsData).where(and(...tableWhere)).groupBy(RetsData.br, RetsData.br_plus).having(tableHaving);
+    
+    let numberOfListings = 0;
+    numberOfListingsRes.forEach((cntRes) => {
+      numberOfListings = numberOfListings + cntRes.value;
+    })
 
     const listings = await this.db.select({...RetsData, br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`}).from(RetsData).where(and(...tableWhere)).groupBy(RetsData.uuid).having(tableHaving).orderBy(sort).limit(limit).offset((page * limit));
-    return {"numResults": numberOfListings[0].value, "listings": listings};
+    return {"numResults": numberOfListings, "listings": listings};
   };
 
   getPhotos = async (mlnum) => {
