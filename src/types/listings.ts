@@ -82,6 +82,7 @@ export interface IListingsContextProps {
   searchQuery: {
     city?: string;
     county?: string;
+    area?: string;
     municipality?: string;
     address?: string;
   };
