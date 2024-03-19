@@ -47,12 +47,14 @@ export const ListingsContextWrapper = (props: any) => {
   });
   const [city, setCity] = useState('');
   const [county, setCounty] = useState('');
+  const [area, setArea] = useState('');
   const [municipality, setMunicipality] = useState('');
   const [address, setAddress] = useState('');
 
   const setSearchQuery = (queryObj: any) => {
     setCity(queryObj.city || '');
     setCounty(queryObj.county || '');
+    setArea(queryObj.area || '');
     setMunicipality(queryObj.municipality || '');
     setAddress(queryObj.address || '');
   };
@@ -64,6 +66,7 @@ export const ListingsContextWrapper = (props: any) => {
       searchQuery: {
         city,
         county,
+        area,
         municipality,
         address,
       },
@@ -79,6 +82,7 @@ export const ListingsContextWrapper = (props: any) => {
       address,
       city,
       county,
+      area,
       filters,
       listings,
       loading,
@@ -93,6 +97,7 @@ export const ListingsContextWrapper = (props: any) => {
         const requestBody = {
           city: { eq: city },
           county: { eq: county },
+          area: { eq: area },
           municipality: { eq: municipality },
           addr: { eq: address },
           limit: paginationData.itemsPerPage,
@@ -126,6 +131,7 @@ export const ListingsContextWrapper = (props: any) => {
     address,
     city,
     county,
+    area,
     filters,
     municipality,
     paginationData.itemsPerPage,
