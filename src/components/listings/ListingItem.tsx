@@ -90,7 +90,7 @@ const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
                 alt="Listing Image"
                 fill
                 sizes="100vw"
-                className="rounded-lg"
+                className="rounded-t-lg"
                 style={{
                   objectFit: 'cover',
                 }}
@@ -101,7 +101,7 @@ const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
                 alt="Listing Image"
                 fill
                 sizes="100vw"
-                className="rounded-lg"
+                className="rounded-t-lg"
                 style={{
                   objectFit: 'cover',
                 }}
