@@ -37,7 +37,7 @@ const Searchbar = () => {
           type="text"
           placeholder="City, Neighborhood, ZIP"
           className="bg-transparent focus:outline-none w-full"
-          defaultValue={constructSearchQuery(searchQuery)}
+          value={constructSearchQuery(searchQuery)}
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}
         />
