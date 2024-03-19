@@ -90,6 +90,7 @@ const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
             <Breadcrumb
               breadcrumbData={{
                 county: listing?.county,
+                area: listing?.area,
                 municipality: listing?.municipality,
                 address: listing?.address,
               }}
@@ -121,7 +122,7 @@ const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
               listingInfo={{
                 address: listing?.address,
                 county: listing?.county,
-                area: listing?.area,
+                municipality: listing?.municipality,
                 bedrooms: listing?.bedrooms,
                 additionalBedrooms: listing?.additionalBedrooms,
                 bathrooms: listing?.bathrooms,

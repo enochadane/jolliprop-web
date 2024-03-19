@@ -11,7 +11,7 @@ type ListingInfoProps = {
   listingInfo: {
     address?: string;
     county?: string;
-    area?: string;
+    municipality?: string;
     bedrooms?: number;
     additionalBedrooms?: number;
     bathrooms?: number;
@@ -69,7 +69,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
           <div>
             <p className="text-2xl font-semibold">{listingInfo.address}</p>
             <p className="text-lg">
-              {formatAddress(listingInfo.area, listingInfo.county)}
+              {formatAddress(listingInfo.municipality, listingInfo.county)}
             </p>
           </div>
         </div>
