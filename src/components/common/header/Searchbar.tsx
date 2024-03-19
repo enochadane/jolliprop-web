@@ -5,11 +5,12 @@ import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 import { useRouter } from 'next/navigation';
 
 import { useListingsContext } from '@/context/ListingsContext';
+import { constructSearchQuery } from '@/utils/constructSearchQuery';
 
 const Searchbar = () => {
   const router = useRouter();
   const [searchText, setSearchText] = useState('');
-  const { setSearchQuery } = useListingsContext();
+  const { searchQuery, setSearchQuery } = useListingsContext();
 
   const handleSearchTextChange = (e: any) => {
     setSearchText(e.target.value);
@@ -36,6 +37,7 @@ const Searchbar = () => {
           type="text"
           placeholder="City, Neighborhood, ZIP"
           className="bg-transparent focus:outline-none w-full"
+          defaultValue={constructSearchQuery(searchQuery)}
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}
         />
