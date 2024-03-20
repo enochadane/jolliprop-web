@@ -39,8 +39,7 @@ const FilterDropdown = ({
 
   return (
     <div
-      className="absolute bg-white border rounded-xl overflow-y-auto max-h-60 w-[90%] lg:w-48 left-[10%] lg:left-0 mt-2 z-10"
-      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      className="absolute bg-white border rounded-xl mt-2 z-10 w-[90%] lg:w-48 left-[10%] lg:left-0"
       ref={dropdownRef}
     >
       {type === 'budget' && (
@@ -60,36 +59,41 @@ const FilterDropdown = ({
           </button>
         </div>
       )}
-      {dropdownList.map((item, index) => (
-        <label
-          key={index}
-          className={`${
-            index !== 0 ? 'border-t' : ''
-          } flex items-center p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
-          onClick={() => {
-            if (type === 'type' && index === 0) {
-              onSelect(item);
-            } else if (type !== 'type') {
-              onSelect(item);
-            }
-          }}
-        >
-          {onCheckboxChange &&
-            selectedTypes &&
-            applyTypeFilters &&
-            index !== 0 && (
-              <input
-                type="checkbox"
-                checked={selectedTypes.some(
-                  (selectedItem) => selectedItem.value === item.value
-                )}
-                onChange={() => onCheckboxChange(item)}
-                className="mr-2"
-              />
-            )}
-          <p>{item.text}</p>
-        </label>
-      ))}
+      <div
+        className="overflow-y-auto max-h-60"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
+        {dropdownList.map((item, index) => (
+          <label
+            key={index}
+            className={`${
+              index !== 0 ? 'border-t' : ''
+            } flex items-center p-3 text-[16px] font-semibold text-gray-700 cursor-pointer`}
+            onClick={() => {
+              if (type === 'type' && index === 0) {
+                onSelect(item);
+              } else if (type !== 'type') {
+                onSelect(item);
+              }
+            }}
+          >
+            {onCheckboxChange &&
+              selectedTypes &&
+              applyTypeFilters &&
+              index !== 0 && (
+                <input
+                  type="checkbox"
+                  checked={selectedTypes.some(
+                    (selectedItem) => selectedItem.value === item.value
+                  )}
+                  onChange={() => onCheckboxChange(item)}
+                  className="mr-2"
+                />
+              )}
+            <p>{item.text}</p>
+          </label>
+        ))}
+      </div>
     </div>
   );
 };
