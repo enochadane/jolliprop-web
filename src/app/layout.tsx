@@ -24,10 +24,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`pb-10 ${inter.className}`}>
         <ListingsContextWrapper>
-          <FiltersContextWrapper>
-            <Header loggedInUser={false} />
-          </FiltersContextWrapper>
-          <AuthPopupContextWrapper>{children}</AuthPopupContextWrapper>
+          <AuthPopupContextWrapper>
+            <FiltersContextWrapper>
+              <Header loggedInUser={false} />
+            </FiltersContextWrapper>
+            {children}
+          </AuthPopupContextWrapper>
           <Footer />
         </ListingsContextWrapper>
       </body>

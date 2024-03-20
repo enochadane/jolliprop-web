@@ -10,7 +10,7 @@ type ShareAndFavoriteProps = {
 };
 
 const ShareAndFavorite = ({ userIsLoggedIn }: ShareAndFavoriteProps) => {
-  const { setShowAuthPopup } = useAuthPopupContext();
+  const { setShowAuthPopup, setTriggeredByFeature } = useAuthPopupContext();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [liked, setLiked] = useState(false);
   const dropdownRef = useRef(null);
@@ -96,7 +96,9 @@ const ShareAndFavorite = ({ userIsLoggedIn }: ShareAndFavoriteProps) => {
         <button
           className="hidden lg-xl:flex items-center space-x-2 border px-5 py-1 rounded-full"
           onClick={() => {
-            userIsLoggedIn ? setLiked(!liked) : setShowAuthPopup(true);
+            userIsLoggedIn
+              ? setLiked(!liked)
+              : (setShowAuthPopup(true), setTriggeredByFeature(true));
           }}
         >
           {liked ? (

@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 
 import { formatAddress } from '@/utils/formatAddress';
 import PrimaryButton from '@/components/common/PrimaryButton';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAuthPopupContext } from '@/context/AuthPopupContext';
 
 type ImageDetailsProps = {
   photos?: string[];
@@ -24,6 +25,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const router = useRouter();
   const pathName = usePathname();
 
+  const { setShowAuthPopup, setTriggeredByFeature } = useAuthPopupContext();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
@@ -132,7 +134,13 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
               className="w-full h-auto"
             />
           </div>
-          <div className="w-9">
+          <button
+            className="w-9"
+            onClick={() => {
+              setShowAuthPopup(true);
+              setTriggeredByFeature(true);
+            }}
+          >
             <Image
               src="/images/listing/details/gray-favorite.png"
               alt="close-icon"
@@ -140,7 +148,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
               height={50}
               className="w-full h-auto"
             />
-          </div>
+          </button>
           <div>
             <PrimaryButton
               label="Contact Ashley Reid"

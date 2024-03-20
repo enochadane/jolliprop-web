@@ -10,8 +10,6 @@ import { constructSearchQuery } from '@/utils/constructSearchQuery';
 const ListingsPageComponent = () => {
   const { searchQuery, paginationData } = useListingsContext();
 
- 
-
   return (
     <div className="w-full">
       <div className="flex flex-row justify-between px-5 md:px-10 xl:px-16 mt-8 w-full">

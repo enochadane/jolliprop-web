@@ -15,7 +15,7 @@ const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
   const [liked, setLiked] = useState(false);
   const [bucketURL, setBucketURL] = useState(null);
 
-  const { setShowAuthPopup } = useAuthPopupContext();
+  const { setShowAuthPopup, setTriggeredByFeature } = useAuthPopupContext();
 
   useEffect(() => {
     async function fetchBucketName() {
@@ -48,7 +48,9 @@ const ListingItem = ({ listing, userIsLoggedIn }: IListingItemProps) => {
             className="absolute z-10 top-4 right-4 cursor-pointer w-7"
             onClick={(e) => {
               e.preventDefault();
-              userIsLoggedIn ? setLiked(!liked) : setShowAuthPopup(true);
+              userIsLoggedIn
+                ? setLiked(!liked)
+                : (setShowAuthPopup(true), setTriggeredByFeature(true));
             }}
           >
             {liked ? (
