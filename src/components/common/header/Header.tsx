@@ -9,14 +9,10 @@ import Searchbar from './Searchbar';
 import Filterbar from './filters/Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
 import PrimaryButton from '@components/common/PrimaryButton';
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 
-type HeaderProps = {
-  loggedInUser: boolean;
-};
-
-const Header = ({ loggedInUser }: HeaderProps) => {
-  const { setShowAuthPopup } = useAuthPopupContext();
+const Header = () => {
+  const { userIsLoggedIn, setUserIsLoggedIn } = useAuthContext();
 
   return (
     <header className="flex justify-between items-center border-b bg-white px-5 md:px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
@@ -44,11 +40,11 @@ const Header = ({ loggedInUser }: HeaderProps) => {
           <Filterbar />
         </div>
       </div>
-      {loggedInUser && (
+      {userIsLoggedIn && (
         <div className="hidden lg:block w-2 h-7 border-r-2"></div>
       )}
       <div className="hidden lg:flex">
-        {loggedInUser ? (
+        {userIsLoggedIn ? (
           <div className="flex space-x-5 justify-evenly items-center">
             <IoNotificationsOutline size={25} />
             <div className="relative">
@@ -73,7 +69,7 @@ const Header = ({ loggedInUser }: HeaderProps) => {
             label="Sign in"
             className="py-3 text-white font-semibold"
             onClick={() => {
-              setShowAuthPopup(true);
+              setUserIsLoggedIn(true);
             }}
           />
         )}

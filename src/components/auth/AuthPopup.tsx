@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 
 import PrimaryButton from '@components/common/PrimaryButton';
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 import Signin from '@components/auth/Signin';
 
 const AuthPopup = () => {
   const { setShowAuthPopup, triggeredByFeature, setTriggeredByFeature } =
-    useAuthPopupContext();
+    useAuthContext();
   const [showSignin, setShowSignin] = useState(false);
 
   return (

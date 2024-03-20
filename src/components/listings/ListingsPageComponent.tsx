@@ -72,7 +72,7 @@ const ListingsPageComponent = () => {
         <Pagination />
       </div>
       <div>
-        <Footbar loggedInUser={false} />
+        <Footbar />
       </div>
     </div>
   );

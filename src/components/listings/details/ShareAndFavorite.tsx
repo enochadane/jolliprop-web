@@ -3,14 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 
-type ShareAndFavoriteProps = {
-  userIsLoggedIn?: boolean;
-};
-
-const ShareAndFavorite = ({ userIsLoggedIn }: ShareAndFavoriteProps) => {
-  const { setShowAuthPopup, setTriggeredByFeature } = useAuthPopupContext();
+const ShareAndFavorite = () => {
+  const { setShowAuthPopup, setTriggeredByFeature, userIsLoggedIn } = useAuthContext();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [liked, setLiked] = useState(false);
   const dropdownRef = useRef(null);
