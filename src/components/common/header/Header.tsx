@@ -9,12 +9,15 @@ import Searchbar from './Searchbar';
 import Filterbar from './filters/Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
 import PrimaryButton from '@components/common/PrimaryButton';
+import { useAuthPopupContext } from '@/context/AuthPopupContext';
 
 type HeaderProps = {
   loggedInUser: boolean;
 };
 
 const Header = ({ loggedInUser }: HeaderProps) => {
+  const { setShowAuthPopup } = useAuthPopupContext();
+
   return (
     <header className="flex justify-between items-center border-b bg-white px-5 md:px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
       <div className="flex space-x-4 w-full lg:w-auto">
@@ -69,7 +72,9 @@ const Header = ({ loggedInUser }: HeaderProps) => {
           <PrimaryButton
             label="Sign in"
             className="py-3 text-white font-semibold"
-            onClick={() => {}}
+            onClick={() => {
+              setShowAuthPopup(true);
+            }}
           />
         )}
       </div>
