@@ -58,7 +58,6 @@ export interface IListingsListProps {
 export interface IListingItemProps {
   listing: IListing;
   liked: boolean;
-  userIsLoggedIn: boolean;
 }
 
 export interface IPaginationData {

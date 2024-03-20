@@ -19,7 +19,6 @@ export const Base: Story = {
   args: {
     liked: false,
     listing: dummyListings[0],
-    userIsLoggedIn: false,
   },
 };
 
@@ -27,6 +26,5 @@ export const LikedListing: Story = {
   args: {
     liked: true,
     listing: dummyListings[0],
-    userIsLoggedIn: true,
   },
 };

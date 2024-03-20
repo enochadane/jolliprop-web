@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import { formatAddress } from '@/utils/formatAddress';
 import PrimaryButton from '@/components/common/PrimaryButton';
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 
 type ImageDetailsProps = {
   photos?: string[];
@@ -25,7 +25,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const router = useRouter();
   const pathName = usePathname();
 
-  const { setShowAuthPopup, setTriggeredByFeature } = useAuthPopupContext();
+  const { setShowAuthPopup, setTriggeredByFeature } = useAuthContext();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );

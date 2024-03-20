@@ -1,13 +1,11 @@
 'use client';
 
+import { useAuthContext } from '@/context/AuthContext';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 
-type FootbarProps = {
-  loggedInUser: boolean;
-};
-
-const Footbar = ({ loggedInUser }: FootbarProps) => {
+const Footbar = () => {
+  const { userIsLoggedIn } = useAuthContext();
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
@@ -72,7 +70,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
           <p className="text-gray-700 text-sm">Favorite</p>
         </div>
         <div className="flex flex-col justify-center items-center space-y-1.5">
-          {loggedInUser ? (
+          {userIsLoggedIn ? (
             <Image
               src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
               alt="User Profile"

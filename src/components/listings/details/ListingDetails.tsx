@@ -96,7 +96,7 @@ const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
               }}
             />
           </div>
-          <ShareAndFavorite userIsLoggedIn={userIsLoggedIn} />
+          <ShareAndFavorite />
         </div>
 
         {isImageListView ? (

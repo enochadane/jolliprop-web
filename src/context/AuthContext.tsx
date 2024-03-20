@@ -2,36 +2,43 @@
 
 import React, { createContext, useContext, useState } from 'react';
 
-export const AuthPopupContext = createContext<{
+export const AuthContext = createContext<{
   showAuthPopup: boolean;
   setShowAuthPopup: React.Dispatch<React.SetStateAction<boolean>>;
   triggeredByFeature: boolean;
   setTriggeredByFeature: React.Dispatch<React.SetStateAction<boolean>>;
+  userIsLoggedIn: boolean;
+  setUserIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
 }>({
   showAuthPopup: false,
   setShowAuthPopup: () => {},
   triggeredByFeature: false,
   setTriggeredByFeature: () => {},
+  userIsLoggedIn: false,
+  setUserIsLoggedIn: () => {},
 });
 
-export const AuthPopupContextWrapper = (props: any) => {
+export const AuthContextWrapper = (props: any) => {
   const [showAuthPopup, setShowAuthPopup] = useState(false);
   const [triggeredByFeature, setTriggeredByFeature] = useState(false);
+  const [userIsLoggedIn, setUserIsLoggedIn] = useState(false);
 
   return (
-    <AuthPopupContext.Provider
+    <AuthContext.Provider
       value={{
         showAuthPopup,
         setShowAuthPopup,
         triggeredByFeature,
         setTriggeredByFeature,
+        userIsLoggedIn,
+        setUserIsLoggedIn,
       }}
     >
       {props.children}
-    </AuthPopupContext.Provider>
+    </AuthContext.Provider>
   );
 };
 
-export const useAuthPopupContext = () => {
-  return useContext(AuthPopupContext);
+export const useAuthContext = () => {
+  return useContext(AuthContext);
 };

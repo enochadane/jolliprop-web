@@ -3,14 +3,14 @@
 import React from 'react';
 
 import AuthPopup from '@/components/auth/AuthPopup';
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 
 export default function ListingsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { showAuthPopup } = useAuthPopupContext();
+  const { showAuthPopup } = useAuthContext();
 
   return (
     <div className="">
