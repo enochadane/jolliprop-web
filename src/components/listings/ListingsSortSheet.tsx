@@ -17,7 +17,7 @@ const MobileSortSheet = ({
   isFootbarHidden,
 }: MobileSortSheetProps) => (
   <div
-    className={`fixed w-full bg-white px-5 py-4 z-20 lg:hidden left-0 right-0 rounded-t-3xl ${
+    className={`fixed w-full bg-white px-5 py-4 z-20 lg:hidden left-0 right-0 border-t rounded-t-3xl ${
       isFootbarHidden ? 'bottom-0' : 'bottom-20'
     }`}
   >
