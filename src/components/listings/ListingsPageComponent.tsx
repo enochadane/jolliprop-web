@@ -1,14 +1,63 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import ListingsList from '@components/listings/ListingsList';
 import ListingsSort from '@components/listings/ListingsSort';
 import Pagination from '@components/common/Pagination';
-import { useListingsContext } from '@/context/ListingsContext';
 import Footbar from '@components/common/footer/Footbar';
+import MobileSortSheet from '@components/listings/ListingsSortSheet';
+
+import { useListingsContext } from '@/context/ListingsContext';
 import { constructSearchQuery } from '@/utils/constructSearchQuery';
 
+type Option = {
+  text: string;
+  value: string;
+};
+
 const ListingsPageComponent = () => {
-  const { searchQuery, paginationData } = useListingsContext();
+  const { searchQuery, paginationData, filters, setFilters } =
+    useListingsContext();
+  const [selectedOption, setSelectedOption] = useState('Recommendation');
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const [showSortSheet, setShowSortSheet] = useState(false);
+  const [isFootbarHidden, setIsFootbarHidden] = useState(false);
+
+  const sortOptions = [
+    { text: 'Recommendation', value: 'recommendation' },
+    { text: 'Newest to Oldest', value: 'newestToOldest' },
+    { text: 'Oldest to Newest', value: 'oldestToNewest' },
+    {
+      text: 'Lowest to Highest Prices',
+      value: 'lowestToHighestPrices',
+    },
+    {
+      text: 'Highest to Lowest Prices',
+      value: 'highestToLowestPrices',
+    },
+  ];
+
+  const handleSortButtonClick = () => {
+    setShowSortSheet(!showSortSheet);
+  };
+
+  const handleOptionClick = (option: Option) => {
+    setSelectedOption(option.text);
+
+    if (option.value === 'lowestToHighestPrices') {
+      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'asc' });
+    } else if (option.value === 'highestToLowestPrices') {
+      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'desc' });
+    } else if (option.value === 'newestToOldest') {
+      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'desc' });
+    } else if (option.value === 'oldestToNewest') {
+      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'asc' });
+    } else {
+      setFilters({ ...filters, sort: '', sortDir: '' });
+    }
+
+    setOpenDropdown(false);
+    setShowSortSheet(false);
+  };
 
   return (
     <div className="w-full">
@@ -35,21 +84,12 @@ const ListingsPageComponent = () => {
         </div>
         <div className="hidden lg:flex space-x-2">
           <ListingsSort
-            options={[
-              { text: 'Recommendation', value: 'recommendation' },
-              { text: 'Newest to Oldest', value: 'newestToOldest' },
-              { text: 'Oldest to Newest', value: 'oldestToNewest' },
-              {
-                text: 'Lowest to Highest Prices',
-                value: 'lowestToHighestPrices',
-              },
-              {
-                text: 'Highest to Lowest Prices',
-                value: 'highestToLowestPrices',
-              },
-            ]}
+            options={sortOptions}
+            openDropdown={openDropdown}
+            setOpenDropdown={setOpenDropdown}
+            selectedOption={selectedOption}
+            handleOptionClick={handleOptionClick}
           />
-
           {/* <div className="flex items-center">
             <button className="flex justify-center items-center space-x-2 px-3 py-2 border rounded-md">
               <div>
@@ -64,6 +104,14 @@ const ListingsPageComponent = () => {
             </button>
           </div> */}
         </div>
+
+        {showSortSheet && (
+          <MobileSortSheet
+            options={sortOptions}
+            handleOptionClick={handleOptionClick}
+            isFootbarHidden={isFootbarHidden}
+          />
+        )}
       </div>
       <div className="mt-8">
         <ListingsList />
@@ -72,7 +120,11 @@ const ListingsPageComponent = () => {
         <Pagination />
       </div>
       <div>
-        <Footbar />
+        <Footbar
+          onSortButtonClick={handleSortButtonClick}
+          isFootbarHidden={isFootbarHidden}
+          setIsFootbarHidden={setIsFootbarHidden}
+        />
       </div>
     </div>
   );
