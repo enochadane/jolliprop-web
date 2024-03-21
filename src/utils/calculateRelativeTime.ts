@@ -1,7 +1,10 @@
+import moment from 'moment-timezone';
+
 export const calculateRelativeTime = (createdAt: string) => {
-  const currentDate = new Date();
-  const createdDate = new Date(createdAt);
-  const timeDifference = currentDate.getTime() - createdDate.getTime();
+  const createdDate = moment.tz(createdAt, 'America/New_York');
+  const currentDate = moment.utc().tz('America/New_York');
+
+  const timeDifference = currentDate.diff(createdDate);
 
   const seconds = Math.floor(timeDifference / 1000);
   const minutes = Math.floor(seconds / 60);
