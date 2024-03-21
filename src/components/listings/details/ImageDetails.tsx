@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -26,6 +26,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const pathName = usePathname();
 
   const { setShowAuthPopup, setTriggeredByFeature } = useAuthContext();
+  const leftImagesRef = useRef<Array<HTMLDivElement | null>>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
@@ -54,6 +55,28 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
       leftImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = leftImagesRef.current.findIndex(
+              (ref) => ref === entry.target
+            );
+            setSelectedImageIndex(index);
+          }
+        });
+      },
+      { root: null, rootMargin: '0px', threshold: 1 }
+    );
+    leftImagesRef.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="fixed inset-0 z-50 bg-white px-5 lg:px-10">
@@ -180,7 +203,11 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           {bucketURL &&
             photos &&
             photos.map((photo, index) => (
-              <div key={index} id={`leftImage-${index}`}>
+              <div
+                key={index}
+                id={`leftImage-${index}`}
+                ref={(ref) => (leftImagesRef.current[index] = ref)}
+              >
                 <Image
                   src={`${bucketURL}/${photo}`}
                   alt={`Image ${index}`}
@@ -205,7 +232,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
                   width={250}
                   height={200}
                   className={`w-full h-auto rounded-lg cursor-pointer ${
-                    selectedImageIndex === index ? 'border border-primary' : ''
+                    selectedImageIndex === index ? 'border-4 border-primary' : ''
                   }`}
                 />
               </div>
