@@ -1,9 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect, useRef } from 'react';
 import Image from 'next/image';
-
-import { useListingsContext } from '@/context/ListingsContext';
 
 type Option = {
   text: string;
@@ -12,13 +10,20 @@ type Option = {
 
 type ListingsSortProps = {
   options: Option[];
+  openDropdown: boolean;
+  setOpenDropdown: Dispatch<SetStateAction<boolean>>;
+  selectedOption: string;
+  handleOptionClick: (option: Option) => void;
 };
 
-const ListingsSort = ({ options }: ListingsSortProps) => {
-  const [openDropdown, setOpenDropdown] = useState(false);
-  const [selectedOption, setSelectedOption] = useState('Recommendation');
+const ListingsSort = ({
+  options,
+  openDropdown,
+  setOpenDropdown,
+  selectedOption,
+  handleOptionClick,
+}: ListingsSortProps) => {
   const dropdownRef = useRef(null);
-  const { filters, setFilters } = useListingsContext();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -35,23 +40,6 @@ const ListingsSort = ({ options }: ListingsSortProps) => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  const handleOptionClick = (option: Option) => {
-    setSelectedOption(option.text);
-    setOpenDropdown(false);
-
-    if (option.value === 'lowestToHighestPrices') {
-      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'asc' });
-    } else if (option.value === 'highestToLowestPrices') {
-      setFilters({ ...filters, sort: 'lp_dol', sortDir: 'desc' });
-    } else if (option.value === 'newestToOldest') {
-      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'desc' });
-    } else if (option.value === 'oldestToNewest') {
-      setFilters({ ...filters, sort: 'timestamp_sql', sortDir: 'asc' });
-    } else {
-      setFilters({ ...filters, sort: '', sortDir: '' });
-    }
-  };
 
   return (
     <div className="flex items-center">

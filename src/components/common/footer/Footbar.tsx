@@ -2,11 +2,20 @@
 
 import { useAuthContext } from '@/context/AuthContext';
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect } from 'react';
 
-const Footbar = () => {
+type FootbarProps = {
+  onSortButtonClick: () => void;
+  isFootbarHidden: boolean;
+  setIsFootbarHidden: Dispatch<SetStateAction<boolean>>;
+};
+
+const Footbar = ({
+  onSortButtonClick,
+  isFootbarHidden,
+  setIsFootbarHidden,
+}: FootbarProps) => {
   const { userIsLoggedIn } = useAuthContext();
-  const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
     let prevScrollPos = window.pageYOffset;
@@ -15,7 +24,7 @@ const Footbar = () => {
       const currentScrollPos = window.pageYOffset;
       const shouldHide = currentScrollPos > prevScrollPos;
 
-      setIsHidden(shouldHide);
+      setIsFootbarHidden(shouldHide);
       prevScrollPos = currentScrollPos;
     };
 
@@ -29,7 +38,7 @@ const Footbar = () => {
   return (
     <div
       className={`fixed bottom-0 w-full bg-white px-5 md:px-10 py-4 z-20 lg:hidden ${
-        isHidden ? 'hidden' : ''
+        isFootbarHidden ? 'hidden' : ''
       }`}
     >
       <div className="flex justify-between">
@@ -51,7 +60,10 @@ const Footbar = () => {
           />
           <p className="text-gray-700 text-sm">Notification</p>
         </div>
-        <div className="flex flex-col justify-center items-center space-y-1.5">
+        <button
+          className="flex flex-col justify-center items-center space-y-1.5"
+          onClick={onSortButtonClick}
+        >
           <Image
             src="/images/icons/sort.png"
             alt="sort icon"
@@ -59,7 +71,7 @@ const Footbar = () => {
             height={25}
           />
           <p className="text-gray-700 text-sm">Sort</p>
-        </div>
+        </button>
         <div className="flex flex-col justify-center items-center space-y-1.5">
           <Image
             src="/images/icons/favorite.png"

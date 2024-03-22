@@ -79,7 +79,7 @@ const ListingDetailsPage = ({ params }: ListingDetailsPageProps) => {
 
   return (
     <div className="flex flex-col py-20 mt-10">
-      <ListingDetails listing={listing} userIsLoggedIn={false} />
+      <ListingDetails listing={listing} />
       {showContactCard && (
         <div className="fixed inset-0 flex items-center justify-center px-8 bg-gray-900 bg-opacity-50 z-50">
           <ContactCard
