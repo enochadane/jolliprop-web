@@ -204,7 +204,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         applyTypeFilters={handleApplyFilters}
       />
 
-      <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
+      {/* <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center space-x-3">
             <div className="w-6">
@@ -256,7 +256,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </div>
-      </button>
+      </button> */}
 
       {/* <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">

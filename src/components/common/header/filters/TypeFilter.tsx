@@ -31,7 +31,7 @@ const TypeFilter = ({
       <button
         className={`flex items-center border rounded-full dropdown-button ${
           variant === 'bar'
-            ? 'hidden xl-2xl:flex justify-around px-3 space-x-2 py-1 w-[160px]'
+            ? 'hidden xl-2xl:flex justify-around px-3 py-1 w-[160px]'
             : 'xl-2xl:hidden justify-between px-6 h-16 lg:h-14 w-full font-semibold'
         }`}
         onClick={() => handleDropdownToggle('type')}
