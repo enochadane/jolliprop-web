@@ -95,7 +95,7 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
           </div>
         )}
         {breadcrumbData?.address && (
-          <div className="flex">
+          <div className="hidden md-lg:flex">
             <div className="flex items-center">
               <Image
                 src="/images/listing/details/breadcrumb_arrow.png"
