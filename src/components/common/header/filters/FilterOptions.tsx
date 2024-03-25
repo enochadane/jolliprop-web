@@ -160,7 +160,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         <p className="lg:hidden text-2xl font-bold">Filters</p>
       </div>
       <div className="flex border rounded-lg h-10">
-        <button className="flex justify-center items-center bg-filter-dropdown-bg border-r w-1/3">
+        <button className="flex justify-center items-center bg-gentle-breeze border-r w-1/3">
           <p className="text-sm font-semibold text-primary">All Type</p>
         </button>
         <button className="flex justify-center items-center border-r w-1/3">

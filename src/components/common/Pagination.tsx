@@ -54,7 +54,7 @@ const Pagination = () => {
             disabled={filters.page + 1 === pageNumber || pageNumber === '...'}
             className={`px-4 py-3 border rounded-lg cursor-pointer ${
               filters.page + 1 === pageNumber
-                ? 'bg-sale-tag-bg text-secondary'
+                ? 'bg-soft-sky-blue text-secondary'
                 : ''
             }`}
           >

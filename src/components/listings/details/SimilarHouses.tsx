@@ -16,7 +16,7 @@ const SimilarHouses = ({ listings }: IListingsListProps) => {
           </p>
         </div>
         <div>
-          <button className="text-secondary font-semibold text-sm lg:text-base bg-sale-tag-bg w-24 py-2 rounded-full">
+          <button className="text-secondary font-semibold text-sm lg:text-base bg-soft-sky-blue w-24 py-2 rounded-full">
             See All
           </button>
         </div>
