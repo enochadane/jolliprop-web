@@ -42,7 +42,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
         <div className="relative">
           <div
             className={`${
-              liked ? 'bg-favorite-bg' : 'bg-black opacity-20'
+              liked ? 'bg-rose-water' : 'bg-black opacity-20'
             } absolute z-10 top-2.5 right-2.5 w-10 h-10 rounded-full`}
           ></div>
           <div
@@ -187,7 +187,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
           <div className="flex items-center justify-between w-full px-4 absolute bottom-4">
             <div>
               {listing.saleOrRent === 'Sale' ? (
-                <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
+                <div className="flex space-x-2 items-center bg-soft-sky-blue py-1 px-2 rounded-md">
                   <div className="flex space-x-1">
                     <div>
                       <Image
@@ -203,7 +203,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                   </div>
                 </div>
               ) : (
-                <div className="flex space-x-2 items-center bg-rent-tag-bg py-1 px-2 rounded-md">
+                <div className="flex space-x-2 items-center bg-pastel-lime py-1 px-2 rounded-md">
                   <div className="flex space-x-1">
                     <div>
                       <Image
@@ -213,7 +213,7 @@ const ListingItem = ({ listing }: IListingItemProps) => {
                         height={16}
                       />
                     </div>
-                    <span className="text-rent-text text-sm font-semibold">
+                    <span className="text-verdant-green text-sm font-semibold">
                       For Rent
                     </span>
                   </div>

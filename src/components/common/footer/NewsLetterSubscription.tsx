@@ -8,7 +8,7 @@ import PrimaryButton from '../PrimaryButton';
 
 const NewsLetterSubscription = () => {
   return (
-    <div className="flex flex-col lg:flex-row space-y-12 lg:space-y-0 justify-between lg:h-64 bg-footer py-20 px-10 relative overflow-x-hidden">
+    <div className="flex flex-col lg:flex-row space-y-12 lg:space-y-0 justify-between lg:h-64 bg-frost-blue py-20 px-10 relative overflow-x-hidden">
       <div className="">
         <p className="text-lg text-gray-500">Subscribe our newsletter</p>
         <h2 className="text-3xl font-medium">Get email for new sell house</h2>
