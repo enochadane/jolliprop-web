@@ -1,0 +1,47 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import MenuItem from '@/components/realtor-profile/MenuItem';
+
+const NavBar = () => {
+  const [openMenuItem, setOpenMenuItem] = useState(false);
+
+  const closeMenuItem = () => {
+    setOpenMenuItem(false);
+  };
+
+  return (
+    <div className="flex py-4 justify-between">
+      <p
+        className="lg:w-1/3 pl-5 lg:pl-16 text-xl font-semibold"
+        style={{ lineHeight: '24.5px' }}
+      >
+        Leonardo L.
+      </p>
+      <div className="hidden lg:flex w-2/3 space-x-8 text-midnight">
+        <button>About Me</button>
+        <button>My Services</button>
+        <button>Testimonials</button>
+        <button>Video Testimonials</button>
+      </div>
+      <button
+        className="pr-5 lg:hidden"
+        onClick={() => {
+          setOpenMenuItem(!openMenuItem);
+        }}
+      >
+        <Image
+          src="/images/icons/menu-burger.png"
+          alt="filter-icon"
+          width={24}
+          height={24}
+          className="w-full h-auto"
+        />
+      </button>
+      {openMenuItem && <MenuItem onClose={closeMenuItem} />}
+    </div>
+  );
+};
+
+export default NavBar;
