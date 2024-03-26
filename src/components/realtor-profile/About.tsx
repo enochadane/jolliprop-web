@@ -27,10 +27,9 @@ const About = () => {
         <Image
           src="/images/place-holders/about.png"
           alt="Listing Image"
-          width={597}
-          height={450}
+          fill
           sizes="(min-width: 1540px) 720px, (min-width: 1080px) calc(40.91vw + 98px), calc(100vw - 40px)"
-          className="absolute h-full w-full"
+          className="absolute inset-0 object-cover object-center"
         />
       </div>
     </div>

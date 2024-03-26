@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const Testimonials = () => {
   return (
-    <div className="flex flex-col lg:flex-row-reverse relative bg-secondary mt-20 text-white">
+    <div className="flex flex-col lg:flex-row-reverse relative bg-secondary mt-20 text-white overflow-hidden">
       <div className="w-full lg:w-1/2 lg:p-5 z-10">
         <div className="relative h-[293px] md:h-[450px] lg:h-[532px] w-full">
           <Image
@@ -18,12 +18,12 @@ const Testimonials = () => {
           />
         </div>
       </div>
-      <div className="py-10 px-5 md:py-20 md:px-10 space-y-10 lg:w-1/2 overflow-hidden">
+      <div className="py-10 px-5 md:py-20 md:px-10 space-y-10 lg:w-1/2">
         <div className="flex justify-between">
           <div className="lg:space-y-10">
-            <p className="hidden lg:flex text-5xl font-semibold">
+            <h2 className="hidden lg:flex text-5xl font-semibold">
               Testimonials
-            </p>
+            </h2>
             <p className="text-lg lg:text-xl">- Ani Smith</p>
           </div>
           <div className="relative w-[41px] lg:w-[89px]">
