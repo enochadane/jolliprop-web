@@ -1,7 +1,61 @@
-import React from 'react';
+'use client';
+
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
+export const CustomDot = ({ active, sliderRef, index }: any) => {
+  const goToSlide = () => {
+    const sliderCurrent = sliderRef.current;
+    if (!sliderCurrent) return;
+    sliderCurrent.slickGoTo(index);
+  };
+  return (
+    <div
+      onClick={goToSlide}
+      className={`flex h-2 bg-white rounded-full transform transition-all duration-300 ease-in-out,
+        ${active ? 'w-7 -translate-x-1.5 mr-2' : 'w-2'}`}
+    ></div>
+  );
+};
+
+function SampleNextArrow() {
+  return <div></div>;
+}
+
+function SamplePrevArrow() {
+  return <div></div>;
+}
+
 const Testimonials = () => {
+  const sliderRef = useRef<any>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const settings = {
+    centerMode: true,
+    infinite: true,
+    centerPadding: '0px',
+    slideToScroll: 1,
+    slidesToShow: 1,
+    slidesPerRow: 1,
+    rows: 1,
+    dots: true,
+    autoplay: true,
+    speed: 1000,
+    autoplaySpeed: 3000,
+    cssEase: 'linear',
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />,
+
+    customPaging: (i: any) => (
+      <CustomDot sliderRef={sliderRef} index={i} active={i === activeIndex} />
+    ),
+    beforeChange: (current: any, next: any) => setActiveIndex(next),
+  };
+
   return (
     <div className="flex flex-col lg:flex-row-reverse relative bg-secondary mt-20 text-white overflow-hidden">
       <div className="w-full lg:w-1/2 lg:p-5 z-10">
@@ -18,44 +72,95 @@ const Testimonials = () => {
           />
         </div>
       </div>
-      <div className="py-10 px-5 md:py-20 md:px-10 space-y-10 lg:w-1/2">
-        <div className="flex justify-between">
-          <div className="lg:space-y-10">
-            <h2 className="hidden lg:flex text-5xl font-semibold">
-              Testimonials
-            </h2>
-            <p className="text-lg lg:text-xl">- Ani Smith</p>
+      <div className="py-8 px-5 lg:px-10 lg:w-1/2">
+        <Slider className="py-10 lg:py-20 z-20" {...settings}>
+          <div className="px-5 space-y-10">
+            <div className="flex justify-between">
+              <div className="lg:space-y-10">
+                <h2 className="hidden lg:flex text-5xl font-semibold">
+                  Testimonials
+                </h2>
+                <p className="text-lg lg:text-xl">- Ani Smith</p>
+              </div>
+              <div className="relative w-[41px] lg:w-[89px]">
+                <Image
+                  src="/images/icons/quote.png"
+                  alt="Listing Image"
+                  width={57}
+                  height={41}
+                  className="absolute h-auto w-full"
+                />
+              </div>
+            </div>
+            <div className="">
+              <p className="text-lg lg:text-[22px]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Mauris sit amet placerat justo, sit amet finibus risus. Cras
+                aliquam nisl metus, vitae molestie est bibendum sit amet.
+                Pellentesque porttitor.
+              </p>
+            </div>
           </div>
-          <div className="relative w-[41px] lg:w-[89px]">
-            <Image
-              src="/images/icons/quote.png"
-              alt="Listing Image"
-              width={57}
-              height={41}
-              className="absolute h-auto w-full"
-            />
+          <div className="px-5 space-y-10">
+            <div className="flex justify-between">
+              <div className="lg:space-y-10">
+                <h2 className="hidden lg:flex text-5xl font-semibold">
+                  Testimonials
+                </h2>
+                <p className="text-lg lg:text-xl">- Darren Jarret</p>
+              </div>
+              <div className="relative w-[41px] lg:w-[89px]">
+                <Image
+                  src="/images/icons/quote.png"
+                  alt="Listing Image"
+                  width={57}
+                  height={41}
+                  className="absolute h-auto w-full"
+                />
+              </div>
+            </div>
+            <div className="">
+              <p className="text-lg lg:text-[22px]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Mauris sit amet placerat justo, sit amet finibus risus. Cras
+                aliquam nisl metus, vitae molestie est bibendum sit amet.
+                Pellentesque porttitor.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="">
-          <p className="text-lg lg:text-[22px]">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Mauris
-            sit amet placerat justo, sit amet finibus risus. Cras aliquam nisl
-            metus, vitae molestie est bibendum sit amet. Pellentesque porttitor.
-          </p>
-        </div>
-        <div className="flex justify-center lg:justify-start">
-          <div className="flex justify-center relative w-[41px] lg:w-16">
-            <Image
-              src="/images/place-holders/carousel.png"
-              alt="Listing Image"
-              width={57}
-              height={41}
-              className="absolute h-auto w-full"
-            />
+          <div className="px-5 space-y-10">
+            <div className="flex justify-between">
+              <div className="lg:space-y-10">
+                <h2 className="hidden lg:flex text-5xl font-semibold">
+                  Testimonials
+                </h2>
+                <p className="text-lg lg:text-xl">- Ryan Closs</p>
+              </div>
+              <div className="relative w-[41px] lg:w-[89px]">
+                <Image
+                  src="/images/icons/quote.png"
+                  alt="Listing Image"
+                  width={57}
+                  height={41}
+                  className="absolute h-auto w-full"
+                />
+              </div>
+            </div>
+            <div className="">
+              <p className="text-lg lg:text-[22px]">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Mauris sit amet placerat justo, sit amet finibus risus. Cras
+                aliquam nisl metus, vitae molestie est bibendum sit amet.
+                Pellentesque porttitor.
+              </p>
+            </div>
           </div>
-        </div>
+        </Slider>
       </div>
+
       <div className="lg:hidden">
         <Image
           src="/images/ellipse_gray_lg_mobile.png"
