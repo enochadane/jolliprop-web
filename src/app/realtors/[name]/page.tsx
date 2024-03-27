@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import ProfilePageComponent from '@/components/realtor-profile/ProfilePageComponent';
+import ProfilePageComponent from '@/components/realtor-profiles/design-1/ProfilePageComponent';
 
 const RealtorProfile = () => {
   return (

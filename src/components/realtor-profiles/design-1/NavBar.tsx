@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import MenuItem from '@/components/realtor-profile/MenuItem';
+import MenuItem from '@/components/realtor-profiles/design-1/MenuItem';
 
 const NavBar = () => {
   const [openMenuItem, setOpenMenuItem] = useState(false);
