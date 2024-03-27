@@ -9,6 +9,7 @@ import Services from '@/components/realtor-profile/Services';
 import Testimonials from '@/components/realtor-profile/Testimonials';
 import PropertySearch from '@/components/realtor-profile/PropertySearch';
 import CitiesServe from '@/components/realtor-profile/CitiesServe';
+import HomeValuation from '@/components/realtor-profile/HomeValuation';
 
 const ProfilePageComponent = () => {
   return (
@@ -20,6 +21,7 @@ const ProfilePageComponent = () => {
       <Testimonials />
       <PropertySearch />
       <CitiesServe />
+      <HomeValuation />
     </div>
   );
 };

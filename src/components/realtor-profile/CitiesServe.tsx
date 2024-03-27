@@ -75,11 +75,8 @@ const CitiesServe = () => {
       <div className="flex justify-between overflow-hidden h-[500px]">
         <Slider className="h-[440px] lg:h-[400px] w-full" {...settings}>
           {cities.map((city) => (
-            <div className="pr-5">
-              <div
-                key={city.imageURL}
-                className="relative h-[440px] lg:h-[400px] min-w-[303px]"
-              >
+            <div key={city.imageURL} className="pr-5">
+              <div className="relative h-[440px] lg:h-[400px] min-w-[303px]">
                 <Image
                   src={city.imageURL}
                   alt="City Image"
