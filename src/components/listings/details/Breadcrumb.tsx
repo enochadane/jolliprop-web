@@ -61,10 +61,7 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
             </div>
             <button
               onClick={() =>
-                handleBreadcrumbSearch(
-                  'area',
-                  breadcrumbData.area
-                )
+                handleBreadcrumbSearch('area', breadcrumbData.area)
               }
             >
               {breadcrumbData.area}

@@ -6,7 +6,5 @@ export default {
   driver: 'pg',
   dbCredentials: {
     connectionString: process.env.NEON_URL as string,
-  }  
+  },
 } satisfies Config;
-
-

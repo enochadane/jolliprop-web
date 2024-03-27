@@ -70,7 +70,7 @@ const CitiesServe = () => {
   return (
     <div className="mt-10 space-y-10 px-5">
       <div className="flex justify-center">
-        <h2 className="text-[28px] font-semibold">Cities serve</h2>
+        <h2 className="text-[28px] lg:text-5xl font-semibold">Cities serve</h2>
       </div>
       <div className="flex justify-between overflow-hidden h-[500px]">
         <Slider className="h-[440px] lg:h-[400px] w-full" {...settings}>

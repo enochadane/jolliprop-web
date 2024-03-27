@@ -64,7 +64,7 @@ const FacilitiesCard = () => {
               <span className="text-primary text-2xl">-</span> Open Floorplan
             </li>
           </ul>
-          <ul className='list-none'>
+          <ul className="list-none">
             <li>
               <span className="text-primary text-2xl">-</span> Breakfast Bar
             </li>
