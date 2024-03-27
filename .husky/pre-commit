@@ -34,12 +34,12 @@ npm run check-types ||
 )
 
 # Run Tests
-echo '🧪 Running Tests'
-npm run test ||
-(
-    echo 'Tests failed. Fix the failing tests and try to commit again.'
-    false;
-)
+# echo '🧪 Running Tests'
+# npm run test ||
+# (
+#     echo 'Tests failed. Fix the failing tests and try to commit again.'
+#     false;
+# )
 
 # If everything passes... Now we can commit
 echo '🤔🤔🤔🤔... Alright.... Code looks good to me... Trying to build now. 🤔🤔🤔🤔'

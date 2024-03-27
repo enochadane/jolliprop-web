@@ -26,7 +26,7 @@ export default function RootLayout({
         <ListingsContextWrapper>
           <AuthContextWrapper>
             <FiltersContextWrapper>
-              {/* <Header /> */}
+              <Header />
             </FiltersContextWrapper>
             {children}
           </AuthContextWrapper>
