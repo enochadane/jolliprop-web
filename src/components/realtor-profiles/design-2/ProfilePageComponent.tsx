@@ -24,23 +24,25 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="max-w-[1440px] overflow-hidden w-full">
-      <div className="bg-peach-sorbet w-full">
-        <Navbar />
-        <Titlebar />
-      </div>
-      <About />
-      <div
-        className={`transition-all duration-300 z-50 ${
-          isScrollingUp ? 'translate-y-0' : 'translate-y-20'
-        } fixed bottom-5 right-5`}
-      >
-        <PrimaryButton
-          className="text-white py-3.5 lg:text-xl rounded-full font-semibold"
-          label="Message me"
-          imageSrc="/images/icons/message.png"
-          onClick={() => {}}
-        />
+    <div className="flex justify-center w-full z-30 bg-white">
+      <div className="max-w-[1440px] overflow-hidden w-full">
+        <div className="bg-peach-sorbet w-full">
+          <Navbar />
+          <Titlebar />
+        </div>
+        <About />
+        <div
+          className={`transition-all duration-300 z-50 ${
+            isScrollingUp ? 'translate-y-0' : 'translate-y-20'
+          } fixed bottom-5 right-5`}
+        >
+          <PrimaryButton
+            className="text-white py-3.5 lg:text-xl rounded-full font-semibold"
+            label="Message me"
+            imageSrc="/images/icons/message.png"
+            onClick={() => {}}
+          />
+        </div>
       </div>
     </div>
   );
