@@ -6,7 +6,7 @@ import ProfilePageComponent from '@/components/realtor-profile/ProfilePageCompon
 
 const RealtorProfile = () => {
   return (
-    <div>
+    <div className="flex justify-center">
       <ProfilePageComponent />
     </div>
   );

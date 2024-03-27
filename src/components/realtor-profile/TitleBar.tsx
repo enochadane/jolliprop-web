@@ -21,16 +21,12 @@ const TitleBar = () => {
         />
       </div>
       <div className="relative h-[450px] lg:h-auto lg:w-1/2 overflow-x-hidden">
-        <div className="">
+        <div className="flex justify-center items-end h-full">
           <Image
             src="/images/place-holders/realtor.png"
             alt="Listing Image"
             fill
-            sizes="100vw"
-            className="z-10 absolute bottom-0"
-            style={{
-              objectFit: 'fill',
-            }}
+            className="absolute inset-0 z-10 object-contain object-bottom"
           />
         </div>
         <div>
