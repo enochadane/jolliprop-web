@@ -4,7 +4,7 @@ import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
 const Navbar = () => {
   return (
-    <div className="flex justify-between items-center w-full px-5 py-5">
+    <div className="flex justify-between items-center w-full px-8 py-5">
       <div className="">
         <h2 className="text-3xl font-extrabold">Ashley Reid</h2>
       </div>

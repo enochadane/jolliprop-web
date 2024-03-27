@@ -11,6 +11,7 @@ module.exports = {
         'frost-blue-80': '#C7DEF480',
         'rose-water': '#FFE8E8',
         'misty-gray': '#F5F5F5',
+        'graphite-gray': '#565555',
         'slate-gray-600': '#5E5E5E',
         'slate-gray-700': '#5F5F5F',
         'slate-gray-800': '#414141',
