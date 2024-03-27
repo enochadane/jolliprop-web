@@ -24,6 +24,8 @@ module.exports = {
         'verdant-green': '#4C8216',
         'gentle-breeze': '#E5F2FF',
         'primary-red': '#FF4B4B',
+        'peach-sorbet': '#FFE0B1',
+        'golden-tangerine': '#EB9B23',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

@@ -1,0 +1,45 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+
+import PrimaryButton from '@components/common/PrimaryButton';
+import Navbar from '@components/realtor-profiles/design-2/Navbar';
+
+const ProfilePageComponent = () => {
+  const [isScrollingUp, setIsScrollingUp] = useState(false);
+
+  useEffect(() => {
+    let prevScrollPos = window.pageYOffset;
+
+    const handleScroll = () => {
+      const currentScrollPos = window.pageYOffset;
+      setIsScrollingUp(prevScrollPos > currentScrollPos);
+      prevScrollPos = currentScrollPos;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="max-w-[1440px] overflow-hidden w-full">
+      <div className="bg-peach-sorbet w-full">
+        <Navbar />
+      </div>
+      <div
+        className={`transition-all duration-300 z-50 ${
+          isScrollingUp ? 'translate-y-0' : 'translate-y-20'
+        } fixed bottom-5 right-5`}
+      >
+        <PrimaryButton
+          className="text-white py-3.5 lg:text-xl rounded-full font-semibold"
+          label="Message me"
+          imageSrc="/images/icons/message.png"
+          onClick={() => {}}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default ProfilePageComponent;
