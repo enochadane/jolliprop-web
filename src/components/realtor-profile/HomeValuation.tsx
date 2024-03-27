@@ -52,19 +52,19 @@ const HomeValuation = () => {
           src="/images/home_valuation.png"
           alt="Listing Image"
           fill
-          className="absolute inset-0 z-20 object-contain object-right"
+          className="absolute inset-0 z-10 object-contain object-right"
         />
         <Image
           src="/images/home_valuation_ellipse_md.png"
           alt="Listing Image"
           fill
-          className="absolute inset-0 z-10 object-contain object-right"
+          className="absolute inset-0 z-0 object-contain object-right"
         />
         <Image
           src="/images/home_valuation_ellipse_lg.png"
           alt="Listing Image"
           fill
-          className="absolute inset-0 z-10 object-contain object-right"
+          className="absolute inset-0 z-0 object-contain object-right"
         />
       </div>
     </div>
