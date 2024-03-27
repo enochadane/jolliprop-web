@@ -44,7 +44,7 @@ const ProfilePageComponent = () => {
         } fixed bottom-5 right-5`}
       >
         <PrimaryButton
-          className="text-white py-3.5 text-xl rounded-full font-semibold"
+          className="text-white py-3.5 lg:text-xl rounded-full font-semibold"
           label="Message me"
           imageSrc="/images/icons/message.png"
           onClick={() => {}}

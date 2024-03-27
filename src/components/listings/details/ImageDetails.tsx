@@ -89,10 +89,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
             )}
           </p>
           <p className="sm:text-2xl md-lg:hidden font-bold">
-            {formatAddress(
-              listingInfo.municipality,
-              listingInfo.county
-            )}
+            {formatAddress(listingInfo.municipality, listingInfo.county)}
           </p>
           <div className="">
             <div className="flex items-center justify-start space-x-1 sm:space-x-5 text-xs sm:text-base font-medium">

@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { useAuthContext } from '@/context/AuthContext';
 
 const ShareAndFavorite = () => {
-  const { setShowAuthPopup, setTriggeredByFeature, userIsLoggedIn } = useAuthContext();
+  const { setShowAuthPopup, setTriggeredByFeature, userIsLoggedIn } =
+    useAuthContext();
   const [openDropdown, setOpenDropdown] = useState(false);
   const [liked, setLiked] = useState(false);
   const dropdownRef = useRef(null);
