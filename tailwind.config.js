@@ -18,6 +18,7 @@ module.exports = {
         'custom-gray-600': '#475467',
         'custom-gray-700': '#344054',
         'custom-gray-800': '#6C6C6C',
+        'charcoal-gray': '#3C3C3C',
         'rich-black': '#050708',
         'soft-sky-blue': '#D6EAF8',
         'pastel-lime': '#E4F2C6',

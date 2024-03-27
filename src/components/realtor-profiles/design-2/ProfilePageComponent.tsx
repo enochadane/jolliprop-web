@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 
 import PrimaryButton from '@components/common/PrimaryButton';
 import Navbar from '@components/realtor-profiles/design-2/Navbar';
+import Titlebar from '@components/realtor-profiles/design-2/Titlebar';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
@@ -25,6 +26,7 @@ const ProfilePageComponent = () => {
     <div className="max-w-[1440px] overflow-hidden w-full">
       <div className="bg-peach-sorbet w-full">
         <Navbar />
+        <Titlebar />
       </div>
       <div
         className={`transition-all duration-300 z-50 ${
