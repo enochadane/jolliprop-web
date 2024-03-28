@@ -1,5 +1,5 @@
 import React from 'react';
-import ServiceCard from '@components/realtor-profile/ServiceCard';
+import ServiceCard from '@/components/realtor-profiles/design-1/ServiceCard';
 
 const Services = () => {
   const services = [

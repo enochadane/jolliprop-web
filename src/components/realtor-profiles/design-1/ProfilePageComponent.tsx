@@ -2,14 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 
-import NavBar from '@/components/realtor-profile/NavBar';
-import TitleBar from '@/components/realtor-profile/TitleBar';
-import About from '@/components/realtor-profile/About';
-import Services from '@/components/realtor-profile/Services';
-import Testimonials from '@/components/realtor-profile/Testimonials';
-import PropertySearch from '@/components/realtor-profile/PropertySearch';
-import CitiesServe from '@/components/realtor-profile/CitiesServe';
-import HomeValuation from '@/components/realtor-profile/HomeValuation';
+import NavBar from '@/components/realtor-profiles/design-1/NavBar';
+import TitleBar from '@/components/realtor-profiles/design-1/TitleBar';
+import About from '@/components/realtor-profiles/design-1/About';
+import Services from '@/components/realtor-profiles/design-1/Services';
+import Testimonials from '@/components/realtor-profiles/design-1/Testimonials';
+import PropertySearch from '@/components/realtor-profiles/design-1/PropertySearch';
+import CitiesServe from '@/components/realtor-profiles/design-1/CitiesServe';
+import HomeValuation from '@/components/realtor-profiles/design-1/HomeValuation';
 import PrimaryButton from '@components/common/PrimaryButton';
 
 const ProfilePageComponent = () => {
