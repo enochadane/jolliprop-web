@@ -25,7 +25,7 @@ const Services = () => {
 
   return (
     <div
-      className="flex flex-col items-center justify-center space-y-16 h-[567px]"
+      className="flex flex-col items-center justify-center space-y-8 lg:space-y-16 h-[673px] lg:h-[567px]"
       style={{
         backgroundImage: 'url("/images/design_2_services_bg.png")',
         backgroundRepeat: 'repeat-x',
@@ -34,18 +34,18 @@ const Services = () => {
     >
       <div className="">
         <h2
-          className={`text-white text-[56px] font-bold ${merriweather.className}`}
+          className={`text-white text-[32px] lg:text-[56px] font-bold ${merriweather.className}`}
         >
           My services
         </h2>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-8">
         {services.map((service) => (
           <div
             key={service.imageURL}
-            className="flex justify-center items-center p-5"
+            className="flex justify-center items-center"
           >
-            <div className="flex flex-col items-center px-5 w-[234px] h-[227px] bg-slate-gray-800 opacity-90 rounded-2xl text-white">
+            <div className="flex flex-col items-center px-5 w-[157.5px] lg:w-[234px] h-[208px] lg:h-[227px] bg-slate-gray-800 opacity-90 rounded-2xl text-white">
               <div className="flex items-end h-1/2">
                 <img src={service.imageURL} alt="filter-icon" height={64} />
               </div>

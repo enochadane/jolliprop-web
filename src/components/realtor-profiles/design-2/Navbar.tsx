@@ -1,33 +1,76 @@
-import PrimaryButton from '@/components/common/PrimaryButton';
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
+import PrimaryButton from '@/components/common/PrimaryButton';
+import MenuItem from '../design-1/MenuItem';
+
 const Navbar = () => {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [openMenuItem, setOpenMenuItem] = useState(false);
+
+  const closeMenuItem = () => {
+    setOpenMenuItem(false);
+  };
+
+  const toggleSearch = () => {
+    setIsSearchOpen(!isSearchOpen);
+  };
+
   return (
-    <div className="flex justify-between items-center w-full px-8 py-5">
+    <div className="flex justify-between items-center w-full px-8 py-5 relative">
+      <button
+        className="pr-5 lg:hidden"
+        onClick={() => {
+          setOpenMenuItem(!openMenuItem);
+        }}
+      >
+        <img src="/images/icons/menu-burger.png" alt="filter-icon" />
+      </button>
+      {openMenuItem && <MenuItem onClose={closeMenuItem} />}
+
       <div className="">
-        <h2 className="text-3xl font-extrabold">Ashley Reid</h2>
+        <h2 className="text-xl lg:text-3xl font-semibold lg:font-extrabold">
+          Ashley Reid
+        </h2>
       </div>
-      <div className="">
-        <div className="hidden lg:flex space-x-8">
-          <button>About Me</button>
-          <button>My Services</button>
-          <button>Testimonials</button>
-          <button>Video Testimonials</button>
-        </div>
+
+      <div className="hidden lg:flex space-x-8">
+        <button>About Me</button>
+        <button>My Services</button>
+        <button>Testimonials</button>
+        <button>Video Testimonials</button>
       </div>
+
       <div className="flex items-center space-x-8">
-        <div className="flex items-center justify-start">
-          <div className="flex items-center justify-start space-x-2 rounded-full border w-full bg-white px-2 py-2 focus:outline-none">
-            <HiMiniMagnifyingGlass className="pl-2 h-7 w-7" />
-            <input
-              type="text"
-              placeholder="Search properties"
-              className="bg-transparent focus:outline-none w-full"
-            />
-          </div>
+        <div className="hidden lg:flex items-center justify-start space-x-2 rounded-full border bg-white px-2 py-2 focus:outline-none">
+          <HiMiniMagnifyingGlass className="pl-2 h-7 w-7" />
+          <input
+            type="text"
+            placeholder="Search properties"
+            className="bg-transparent focus:outline-none w-full"
+          />
         </div>
-        <div className="">
+        {isSearchOpen && (
+          <div className="flex items-center justify-start absolute inset-0 left-20 right-20">
+            <div className="flex items-center justify-start space-x-2 rounded-full border w-full bg-white px-2 py-2 focus:outline-none">
+              <HiMiniMagnifyingGlass className="pl-2 h-7 w-7" />
+              <input
+                type="text"
+                placeholder="Search properties"
+                className="bg-transparent focus:outline-none w-full"
+              />
+            </div>
+          </div>
+        )}
+        <button onClick={toggleSearch} className="lg:hidden">
+          {isSearchOpen ? (
+            <img src="/images/listing/close.png" alt="close-icon" />
+          ) : (
+            <HiMiniMagnifyingGlass className="pl-2 h-7 w-7" />
+          )}
+        </button>
+        <div className="hidden lg-xl:flex">
           <PrimaryButton
             className="text-white font-semibold bg-golden-tangerine py-2.5"
             label="Sign Up"

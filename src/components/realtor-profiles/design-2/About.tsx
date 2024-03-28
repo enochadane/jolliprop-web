@@ -6,13 +6,15 @@ const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const About = () => {
   return (
-    <div className="flex p-10">
+    <div className="flex flex-col-reverse lg:flex-row lg:p-10">
       <div className="flex items-center relative lg:w-1/2">
-        <div className="absolute left-20 -right-20 z-10 bg-white p-5">
-          <h2 className={`lg:text-[56px] font-bold ${merriweather.className}`}>
-            About
+        <div className="absolute -top-10 lg:top-auto left-10 right-10 lg:left-20 lg:-right-20 z-10 bg-white p-5">
+          <h2
+            className={`hidden lg:flex text-[56px] font-bold ${merriweather.className}`}
+          >
+            About me
           </h2>
-          <p className="flex flex-col text-xl text-graphite-gray space-y-8">
+          <p className="flex flex-col text-base lg:text-xl text-graphite-gray space-y-5 lg:space-y-8">
             <span>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
               eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -34,6 +36,11 @@ const About = () => {
           sizes="(min-width: 1540px) 720px, (min-width: 1080px) calc(40.91vw + 98px), calc(100vw - 40px)"
           className="absolute inset-0 object-cover object-top"
         />
+      </div>
+      <div className="lg:hidden my-5 px-5">
+        <h2 className={`text-[32px] font-bold ${merriweather.className}`}>
+          About me
+        </h2>
       </div>
     </div>
   );

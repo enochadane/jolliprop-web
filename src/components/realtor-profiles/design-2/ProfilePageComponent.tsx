@@ -31,8 +31,12 @@ const ProfilePageComponent = () => {
           <Navbar />
           <Titlebar />
         </div>
-        <About />
-        <Services />
+        <div className="">
+          <About />
+        </div>
+        <div className="mt-64 lg:mt-10">
+          <Services />
+        </div>
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'

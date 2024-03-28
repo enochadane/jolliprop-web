@@ -39,7 +39,7 @@ const NavBar = () => {
           className="w-full h-auto"
         />
       </button>
-      {openMenuItem && <MenuItem onClose={closeMenuItem} />}
+      {openMenuItem && <MenuItem onClose={closeMenuItem} name="Leonardo L." />}
     </div>
   );
 };
