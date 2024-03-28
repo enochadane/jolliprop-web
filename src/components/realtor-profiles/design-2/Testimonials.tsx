@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React, { useState } from 'react';
@@ -87,13 +88,13 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row">
+    <div className="flex flex-col lg:flex-row lg:mt-16">
       <div className="relative lg:mt-16 h-[293px] md:h-[450px] lg:h-auto w-full lg:w-1/2">
         <Image
           src="/images/place-holders/testimonials_design_2.png"
           alt="Listing Image"
           fill
-          className="object-cover lg:object-contain object-top"
+          className="object-cover lg:object-contain object-bottom"
         />
       </div>
       <div className="p-5 lg:w-1/2">
@@ -117,7 +118,7 @@ const Testimonials = () => {
         <div className="">
           <Slider className="py-10 z-20" {...settings}>
             {testimonials.map((testimony) => (
-              <div key={testimony.name} className="px-5 space-y-10">
+              <div key={testimony.name} className="space-y-10">
                 <div className="flex justify-between">
                   <p className="text-lg text-midnight lg:text-black">
                     - {testimony.name}

@@ -1,5 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
 import PrimaryButton from '@/components/common/PrimaryButton';

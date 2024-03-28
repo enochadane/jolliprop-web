@@ -1,0 +1,86 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import { Merriweather } from 'next/font/google';
+
+import ListingItem from '@components/listings/ListingItem';
+import { dummyListings } from '@/utils/placeholder-data';
+import PrimaryButton from '@components/common/PrimaryButton';
+
+const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
+
+const PropertySearch = () => {
+  const [settings, setSettings] = useState({
+    centerMode: true,
+    infinite: true,
+    centerPadding: '10px',
+    speed: 1000,
+    slideToScroll: 1,
+    slidesToShow: 1,
+    rows: 1,
+    dots: false,
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newSettings = { ...settings };
+      if (window.innerWidth >= 1300) {
+        newSettings.slidesToShow = 4;
+        newSettings.centerPadding = '0px';
+      } else if (window.innerWidth >= 1064) {
+        newSettings.slidesToShow = 3;
+      } else if (window.innerWidth >= 768) {
+        newSettings.slidesToShow = 2;
+      } else {
+        newSettings.slidesToShow = 1;
+      }
+      setSettings(newSettings);
+    };
+
+    handleResize();
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div className="flex flex-col mt-5 space-y-8 px-5">
+      <div className="flex justify-between items-center">
+        <div>
+          <h2
+            className={`text-[32px] font-bold lg:text-[56px] ${merriweather.className}`}
+          >
+            Property Search
+          </h2>
+          <p className="text-sm text-custom-gray-800 lg:text-xl font-medium">
+            We have 30 fresh properties for you
+          </p>
+        </div>
+        <div className="hidden lg:flex">
+          <PrimaryButton
+            className="text-rich-black bg-white border border-rich-black text-base font-semibold w-full py-3"
+            label="See All Properties"
+            onClick={() => {}}
+          />
+        </div>
+      </div>
+      <div className="overflow-hidden h-[500px]">
+        <Slider {...settings}>
+          {dummyListings.slice(0, 4).map((listing) => {
+            return (
+              <div key={listing.uuid} className="pr-5">
+                <ListingItem liked={false} listing={listing} />
+              </div>
+            );
+          })}
+        </Slider>
+      </div>
+    </div>
+  );
+};
+
+export default PropertySearch;

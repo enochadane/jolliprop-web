@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import { Merriweather } from 'next/font/google';
 
@@ -39,13 +40,13 @@ const Services = () => {
           My services
         </h2>
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 lg:gap-8">
         {services.map((service) => (
           <div
             key={service.imageURL}
             className="flex justify-center items-center"
           >
-            <div className="flex flex-col items-center px-5 w-[157.5px] lg:w-[234px] h-[208px] lg:h-[227px] bg-slate-gray-800 opacity-90 rounded-2xl text-white">
+            <div className="flex flex-col items-center px-5 w-[157.5px] md:w-[234px] h-[208px] lg:h-[227px] bg-slate-gray-800 opacity-90 rounded-2xl text-white">
               <div className="flex items-end h-1/2">
                 <img src={service.imageURL} alt="filter-icon" height={64} />
               </div>
