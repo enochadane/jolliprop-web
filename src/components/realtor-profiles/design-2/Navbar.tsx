@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
 import PrimaryButton from '@/components/common/PrimaryButton';
-import MenuItem from '../design-1/MenuItem';
+import MenuItem from '../common/MenuItem';
 
 const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);

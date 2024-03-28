@@ -7,6 +7,7 @@ import Navbar from '@components/realtor-profiles/design-2/Navbar';
 import Titlebar from '@components/realtor-profiles/design-2/Titlebar';
 import About from '@components/realtor-profiles/design-2/About';
 import Services from '@components/realtor-profiles/design-2/Services';
+import Testimonials from '@components/realtor-profiles/design-2/Testimonials';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
@@ -34,8 +35,11 @@ const ProfilePageComponent = () => {
         <div className="">
           <About />
         </div>
-        <div className="mt-64 lg:mt-10">
+        <div className="mt-[300px] lg:mt-10">
           <Services />
+        </div>
+        <div>
+          <Testimonials />
         </div>
         <div
           className={`transition-all duration-300 z-50 ${

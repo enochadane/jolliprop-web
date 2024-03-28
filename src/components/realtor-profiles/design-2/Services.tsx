@@ -25,7 +25,7 @@ const Services = () => {
 
   return (
     <div
-      className="flex flex-col items-center justify-center space-y-8 lg:space-y-16 h-[673px] lg:h-[567px]"
+      className="flex flex-col items-center justify-center space-y-8 lg:space-y-16 py-6 lg:h-[567px]"
       style={{
         backgroundImage: 'url("/images/design_2_services_bg.png")',
         backgroundRepeat: 'repeat-x',
