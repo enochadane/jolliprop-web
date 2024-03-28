@@ -6,6 +6,7 @@ import PrimaryButton from '@components/common/PrimaryButton';
 import Navbar from '@components/realtor-profiles/design-2/Navbar';
 import Titlebar from '@components/realtor-profiles/design-2/Titlebar';
 import About from '@components/realtor-profiles/design-2/About';
+import Services from '@components/realtor-profiles/design-2/Services';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
@@ -31,13 +32,14 @@ const ProfilePageComponent = () => {
           <Titlebar />
         </div>
         <About />
+        <Services />
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'
           } fixed bottom-5 right-5`}
         >
           <PrimaryButton
-            className="text-white py-3.5 lg:text-xl rounded-full font-semibold"
+            className="text-white bg-golden-tangerine py-3.5 lg:text-xl rounded-full font-semibold"
             label="Message me"
             imageSrc="/images/icons/message.png"
             onClick={() => {}}

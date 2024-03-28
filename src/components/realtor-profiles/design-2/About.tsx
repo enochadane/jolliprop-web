@@ -1,12 +1,17 @@
 import React from 'react';
 import Image from 'next/image';
+import { Merriweather } from 'next/font/google';
+
+const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const About = () => {
   return (
     <div className="flex p-10">
       <div className="flex items-center relative lg:w-1/2">
         <div className="absolute left-20 -right-20 z-10 bg-white p-5">
-          <h2 className="lg:text-[56px] font-bold">About</h2>
+          <h2 className={`lg:text-[56px] font-bold ${merriweather.className}`}>
+            About
+          </h2>
           <p className="flex flex-col text-xl text-graphite-gray space-y-8">
             <span>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do

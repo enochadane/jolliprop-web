@@ -1,7 +1,10 @@
 import React from 'react';
 import Image from 'next/image';
+import { Merriweather } from 'next/font/google';
 
 import PrimaryButton from '@/components/common/PrimaryButton';
+
+const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const Titlebar = () => {
   return (
@@ -17,7 +20,7 @@ const Titlebar = () => {
         </div>
       </div>
       <div className="flex flex-col justify-center space-y-5 w-1/2">
-        <div>
+        <div className={merriweather.className}>
           <h2 className="text-[56px] font-bold">Ashley Reid</h2>
           <p className="text-[28px]">Real Estate Agent, Toppin Team</p>
         </div>
