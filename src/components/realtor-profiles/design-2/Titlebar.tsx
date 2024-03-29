@@ -31,7 +31,7 @@ const Titlebar = () => {
         <PrimaryButton
           label="Contact now"
           onClick={() => {}}
-          className="text-white py-3 text-base lg:text-lg font-semibold lg:w-full"
+          className="text-white py-3 text-base lg:text-lg font-semibold"
         />
       </div>
     </div>
