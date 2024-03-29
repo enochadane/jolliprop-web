@@ -12,6 +12,7 @@ import PropertySearch from '@components/realtor-profiles/design-2/PropertySearch
 import CitiesServe from '@components/realtor-profiles/design-2/CitiesServe';
 import HomeValuation from '@components/realtor-profiles/design-2/HomeValuation';
 import NewsLetterSubscription from '@components/realtor-profiles/design-2/NewsLetterSubscription';
+import Footer from '@components/realtor-profiles/design-2/Footer';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
@@ -30,8 +31,8 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="flex justify-center w-full z-30 bg-white">
-      <div className="max-w-[1440px] overflow-hidden w-full">
+    <div className="flex justify-center overflow-y-auto w-full fixed inset-0 z-30 bg-white">
+      <div className="max-w-[1440px] w-full">
         <div className="bg-peach-sorbet w-full">
           <Navbar />
           <Titlebar />
@@ -52,6 +53,7 @@ const ProfilePageComponent = () => {
         <CitiesServe />
         <HomeValuation />
         <NewsLetterSubscription />
+        <Footer />
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'

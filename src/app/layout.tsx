@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import './globals.css';
 import { Inter } from 'next/font/google';
+import { usePathname } from 'next/navigation';
 
 import Header from '@/components/common/header/Header';
 import Footer from '@/components/common/footer/Footer';
@@ -20,9 +23,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const isRealtorsProPage = pathname.includes('/realtors/pro');
+
   return (
     <html lang="en">
-      <body className={`pb-10 ${inter.className}`}>
+      <body
+        className={`pb-10 ${isRealtorsProPage ? 'overflow-hidden' : ''}  ${
+          inter.className
+        }`}
+      >
         <ListingsContextWrapper>
           <AuthContextWrapper>
             <FiltersContextWrapper>
