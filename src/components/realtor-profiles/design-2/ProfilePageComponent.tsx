@@ -10,6 +10,7 @@ import Services from '@components/realtor-profiles/design-2/Services';
 import Testimonials from '@components/realtor-profiles/design-2/Testimonials';
 import PropertySearch from '@components/realtor-profiles/design-2/PropertySearch';
 import CitiesServe from '@components/realtor-profiles/design-2/CitiesServe';
+import HomeValuation from '@components/realtor-profiles/design-2/HomeValuation';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
@@ -48,6 +49,7 @@ const ProfilePageComponent = () => {
         </div>
         <PropertySearch />
         <CitiesServe />
+        <HomeValuation />
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'
