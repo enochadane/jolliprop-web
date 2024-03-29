@@ -9,25 +9,6 @@ import 'slick-carousel/slick/slick-theme.css';
 
 const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
-const cities = [
-  {
-    imageURL: '/images/cities/toronto.png',
-    name: 'Toronto',
-  },
-  {
-    imageURL: '/images/cities/montreal.png',
-    name: 'Montreal',
-  },
-  {
-    imageURL: '/images/cities/vancouver.png',
-    name: 'Vancouver',
-  },
-  {
-    imageURL: '/images/cities/ottawa.png',
-    name: 'Ottawa',
-  },
-];
-
 const CitiesServe = () => {
   const [settings, setSettings] = useState({
     centerMode: true,
@@ -40,6 +21,25 @@ const CitiesServe = () => {
     rows: 1,
     dots: true,
   });
+
+  const cities = [
+    {
+      imageURL: '/images/cities/toronto.png',
+      name: 'Toronto',
+    },
+    {
+      imageURL: '/images/cities/montreal.png',
+      name: 'Montreal',
+    },
+    {
+      imageURL: '/images/cities/vancouver.png',
+      name: 'Vancouver',
+    },
+    {
+      imageURL: '/images/cities/ottawa.png',
+      name: 'Ottawa',
+    },
+  ];
 
   useEffect(() => {
     const handleResize = () => {

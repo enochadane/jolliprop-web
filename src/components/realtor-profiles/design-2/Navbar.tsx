@@ -18,7 +18,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="flex justify-between items-center w-full px-8 py-5 relative">
+    <div className="flex justify-between items-center w-full px-5 py-5 relative">
       <button
         className="pr-5 lg:hidden"
         onClick={() => {

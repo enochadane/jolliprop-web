@@ -20,7 +20,7 @@ const Titlebar = () => {
         </div>
       </div>
       <div className="flex flex-col justify-center space-y-5 lg:w-1/2">
-        <div className={merriweather.className}>
+        <div className={`space-y-3 ${merriweather.className}`}>
           <h2 className="text-4xl lg:text-[56px] font-bold">Ashley Reid</h2>
           <p className="text-[28px]">Real Estate Agent, Toppin Team</p>
         </div>
