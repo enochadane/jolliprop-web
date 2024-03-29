@@ -1,8 +1,9 @@
 'use client';
 
-import { useAuthContext } from '@/context/AuthContext';
-import Image from 'next/image';
 import React, { Dispatch, SetStateAction, useEffect } from 'react';
+import Image from 'next/image';
+
+import { useAuthContext } from '@/context/AuthContext';
 
 type FootbarProps = {
   onSortButtonClick: () => void;
@@ -33,6 +34,7 @@ const Footbar = ({
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

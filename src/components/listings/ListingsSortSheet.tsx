@@ -7,6 +7,7 @@ type Option = {
 
 type MobileSortSheetProps = {
   options: Option[];
+  // eslint-disable-next-line no-unused-vars
   handleOptionClick: (option: Option) => void;
   isFootbarHidden: boolean;
 };

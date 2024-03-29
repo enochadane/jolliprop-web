@@ -1,9 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
-
-import { MdKeyboardArrowDown } from 'react-icons/md';
 import { useRouter } from 'next/navigation';
 
 import PrimaryButton from '@components/common/PrimaryButton';

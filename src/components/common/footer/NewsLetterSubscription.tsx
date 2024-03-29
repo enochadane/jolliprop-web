@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { FiMail } from 'react-icons/fi';
 
 import PrimaryButton from '../PrimaryButton';
 
@@ -14,11 +13,16 @@ const NewsLetterSubscription = () => {
         <h2 className="text-3xl font-medium">Get email for new sell house</h2>
       </div>
       <div className="flex flex-col lg:flex-row justify-end items-end lg:items-center space-y-3 lg:space-y-0 z-10 w-full lg:w-1/2">
-        <div className="flex justify-start lg:pl-20 lg:pr-5 relative items-center w-full lg:w-3/4">
-          <FiMail className="text-2xl absolute left-4 lg:left-24 text-gray-600" />
+        <div className="flex justify-start lg:mr-5 relative items-center space-x-2 border bg-white pl-5 py-3 focus:outline-none font-medium rounded-full w-full lg:w-3/4">
+          <img
+            src="/images/listing/email.png"
+            alt="email icon"
+            height={20}
+            className=""
+          />
           <input
             type="email"
-            className="py-3 pl-14 pr-4 font-medium rounded-full w-full focus:outline-none"
+            className="bg-transparent focus:outline-none w-full"
             placeholder="Your email address"
           />
         </div>

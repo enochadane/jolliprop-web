@@ -56,6 +56,24 @@ const Testimonials = () => {
     beforeChange: (current: any, next: any) => setActiveIndex(next),
   };
 
+  const testimonials = [
+    {
+      name: 'Ani Smith',
+      content:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mauris sit amet placerat justo, sit amet finibus risus. Cras aliquam nisl metus, vitae molestie est bibendum sit amet. Pellentesque porttitor.',
+    },
+    {
+      name: 'William',
+      content:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mauris sit amet placerat justo, sit amet finibus risus. Cras aliquam nisl metus, vitae molestie est bibendum sit amet. Pellentesque porttitor.',
+    },
+    {
+      name: 'Peter',
+      content:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mauris sit amet placerat justo, sit amet finibus risus. Cras aliquam nisl metus, vitae molestie est bibendum sit amet. Pellentesque porttitor.',
+    },
+  ];
+
   return (
     <div className="flex flex-col lg:flex-row-reverse relative bg-secondary mt-20 text-white overflow-hidden">
       <div className="w-full lg:w-1/2 lg:p-5 z-10">
@@ -74,90 +92,30 @@ const Testimonials = () => {
       </div>
       <div className="py-8 px-5 lg:px-10 lg:w-1/2">
         <Slider className="py-10 lg:py-20 z-20" {...settings}>
-          <div className="px-5 space-y-10">
-            <div className="flex justify-between">
-              <div className="lg:space-y-10">
-                <h2 className="hidden lg:flex text-5xl font-semibold">
-                  Testimonials
-                </h2>
-                <p className="text-lg lg:text-xl">- Ani Smith</p>
+          {testimonials.map((testimony) => (
+            <div key={testimony.name} className="px-5 space-y-10">
+              <div className="flex justify-between">
+                <div className="lg:space-y-10">
+                  <h2 className="hidden lg:flex text-5xl font-semibold">
+                    Testimonials
+                  </h2>
+                  <p className="text-lg lg:text-xl">- {testimony.name}</p>
+                </div>
+                <div className="relative w-[41px] lg:w-[89px]">
+                  <Image
+                    src="/images/icons/quote.png"
+                    alt="Listing Image"
+                    width={57}
+                    height={41}
+                    className="absolute h-auto w-full"
+                  />
+                </div>
               </div>
-              <div className="relative w-[41px] lg:w-[89px]">
-                <Image
-                  src="/images/icons/quote.png"
-                  alt="Listing Image"
-                  width={57}
-                  height={41}
-                  className="absolute h-auto w-full"
-                />
-              </div>
-            </div>
-            <div className="">
-              <p className="text-lg lg:text-[22px]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Mauris sit amet placerat justo, sit amet finibus risus. Cras
-                aliquam nisl metus, vitae molestie est bibendum sit amet.
-                Pellentesque porttitor.
-              </p>
-            </div>
-          </div>
-          <div className="px-5 space-y-10">
-            <div className="flex justify-between">
-              <div className="lg:space-y-10">
-                <h2 className="hidden lg:flex text-5xl font-semibold">
-                  Testimonials
-                </h2>
-                <p className="text-lg lg:text-xl">- Darren Jarret</p>
-              </div>
-              <div className="relative w-[41px] lg:w-[89px]">
-                <Image
-                  src="/images/icons/quote.png"
-                  alt="Listing Image"
-                  width={57}
-                  height={41}
-                  className="absolute h-auto w-full"
-                />
+              <div className="">
+                <p className="text-lg lg:text-[22px]">{testimony.content}</p>
               </div>
             </div>
-            <div className="">
-              <p className="text-lg lg:text-[22px]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Mauris sit amet placerat justo, sit amet finibus risus. Cras
-                aliquam nisl metus, vitae molestie est bibendum sit amet.
-                Pellentesque porttitor.
-              </p>
-            </div>
-          </div>
-          <div className="px-5 space-y-10">
-            <div className="flex justify-between">
-              <div className="lg:space-y-10">
-                <h2 className="hidden lg:flex text-5xl font-semibold">
-                  Testimonials
-                </h2>
-                <p className="text-lg lg:text-xl">- Ryan Closs</p>
-              </div>
-              <div className="relative w-[41px] lg:w-[89px]">
-                <Image
-                  src="/images/icons/quote.png"
-                  alt="Listing Image"
-                  width={57}
-                  height={41}
-                  className="absolute h-auto w-full"
-                />
-              </div>
-            </div>
-            <div className="">
-              <p className="text-lg lg:text-[22px]">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Mauris sit amet placerat justo, sit amet finibus risus. Cras
-                aliquam nisl metus, vitae molestie est bibendum sit amet.
-                Pellentesque porttitor.
-              </p>
-            </div>
-          </div>
+          ))}
         </Slider>
       </div>
 

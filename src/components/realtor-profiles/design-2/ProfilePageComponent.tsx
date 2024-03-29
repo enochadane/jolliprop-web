@@ -1,0 +1,84 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+
+import PrimaryButton from '@components/common/PrimaryButton';
+import Navbar from '@components/realtor-profiles/design-2/Navbar';
+import Titlebar from '@components/realtor-profiles/design-2/Titlebar';
+import About from '@components/realtor-profiles/design-2/About';
+import Services from '@components/realtor-profiles/design-2/Services';
+import Testimonials from '@components/realtor-profiles/design-2/Testimonials';
+import PropertySearch from '@components/realtor-profiles/design-2/PropertySearch';
+import CitiesServe from '@components/realtor-profiles/design-2/CitiesServe';
+import HomeValuation from '@components/realtor-profiles/design-2/HomeValuation';
+import NewsLetterSubscription from '@components/realtor-profiles/design-2/NewsLetterSubscription';
+import Footer from '@components/realtor-profiles/design-2/Footer';
+
+const ProfilePageComponent = () => {
+  const [isScrollingUp, setIsScrollingUp] = useState(false);
+
+  const aboutRef = useRef(null);
+  const servicesRef = useRef(null);
+  const testimonialsRef = useRef(null);
+
+  const scrollToRef = {
+    about: aboutRef,
+    services: servicesRef,
+    testimonials: testimonialsRef,
+  };
+
+  useEffect(() => {
+    let prevScrollPos = window.pageYOffset;
+
+    const handleScroll = () => {
+      const currentScrollPos = window.pageYOffset;
+      setIsScrollingUp(prevScrollPos > currentScrollPos);
+      prevScrollPos = currentScrollPos;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="flex justify-center overflow-y-auto w-full fixed inset-0 z-30 bg-white">
+      <div className="max-w-[1440px] w-full">
+        <div className="bg-peach-sorbet w-full">
+          <Navbar scrollToRef={scrollToRef} />
+          <Titlebar />
+        </div>
+        <div ref={aboutRef} className="">
+          <About />
+        </div>
+        <div ref={servicesRef} className="mt-[300px] lg:mt-10">
+          <Services />
+        </div>
+        <div ref={testimonialsRef}>
+          <Testimonials />
+        </div>
+        <div className="px-5 lg:px-10 mt-14">
+          <hr />
+        </div>
+        <PropertySearch />
+        <CitiesServe />
+        <HomeValuation />
+        <NewsLetterSubscription />
+        <Footer />
+        <div
+          className={`transition-all duration-300 z-50 ${
+            isScrollingUp ? 'translate-y-0' : 'translate-y-20'
+          } fixed bottom-5 right-5`}
+        >
+          <PrimaryButton
+            className="text-white bg-golden-tangerine py-3.5 lg:text-xl rounded-full font-semibold"
+            label="Message me"
+            imageSrc="/images/icons/message.png"
+            onClick={() => {}}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ProfilePageComponent;

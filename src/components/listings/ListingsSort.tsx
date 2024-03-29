@@ -13,6 +13,7 @@ type ListingsSortProps = {
   openDropdown: boolean;
   setOpenDropdown: Dispatch<SetStateAction<boolean>>;
   selectedOption: string;
+  // eslint-disable-next-line no-unused-vars
   handleOptionClick: (option: Option) => void;
 };
 
@@ -39,6 +40,7 @@ const ListingsSort = ({
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
