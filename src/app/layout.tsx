@@ -13,10 +13,10 @@ import { FiltersContextWrapper } from '@/context/FiltersContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
-export const metadata = {
-  title: 'Jolliprop',
-  description: 'Sale and Rental Listings in Canada',
-};
+// export const metadata = {
+//   title: 'Jolliprop',
+//   description: 'Sale and Rental Listings in Canada',
+// };
 
 export default function RootLayout({
   children,
