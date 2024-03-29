@@ -6,9 +6,10 @@ import Image from 'next/image';
 type MenuItemProps = {
   onClose: () => void;
   name?: string;
+  scrollToRef: any;
 };
 
-const MenuItem = ({ onClose, name }: MenuItemProps) => {
+const MenuItem = ({ onClose, name, scrollToRef }: MenuItemProps) => {
   useEffect(() => {
     // Disable scrolling when the MenuItem component mounts
     document.body.style.overflow = 'hidden';
@@ -18,6 +19,11 @@ const MenuItem = ({ onClose, name }: MenuItemProps) => {
     };
   }, []);
 
+  const handleButtonClick = (ref: any) => {
+    ref.current.scrollIntoView({ behavior: 'smooth' });
+    onClose();
+  };
+
   return (
     <div className="fixed flex-col justify-between p-5 bg-white border-t mt-14 z-50 right-0 left-0 bottom-0 top-7">
       <div className="relative">
@@ -25,10 +31,18 @@ const MenuItem = ({ onClose, name }: MenuItemProps) => {
           <p className="text-xl font-semibold" style={{ lineHeight: '24.5px' }}>
             {name}
           </p>
-          <button>About Me</button>
-          <button>My Services</button>
-          <button>Testimonials</button>
-          <button>Video Testimonials</button>
+          <button onClick={() => handleButtonClick(scrollToRef.about)}>
+            About Me
+          </button>
+          <button onClick={() => handleButtonClick(scrollToRef.services)}>
+            My Services
+          </button>
+          <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+            Testimonials
+          </button>
+          <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+            Video Testimonials
+          </button>
         </div>
         <div className="absolute top-0 right-0">
           <button

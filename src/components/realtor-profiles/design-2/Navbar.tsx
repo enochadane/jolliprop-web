@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
 import PrimaryButton from '@/components/common/PrimaryButton';
-import MenuItem from '../common/MenuItem';
+import MenuItem from '@components/realtor-profiles/common/MenuItem';
 
-const Navbar = () => {
+const Navbar = ({ scrollToRef }: { scrollToRef: any }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [openMenuItem, setOpenMenuItem] = useState(false);
 
@@ -15,6 +15,10 @@ const Navbar = () => {
 
   const toggleSearch = () => {
     setIsSearchOpen(!isSearchOpen);
+  };
+
+  const handleButtonClick = (ref: any) => {
+    ref.current.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -27,7 +31,9 @@ const Navbar = () => {
       >
         <img src="/images/icons/menu-burger.png" alt="filter-icon" />
       </button>
-      {openMenuItem && <MenuItem onClose={closeMenuItem} />}
+      {openMenuItem && (
+        <MenuItem onClose={closeMenuItem} scrollToRef={scrollToRef} />
+      )}
 
       <div className="">
         <h2 className="text-xl lg:text-3xl font-semibold lg:font-extrabold">
@@ -36,10 +42,18 @@ const Navbar = () => {
       </div>
 
       <div className="hidden lg:flex space-x-8">
-        <button>About Me</button>
-        <button>My Services</button>
-        <button>Testimonials</button>
-        <button>Video Testimonials</button>
+        <button onClick={() => handleButtonClick(scrollToRef.about)}>
+          About Me
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.services)}>
+          My Services
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+          Testimonials
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+          Video Testimonials
+        </button>
       </div>
 
       <div className="flex items-center space-x-8">

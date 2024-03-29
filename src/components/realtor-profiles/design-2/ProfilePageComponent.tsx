@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import PrimaryButton from '@components/common/PrimaryButton';
 import Navbar from '@components/realtor-profiles/design-2/Navbar';
@@ -16,6 +16,16 @@ import Footer from '@components/realtor-profiles/design-2/Footer';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
+
+  const aboutRef = useRef(null);
+  const servicesRef = useRef(null);
+  const testimonialsRef = useRef(null);
+
+  const scrollToRef = {
+    about: aboutRef,
+    services: servicesRef,
+    testimonials: testimonialsRef,
+  };
 
   useEffect(() => {
     let prevScrollPos = window.pageYOffset;
@@ -34,16 +44,16 @@ const ProfilePageComponent = () => {
     <div className="flex justify-center overflow-y-auto w-full fixed inset-0 z-30 bg-white">
       <div className="max-w-[1440px] w-full">
         <div className="bg-peach-sorbet w-full">
-          <Navbar />
+          <Navbar scrollToRef={scrollToRef} />
           <Titlebar />
         </div>
-        <div className="">
+        <div ref={aboutRef} className="">
           <About />
         </div>
-        <div className="mt-[300px] lg:mt-10">
+        <div ref={servicesRef} className="mt-[300px] lg:mt-10">
           <Services />
         </div>
-        <div>
+        <div ref={testimonialsRef}>
           <Testimonials />
         </div>
         <div className="px-5 lg:px-10 mt-14">

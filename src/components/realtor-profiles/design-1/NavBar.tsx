@@ -4,11 +4,15 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import MenuItem from '@/components/realtor-profiles/common/MenuItem';
 
-const NavBar = () => {
+const NavBar = ({ scrollToRef }: { scrollToRef: any }) => {
   const [openMenuItem, setOpenMenuItem] = useState(false);
 
   const closeMenuItem = () => {
     setOpenMenuItem(false);
+  };
+
+  const handleButtonClick = (ref: any) => {
+    ref.current.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -20,10 +24,18 @@ const NavBar = () => {
         Leonardo L.
       </p>
       <div className="hidden lg:flex w-2/3 space-x-8 text-midnight">
-        <button>About Me</button>
-        <button>My Services</button>
-        <button>Testimonials</button>
-        <button>Video Testimonials</button>
+        <button onClick={() => handleButtonClick(scrollToRef.about)}>
+          About Me
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.services)}>
+          My Services
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+          Testimonials
+        </button>
+        <button onClick={() => handleButtonClick(scrollToRef.testimonials)}>
+          Video Testimonials
+        </button>
       </div>
       <button
         className="pr-5 lg:hidden"
@@ -39,7 +51,13 @@ const NavBar = () => {
           className="w-full h-auto"
         />
       </button>
-      {openMenuItem && <MenuItem onClose={closeMenuItem} name="Leonardo L." />}
+      {openMenuItem && (
+        <MenuItem
+          onClose={closeMenuItem}
+          name="Leonardo L."
+          scrollToRef={scrollToRef}
+        />
+      )}
     </div>
   );
 };
