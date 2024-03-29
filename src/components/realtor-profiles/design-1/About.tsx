@@ -8,7 +8,7 @@ const About = () => {
         <h2 className="text-2xl lg:text-4xl font-bold">About me</h2>
         <p
           className="flex flex-col space-y-4 py-4 text-base lg:text-lg text-custom-gray-800"
-          style={{ lineHeight: '19.36px' }}
+          style={{ lineHeight: '19.35px' }}
         >
           <span>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
