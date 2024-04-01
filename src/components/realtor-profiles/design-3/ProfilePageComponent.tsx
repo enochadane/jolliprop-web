@@ -7,7 +7,7 @@ import PrimaryButton from '@components/common/PrimaryButton';
 import Navbar from '@components/realtor-profiles/design-3/Navbar';
 import Titlebar from '@components/realtor-profiles/design-3/Titlebar';
 import About from '@components/realtor-profiles/design-3/About';
-// import Services from '@components/realtor-profiles/design-3/Services';
+import Services from '@components/realtor-profiles/design-3/Services';
 // import Testimonials from '@components/realtor-profiles/design-3/Testimonials';
 // import PropertySearch from '@components/realtor-profiles/design-3/PropertySearch';
 // import CitiesServe from '@components/realtor-profiles/design-3/CitiesServe';
@@ -60,13 +60,13 @@ const ProfilePageComponent = () => {
         <div ref={aboutRef} className="">
           <About />
         </div>
-        <div className="px-5 lg:px-10 mb-10">
+        <div className="px-5 lg:px-10">
           <hr />
         </div>
-        {/* 
-        <div ref={servicesRef} className="mt-[300px] lg:mt-10">
+        <div ref={servicesRef} className="mt-10 px-5">
           <Services />
         </div>
+        {/* 
         <div ref={testimonialsRef}>
           <Testimonials />
         </div>
