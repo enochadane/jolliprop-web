@@ -41,7 +41,7 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="flex justify-center overflow-y-auto w-full fixed inset-0 z-30 bg-white">
+    <div className="flex justify-center overflow-y-auto w-full z-30 bg-white">
       <div className="max-w-[1440px] w-full">
         <div className="bg-peach-sorbet w-full">
           <Navbar scrollToRef={scrollToRef} />

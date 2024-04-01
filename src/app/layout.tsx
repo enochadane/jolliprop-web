@@ -28,11 +28,7 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body
-        className={`pb-10 ${isRealtorsProPage ? 'overflow-hidden' : ''}  ${
-          inter.className
-        }`}
-      >
+      <body className={`${inter.className}`}>
         <ListingsContextWrapper>
           <AuthContextWrapper>
             <FiltersContextWrapper>
@@ -40,7 +36,7 @@ export default function RootLayout({
             </FiltersContextWrapper>
             {children}
           </AuthContextWrapper>
-          <Footer />
+          {!isRealtorsProPage && <Footer />}
         </ListingsContextWrapper>
       </body>
     </html>
