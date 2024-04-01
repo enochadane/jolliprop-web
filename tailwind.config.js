@@ -30,6 +30,7 @@ module.exports = {
         'primary-red': '#FF4B4B',
         'peach-sorbet': '#FFE0B1',
         'golden-tangerine': '#EB9B23',
+        'custom-blue': '#2A6E8B',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
