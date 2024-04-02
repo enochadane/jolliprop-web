@@ -1,13 +1,25 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
+import { Merriweather } from 'next/font/google';
 
-const Footer = () => {
+const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
+
+type FooterProps = {
+  design: number;
+  name: string;
+};
+
+const Footer = ({ design, name }: FooterProps) => {
   return (
-    <div>
-      <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-20 space-y-8 lg:space-y-0 py-10 px-5 lg:px-16">
+    <div className="w-full flex flex-col items-center">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-20 space-y-8 lg:space-y-0 py-10 px-5 lg:px-16 max-w-[1440px]">
         <div>
-          <h2 className="text-xl lg:text-[28px] font-bold lg:font-semibold">
-            Ashley Reid
+          <h2
+            className={`text-xl lg:text-[28px] font-bold lg:font-semibold ${
+              design === 3 ? merriweather.className : ''
+            }`}
+          >
+            {name}
           </h2>
           <p className="text-sm text-rich-black">
             The best way to find your new house
@@ -62,9 +74,9 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="flex justify-center py-3 bg-frost-white">
+      <div className="flex justify-center w-full py-3 bg-frost-white">
         <p className="text-dim-gray">
-          <span>&copy;</span> {new Date().getFullYear()} Ashley Reid. All Rights
+          <span>&copy;</span> {new Date().getFullYear()} {name}. All Rights
           Reserved.
         </p>
       </div>

@@ -39,7 +39,7 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="mt-[89px] max-w-[1440px] overflow-hidden relative">
+    <div className="mt-[89px] max-w-[1440px] overflow-x-hidden overflow-y-auto relative">
       <NavBar scrollToRef={scrollToRef} />
       <TitleBar />
       <div ref={aboutRef}>
