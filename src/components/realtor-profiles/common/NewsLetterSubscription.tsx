@@ -8,9 +8,17 @@ import PrimaryButton from '@/components/common/PrimaryButton';
 
 const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
-const NewsLetterSubscription = () => {
+type NewsLetterSubscriptionProps = {
+  design: number;
+};
+
+const NewsLetterSubscription = ({ design }: NewsLetterSubscriptionProps) => {
   return (
-    <div className="flex flex-col lg:flex-row space-y-10 lg:space-y-0 justify-between bg-black py-10 lg:py-16 px-5 relative overflow-x-hidden">
+    <div
+      className={`flex flex-col lg:flex-row space-y-10 lg:space-y-0 justify-between py-10 lg:py-16 px-5 relative overflow-x-hidden ${
+        design === 2 ? 'bg-black' : 'bg-custom-blue'
+      }`}
+    >
       <div className="">
         <p className="text-white">Subscribe our newsletter</p>
         <h2
@@ -36,7 +44,9 @@ const NewsLetterSubscription = () => {
         <div className="">
           <PrimaryButton
             label="Submit"
-            className="py-3 text-white border border-white font-semibold"
+            className={`py-3 text-white border border-white font-semibold ${
+              design === 2 ? 'bg-black' : 'bg-custom-blue'
+            }`}
             onClick={() => {}}
           />
         </div>

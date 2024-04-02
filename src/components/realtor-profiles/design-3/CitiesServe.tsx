@@ -119,7 +119,7 @@ const CitiesServe = () => {
           </div>
         </button>
       </div>
-      <div className="flex justify-between overflow-hidden h-[500px]">
+      <div className="flex justify-between overflow-hidden h-[500px] lg:h-[400px]">
         <Slider
           ref={sliderRef}
           className="h-[480px] lg:h-[480px] w-full"

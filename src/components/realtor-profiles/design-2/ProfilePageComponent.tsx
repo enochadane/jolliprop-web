@@ -62,7 +62,7 @@ const ProfilePageComponent = () => {
         <PropertySearch />
         <CitiesServe />
         <HomeValuation />
-        <NewsLetterSubscription />
+        <NewsLetterSubscription design={2} />
         <Footer />
         <div
           className={`transition-all duration-300 z-50 ${
