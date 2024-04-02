@@ -11,8 +11,8 @@ import Testimonials from '@components/realtor-profiles/design-2/Testimonials';
 import PropertySearch from '@components/realtor-profiles/design-2/PropertySearch';
 import CitiesServe from '@components/realtor-profiles/design-2/CitiesServe';
 import HomeValuation from '@components/realtor-profiles/design-2/HomeValuation';
-import NewsLetterSubscription from '@components/realtor-profiles/design-2/NewsLetterSubscription';
-import Footer from '@components/realtor-profiles/design-2/Footer';
+import NewsLetterSubscription from '@/components/realtor-profiles/common/NewsLetterSubscription';
+import Footer from '@/components/realtor-profiles/common/Footer';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);

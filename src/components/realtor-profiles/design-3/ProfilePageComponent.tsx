@@ -11,7 +11,7 @@ import Services from '@components/realtor-profiles/design-3/Services';
 import Testimonials from '@components/realtor-profiles/design-3/Testimonials';
 import PropertySearch from '@components/realtor-profiles/design-3/PropertySearch';
 import CitiesServe from '@components/realtor-profiles/design-3/CitiesServe';
-// import HomeValuation from '@components/realtor-profiles/design-3/HomeValuation';
+import HomeValuation from '@components/realtor-profiles/design-3/HomeValuation';
 // import NewsLetterSubscription from '@components/realtor-profiles/design-3/NewsLetterSubscription';
 // import Footer from '@components/realtor-profiles/design-2/Footer';
 
@@ -71,8 +71,8 @@ const ProfilePageComponent = () => {
         </div>
         <PropertySearch />
         <CitiesServe />
-        {/* 
         <HomeValuation />
+        {/* 
         <NewsLetterSubscription />
         <Footer /> */}
         <div
