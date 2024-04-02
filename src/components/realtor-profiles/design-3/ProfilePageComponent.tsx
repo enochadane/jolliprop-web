@@ -8,7 +8,7 @@ import Navbar from '@components/realtor-profiles/design-3/Navbar';
 import Titlebar from '@components/realtor-profiles/design-3/Titlebar';
 import About from '@components/realtor-profiles/design-3/About';
 import Services from '@components/realtor-profiles/design-3/Services';
-// import Testimonials from '@components/realtor-profiles/design-3/Testimonials';
+import Testimonials from '@components/realtor-profiles/design-3/Testimonials';
 // import PropertySearch from '@components/realtor-profiles/design-3/PropertySearch';
 // import CitiesServe from '@components/realtor-profiles/design-3/CitiesServe';
 // import HomeValuation from '@components/realtor-profiles/design-3/HomeValuation';
@@ -42,7 +42,7 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="flex justify-center overflow-y- w-full h-full z-30 bg-white">
+    <div className="flex justify-center pb-10 w-full h-full z-30 bg-white">
       <div className="max-w-[1440px] w-full h-full">
         <div className="relative h-[812px] lg:h-[767px]">
           <Image
@@ -66,10 +66,10 @@ const ProfilePageComponent = () => {
         <div ref={servicesRef} className="mt-10 px-5">
           <Services />
         </div>
-        {/* 
-        <div ref={testimonialsRef}>
+        <div ref={testimonialsRef} className="mt-10">
           <Testimonials />
         </div>
+        {/* 
         <div className="px-5 lg:px-10 mt-14">
           <hr />
         </div>
@@ -84,9 +84,9 @@ const ProfilePageComponent = () => {
           } fixed bottom-5 right-5`}
         >
           <PrimaryButton
-            className="text-white bg-golden-tangerine py-3.5 lg:text-xl rounded-full font-semibold"
+            className="text-midnight border border-midnight bg-white py-3.5 text-base lg:text-xl rounded-full font-semibold"
             label="Message me"
-            imageSrc="/images/icons/message.png"
+            imageSrc="/images/icons/message-black.png"
             onClick={() => {}}
           />
         </div>

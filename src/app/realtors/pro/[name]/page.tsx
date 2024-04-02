@@ -9,7 +9,7 @@ import ProfilePageComponentDesign3 from '@/components/realtor-profiles/design-3/
 const RealtorProfile = () => {
   const params = useParams();
   const { name } = params;
-  console.log(name, 'profile design name');
+
   return (
     <div className="flex justify-center">
       {name === 'ashley' ? (
