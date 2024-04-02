@@ -62,7 +62,9 @@ const ProfilePageComponent = () => {
         <PropertySearch />
         <CitiesServe />
         <HomeValuation />
-        <NewsLetterSubscription design={2} />
+        <div className=" flex justify-center bg-black">
+          <NewsLetterSubscription design={2} />
+        </div>
         <Footer design={2} name="Ashley Reid" />
         <div
           className={`transition-all duration-300 z-50 ${
