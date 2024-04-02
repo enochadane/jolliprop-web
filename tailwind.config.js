@@ -7,6 +7,7 @@ module.exports = {
         primary: '#3C85CB',
         secondary: '#3479B9',
         midnight: '#121212',
+        'dark-charcoal': '#3D3D3D',
         'frost-white': '#FAFAFA',
         'frost-blue': '#C7DEF4',
         'frost-blue-80': '#C7DEF480',
