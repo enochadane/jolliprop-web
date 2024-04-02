@@ -6,9 +6,9 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { Merriweather } from 'next/font/google';
 
-import ListingItem from '@components/listings/ListingItem';
 import { dummyListings } from '@/utils/placeholder-data';
 import PrimaryButton from '@components/common/PrimaryButton';
+import ListingItemCard from '@components/realtor-profiles/common/ListingItemCard';
 
 const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
@@ -73,7 +73,7 @@ const PropertySearch = () => {
           {dummyListings.slice(0, 4).map((listing) => {
             return (
               <div key={listing.uuid} className="pr-5">
-                <ListingItem liked={false} listing={listing} />
+                <ListingItemCard listing={listing} />
               </div>
             );
           })}

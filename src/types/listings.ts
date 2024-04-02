@@ -57,7 +57,7 @@ export interface IListingsListProps {
 
 export interface IListingItemProps {
   listing: IListing;
-  liked: boolean;
+  liked?: boolean;
 }
 
 export interface IPaginationData {

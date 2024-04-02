@@ -9,7 +9,7 @@ import Titlebar from '@components/realtor-profiles/design-3/Titlebar';
 import About from '@components/realtor-profiles/design-3/About';
 import Services from '@components/realtor-profiles/design-3/Services';
 import Testimonials from '@components/realtor-profiles/design-3/Testimonials';
-// import PropertySearch from '@components/realtor-profiles/design-3/PropertySearch';
+import PropertySearch from '@components/realtor-profiles/design-3/PropertySearch';
 // import CitiesServe from '@components/realtor-profiles/design-3/CitiesServe';
 // import HomeValuation from '@components/realtor-profiles/design-3/HomeValuation';
 // import NewsLetterSubscription from '@components/realtor-profiles/design-3/NewsLetterSubscription';
@@ -69,11 +69,8 @@ const ProfilePageComponent = () => {
         <div ref={testimonialsRef} className="mt-10">
           <Testimonials />
         </div>
-        {/* 
-        <div className="px-5 lg:px-10 mt-14">
-          <hr />
-        </div>
         <PropertySearch />
+        {/* 
         <CitiesServe />
         <HomeValuation />
         <NewsLetterSubscription />
