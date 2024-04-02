@@ -78,7 +78,7 @@ const CitiesServe = () => {
   }, []);
 
   return (
-    <div className="mt-10 space-y-8 lg:space-y-16 px-5 pt-10">
+    <div className="mt-10 space-y-8 lg:space-y-16 px-5 pt-10 max-w-[1440px]">
       <div className="flex justify-center items-center space-x-8">
         <button
           className={`hidden lg:flex relative w-10 h-10 object-center rounded-full  ${

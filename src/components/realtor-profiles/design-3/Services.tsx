@@ -25,7 +25,7 @@ const Services = () => {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-center space-y-10">
+    <div className="flex flex-col items-center justify-center space-y-10 max-w-[1440px]">
       <div className="">
         <h2
           className={`text-[28px] lg:text-[40px] font-bold ${merriweather.className}`}

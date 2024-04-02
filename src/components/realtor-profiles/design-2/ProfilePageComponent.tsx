@@ -63,7 +63,7 @@ const ProfilePageComponent = () => {
         <CitiesServe />
         <HomeValuation />
         <NewsLetterSubscription design={2} />
-        <Footer />
+        <Footer design={2} name="Ashley Reid" />
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'

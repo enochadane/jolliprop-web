@@ -8,7 +8,7 @@ const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const HomeValuation = () => {
   return (
-    <div className="flex flex-col lg:flex-row lg:justify-between bg-light-frost mx-5 rounded-lg lg:rounded-3xl mb-10">
+    <div className="flex flex-col lg:flex-row lg:justify-between bg-light-frost mx-5 rounded-lg lg:rounded-3xl mb-10 max-w-[1440px]">
       <div className="lg:hidden relative h-[199px]">
         <Image
           src="/images/home_valuation_design_3_sm.png"

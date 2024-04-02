@@ -47,7 +47,7 @@ const PropertySearch = () => {
   }, []);
 
   return (
-    <div className="flex flex-col mt-10 space-y-8 py-10 px-5 lg:px-10 bg-custom-blue">
+    <div className="flex flex-col space-y-8 py-10 px-5 lg:px-10 max-w-[1440px]">
       <div className="flex justify-center items-center">
         <div className="flex flex-col items-center text-white">
           <h2

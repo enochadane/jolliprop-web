@@ -7,7 +7,7 @@ const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const Titlebar = () => {
   return (
-    <div className="flex justify-center h-[85%] px-10 pt-5 text-white">
+    <div className="flex justify-center h-[85%] px-10 pt-5 text-white max-w-[1440px]">
       <div className="flex flex-col justify-center items-center space-y-16">
         <div className="flex flex-col justify-center items-center space-y-5 lg:w-3/4">
           <div

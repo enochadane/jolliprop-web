@@ -103,7 +103,7 @@ const Testimonials = () => {
   }, []);
 
   return (
-    <div className="flex flex-col lg:flex-row-reverse lg:mt-16">
+    <div className="flex flex-col lg:flex-row-reverse lg:mt-16 max-w-[1440px]">
       <div className="relative lg:mt-16 h-[331px] md:h-[504px] w-full lg:w-1/2">
         <Image
           src="/images/place-holders/testimonials_design_3.png"
