@@ -39,20 +39,26 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="mt-[89px] max-w-[1440px] overflow-x-hidden overflow-y-auto relative">
-      <NavBar scrollToRef={scrollToRef} />
-      <TitleBar />
+    <div className="mt-[89px] overflow-x-hidden overflow-y-auto relative">
+      <div className="flex flex-col items-center">
+        <NavBar scrollToRef={scrollToRef} />
+        <TitleBar />
+      </div>
       <div ref={aboutRef}>
         <About />
       </div>
-      <div ref={servicesRef}>
+      <div ref={servicesRef} className="flex justify-center mt-16">
         <Services />
       </div>
-      <div ref={testimonialsRef}>
+      <div ref={testimonialsRef} className="mt-16">
         <Testimonials />
       </div>
-      <PropertySearch />
-      <CitiesServe />
+      <div className="flex flex-col lg:items-center">
+        <PropertySearch />
+      </div>
+      <div className="flex flex-col lg:items-center">
+        <CitiesServe />
+      </div>
       <HomeValuation />
       <div
         className={`transition-all duration-300 z-50 ${

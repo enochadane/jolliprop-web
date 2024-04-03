@@ -42,25 +42,29 @@ const ProfilePageComponent = () => {
 
   return (
     <div className="flex justify-center overflow-y-auto w-full z-30 bg-white">
-      <div className="max-w-[1440px] w-full">
-        <div className="bg-peach-sorbet w-full">
+      <div className="w-full h-full">
+        <div className="flex flex-col items-center bg-peach-sorbet w-full">
           <Navbar scrollToRef={scrollToRef} />
           <Titlebar />
         </div>
-        <div ref={aboutRef} className="">
+        <div ref={aboutRef} className="flex justify-center">
           <About />
         </div>
         <div ref={servicesRef} className="mt-[300px] lg:mt-10">
           <Services />
         </div>
-        <div ref={testimonialsRef}>
+        <div ref={testimonialsRef} className="flex justify-center">
           <Testimonials />
         </div>
         <div className="px-5 lg:px-10 mt-14">
           <hr />
         </div>
-        <PropertySearch />
-        <CitiesServe />
+        <div className="flex flex-col lg:items-center">
+          <PropertySearch />
+        </div>
+        <div className="flex flex-col lg:items-center bg-peach-sorbet">
+          <CitiesServe />
+        </div>
         <HomeValuation />
         <div className=" flex justify-center bg-black">
           <NewsLetterSubscription design={2} />

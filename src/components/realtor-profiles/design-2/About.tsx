@@ -6,7 +6,7 @@ const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const About = () => {
   return (
-    <div className="flex flex-col-reverse lg:flex-row lg:p-10">
+    <div className="flex flex-col-reverse lg:flex-row lg:p-10 w-[1440px]">
       <div className="flex items-center relative lg:w-1/2">
         <div className="absolute -top-10 lg:top-auto left-10 right-10 lg:left-20 lg:-right-20 z-10 bg-white p-5">
           <h2

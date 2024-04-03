@@ -8,7 +8,7 @@ const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
 const Titlebar = () => {
   return (
-    <div className="flex flex-col-reverse lg:flex-row px-5 pt-5">
+    <div className="flex flex-col-reverse lg:flex-row max-w-[1440px] px-5 pt-5">
       <div className="relative min-h-[340px] lg:min-h-[540px] lg:w-1/2 overflow-x-hidden">
         <div className="flex justify-center items-end h-full">
           <Image

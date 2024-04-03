@@ -3,8 +3,8 @@ import Image from 'next/image';
 
 const About = () => {
   return (
-    <div className="flex flex-col lg:flex-row-reverse p-5 lg:p-0">
-      <div className="flex flex-col justify-center lg:px-16 lg:w-1/2">
+    <div className="flex flex-col lg:flex-row-reverse lg:p-0">
+      <div className="flex flex-col justify-center p-5 lg:px-16 lg:w-1/2">
         <h2 className="text-2xl lg:text-4xl font-bold">About me</h2>
         <p
           className="flex flex-col space-y-4 py-4 text-base lg:text-lg text-custom-gray-800"
