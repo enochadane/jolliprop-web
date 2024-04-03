@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HiMiniMagnifyingGlass } from 'react-icons/hi2';
 
 import PrimaryButton from '@/components/common/PrimaryButton';
@@ -8,6 +8,20 @@ import MenuItem from '@components/realtor-profiles/common/MenuItem';
 const Navbar = ({ scrollToRef }: { scrollToRef: any }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [openMenuItem, setOpenMenuItem] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const closeMenuItem = () => {
     setOpenMenuItem(false);
@@ -22,7 +36,13 @@ const Navbar = ({ scrollToRef }: { scrollToRef: any }) => {
   };
 
   return (
-    <div className="flex justify-between items-center w-full xl-2xl:w-[1440px] px-5 py-5 relative">
+    <div
+      className={`flex justify-between items-center w-full px-5 py-5 ${
+        isScrolled
+          ? 'fixed top-0 left-0 right-0 bg-peach-sorbet z-50 shadow-sm'
+          : 'xl-2xl:w-[1440px]'
+      }`}
+    >
       <button
         className="pr-5 lg:hidden"
         onClick={() => {

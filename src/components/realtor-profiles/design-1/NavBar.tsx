@@ -1,11 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import MenuItem from '@/components/realtor-profiles/common/MenuItem';
 
 const NavBar = ({ scrollToRef }: { scrollToRef: any }) => {
   const [openMenuItem, setOpenMenuItem] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const closeMenuItem = () => {
     setOpenMenuItem(false);
@@ -16,7 +30,13 @@ const NavBar = ({ scrollToRef }: { scrollToRef: any }) => {
   };
 
   return (
-    <div className="flex py-4 justify-between w-full xl-2xl:w-[1440px]">
+    <div
+      className={`flex py-4 justify-between w-full ${
+        isScrolled
+          ? 'fixed top-[87px] lg:top-[89px] left-0 right-0 z-50 shadow-sm bg-white'
+          : 'xl-2xl:w-[1440px]'
+      }`}
+    >
       <p
         className="lg:w-1/3 pl-5 lg:pl-16 text-xl font-semibold"
         style={{ lineHeight: '24.5px' }}

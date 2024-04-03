@@ -42,7 +42,7 @@ const ProfilePageComponent = () => {
   }, []);
 
   return (
-    <div className="flex justify-center w-full h-full z-30 bg-white">
+    <div className="flex justify-center overflow-y-auto overflow-x-hidden w-full h-full z-30 bg-white">
       <div className="w-full h-full">
         <div className="relative h-[812px] lg:h-[767px]">
           <Image
@@ -70,13 +70,16 @@ const ProfilePageComponent = () => {
         <div ref={servicesRef} className="flex justify-center mt-10 px-5">
           <Services />
         </div>
-        <div ref={testimonialsRef} className="flex justify-center mt-10">
+        <div
+          ref={testimonialsRef}
+          className="flex flex-col lg:items-center mt-10"
+        >
           <Testimonials />
         </div>
-        <div className="flex justify-center mt-10 bg-custom-blue">
+        <div className="flex flex-col lg:items-center mt-10 bg-custom-blue">
           <PropertySearch />
         </div>
-        <div className="flex justify-center">
+        <div className="flex flex-col lg:items-center">
           <CitiesServe />
         </div>
         <div className="flex justify-center mt-10">
