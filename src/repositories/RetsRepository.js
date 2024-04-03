@@ -197,13 +197,19 @@ class RetsRepository {
       let newListing = {};
       Object.keys(listing).forEach((listingKey) => {
         if (listing[listingKey] instanceof Date) {
-          console.log('Is Date' + listing[listingKey]);
-          newListing[listingKey] =
-            dayjs
-              .tz(listing[listingKey], 'America/Toronto')
-              .format()
-              .toString()
-              .slice(0, -6) + 'Z';
+          //console.log('Is Date' + listing[listingKey]);
+          const tzAdjust = dayjs(listing[listingKey])
+            .format()
+            .toString()
+            .slice(-6);
+          //console.log(tzAdjust);
+          //console.log(dayjs(listing[listingKey]).utc().format().toString());
+          const fakeDate =
+            dayjs(listing[listingKey]).utc().format().toString().slice(0, -1) +
+            tzAdjust;
+          //console.log(fakeDate);
+          //console.log(dayjs(fakeDate).utc().toISOString());
+          newListing[listingKey] = dayjs(fakeDate).utc().toISOString();
         } else {
           newListing[listingKey] = listing[listingKey];
         }
