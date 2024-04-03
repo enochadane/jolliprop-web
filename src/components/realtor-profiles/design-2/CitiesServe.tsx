@@ -91,7 +91,7 @@ const CitiesServe = () => {
   }, []);
 
   return (
-    <div className="mt-10 space-y-8 lg:space-y-16 px-5 py-5 lg:py-8 lg:max-w-[1440px]">
+    <div className="mt-10 space-y-8 lg:space-y-16 px-5 py-5 lg:max-w-[1440px]">
       <div className="flex justify-center">
         <h2
           className={`text-[32px] lg:text-5xl font-bold ${merriweather.className}`}
