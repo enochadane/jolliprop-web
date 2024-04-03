@@ -198,9 +198,12 @@ class RetsRepository {
       Object.keys(listing).forEach((listingKey) => {
         if (listing[listingKey] instanceof Date) {
           console.log('Is Date' + listing[listingKey]);
-          newListing[listingKey] = dayjs
-            .tz(listing[listingKey], 'America/Toronto')
-            .format();
+          newListing[listingKey] =
+            dayjs
+              .tz(listing[listingKey], 'America/Toronto')
+              .format()
+              .toString()
+              .slice(0, -6) + 'Z';
         } else {
           newListing[listingKey] = listing[listingKey];
         }
