@@ -9,16 +9,22 @@ import Searchbar from './Searchbar';
 import Filterbar from './filters/Filterbar';
 import { MdFavoriteBorder, MdKeyboardArrowDown } from 'react-icons/md';
 import PrimaryButton from '@components/common/PrimaryButton';
+import { useAuthContext } from '@/context/AuthContext';
+import { useListingsContext } from '@/context/ListingsContext';
 
-type HeaderProps = {
-  loggedInUser: boolean;
-};
+const Header = () => {
+  const { userIsLoggedIn, setUserIsLoggedIn } = useAuthContext();
+  const { filters, setFilters } = useListingsContext();
 
-const Header = ({ loggedInUser }: HeaderProps) => {
   return (
     <header className="flex justify-between items-center border-b bg-white px-5 md:px-10 xl:px-16 py-5 fixed top-0 left-0 right-0 z-20">
       <div className="flex space-x-4 w-full lg:w-auto">
-        <Link href="/">
+        <Link
+          href="/"
+          onClick={() => {
+            setFilters({ ...filters, page: 0 });
+          }}
+        >
           <div className="hidden lg-xl:block">
             <Image
               src="/images/logo_with_name.png"
@@ -41,11 +47,11 @@ const Header = ({ loggedInUser }: HeaderProps) => {
           <Filterbar />
         </div>
       </div>
-      {loggedInUser && (
+      {userIsLoggedIn && (
         <div className="hidden lg:block w-2 h-7 border-r-2"></div>
       )}
       <div className="hidden lg:flex">
-        {loggedInUser ? (
+        {userIsLoggedIn ? (
           <div className="flex space-x-5 justify-evenly items-center">
             <IoNotificationsOutline size={25} />
             <div className="relative">
@@ -69,7 +75,9 @@ const Header = ({ loggedInUser }: HeaderProps) => {
           <PrimaryButton
             label="Sign in"
             className="py-3 text-white font-semibold"
-            onClick={() => {}}
+            onClick={() => {
+              setUserIsLoggedIn(true);
+            }}
           />
         )}
       </div>

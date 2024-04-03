@@ -7,6 +7,7 @@ import { useListingsContext } from '@/context/ListingsContext';
 type BreadcrumbProps = {
   breadcrumbData: {
     county?: string;
+    area?: string;
     municipality?: string;
     address?: string;
   };
@@ -47,6 +48,26 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
             </button>
           </div>
         )}
+        {breadcrumbData?.area && (
+          <div className="flex">
+            <div className="flex items-center">
+              <Image
+                src="/images/listing/details/breadcrumb_arrow.png"
+                alt="left arrow"
+                width={20}
+                height={20}
+                className="w-full h-auto"
+              />
+            </div>
+            <button
+              onClick={() =>
+                handleBreadcrumbSearch('area', breadcrumbData.area)
+              }
+            >
+              {breadcrumbData.area}
+            </button>
+          </div>
+        )}
         {breadcrumbData?.municipality && (
           <div className="flex">
             <div className="flex items-center">
@@ -71,7 +92,7 @@ const Breadcrumb = ({ breadcrumbData }: BreadcrumbProps) => {
           </div>
         )}
         {breadcrumbData?.address && (
-          <div className="flex">
+          <div className="hidden md-lg:flex">
             <div className="flex items-center">
               <Image
                 src="/images/listing/details/breadcrumb_arrow.png"

@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 
 import { formatAddress } from '@/utils/formatAddress';
 import PrimaryButton from '@/components/common/PrimaryButton';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAuthContext } from '@/context/AuthContext';
 
 type ImageDetailsProps = {
   photos?: string[];
@@ -24,10 +25,11 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const router = useRouter();
   const pathName = usePathname();
 
+  const { setShowAuthPopup, setTriggeredByFeature } = useAuthContext();
+  const leftImagesRef = useRef<Array<HTMLDivElement | null>>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
-
   const [bucketURL, setBucketURL] = useState(null);
 
   useEffect(() => {
@@ -53,16 +55,41 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
     }
   };
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = leftImagesRef.current.findIndex(
+              (ref) => ref === entry.target
+            );
+            setSelectedImageIndex(index);
+          }
+        });
+      },
+      { root: null, rootMargin: '0px', threshold: 1 }
+    );
+    leftImagesRef.current.forEach((ref) => {
+      if (ref) {
+        observer.observe(ref);
+      }
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="fixed inset-0 z-50 bg-white px-5 lg:px-10">
       <div className="flex flex-col lg:flex-row justify-between">
         <div className="space-y-2">
-          <p className="sm:text-2xl font-bold">
+          <p className="sm:text-2xl hidden md-lg:flex font-bold">
             {formatAddress(
               listingInfo.address,
               listingInfo.municipality,
               listingInfo.county
             )}
+          </p>
+          <p className="sm:text-2xl md-lg:hidden font-bold">
+            {formatAddress(listingInfo.municipality, listingInfo.county)}
           </p>
           <div className="">
             <div className="flex items-center justify-start space-x-1 sm:space-x-5 text-xs sm:text-base font-medium">
@@ -122,26 +149,34 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
             </div>
           </div>
         </div>
-        <div className="flex items-center space-x-2 mt-2 lg:mt-0">
-          <div className="w-9">
-            <Image
-              src="/images/listing/details/gray-share.png"
-              alt="close-icon"
-              width={50}
-              height={50}
-              className="w-full h-auto"
-            />
+        <div className="flex items-center justify-between space-x-2 mt-2 lg:mt-0">
+          <div className="flex space-x-2">
+            <div className="w-9">
+              <Image
+                src="/images/listing/details/gray-share.png"
+                alt="close-icon"
+                width={50}
+                height={50}
+                className="w-full h-auto"
+              />
+            </div>
+            <button
+              className="w-9"
+              onClick={() => {
+                setShowAuthPopup(true);
+                setTriggeredByFeature(true);
+              }}
+            >
+              <Image
+                src="/images/listing/details/gray-favorite.png"
+                alt="close-icon"
+                width={50}
+                height={50}
+                className="w-full h-auto"
+              />
+            </button>
           </div>
-          <div className="w-9">
-            <Image
-              src="/images/listing/details/gray-favorite.png"
-              alt="close-icon"
-              width={50}
-              height={50}
-              className="w-full h-auto"
-            />
-          </div>
-          <div>
+          <div className="hidden lg:flex">
             <PrimaryButton
               label="Contact Ashley Reid"
               className="py-2 text-xs sm:text-base text-white font-semibold"
@@ -172,7 +207,11 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
           {bucketURL &&
             photos &&
             photos.map((photo, index) => (
-              <div key={index} id={`leftImage-${index}`}>
+              <div
+                key={index}
+                id={`leftImage-${index}`}
+                ref={(ref) => (leftImagesRef.current[index] = ref)}
+              >
                 <Image
                   src={`${bucketURL}/${photo}`}
                   alt={`Image ${index}`}
@@ -197,12 +236,21 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
                   width={250}
                   height={200}
                   className={`w-full h-auto rounded-lg cursor-pointer ${
-                    selectedImageIndex === index ? 'border border-primary' : ''
+                    selectedImageIndex === index
+                      ? 'border-4 border-primary'
+                      : ''
                   }`}
                 />
               </div>
             ))}
         </div>
+      </div>
+      <div className="lg:hidden z-50 fixed bottom-0 left-0 right-0 mx-10 mb-4">
+        <PrimaryButton
+          label="Contact Ashley Reid"
+          className="py-2 text-xs sm:text-base text-white font-semibold w-full"
+          onClick={() => {}}
+        />
       </div>
     </div>
   );

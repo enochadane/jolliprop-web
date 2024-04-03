@@ -4,11 +4,12 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 
 import PrimaryButton from '@components/common/PrimaryButton';
-import { useAuthPopupContext } from '@/context/AuthPopupContext';
+import { useAuthContext } from '@/context/AuthContext';
 import Signin from '@components/auth/Signin';
 
 const AuthPopup = () => {
-  const { setShowAuthPopup } = useAuthPopupContext();
+  const { setShowAuthPopup, triggeredByFeature, setTriggeredByFeature } =
+    useAuthContext();
   const [showSignin, setShowSignin] = useState(false);
 
   return (
@@ -16,7 +17,8 @@ const AuthPopup = () => {
       <div className="flex flex-col-reverse items-end sm:flex-row sm:items-start space-x-2">
         <div className="space-y-3">
           <h2 className="text-2xl font-semibold w-11/12 sm:w-full">
-            Login to your account to use this feature
+            Login to your account{' '}
+            {triggeredByFeature && <span>to use this feature</span>}
           </h2>
 
           <p className="text-base font-medium text-slate-gray-600">
@@ -27,7 +29,10 @@ const AuthPopup = () => {
         <div>
           <button
             className="bg-misty-gray p-2 rounded-full cursor-pointer"
-            onClick={() => setShowAuthPopup(false)}
+            onClick={() => {
+              setShowAuthPopup(false);
+              setTriggeredByFeature(false);
+            }}
           >
             <div className="w-6">
               <Image

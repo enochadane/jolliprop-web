@@ -22,13 +22,12 @@ import ImageDetails from './ImageDetails';
 
 type ListingDetailsProps = {
   listing?: IListing;
-  userIsLoggedIn?: boolean;
 };
 
 const activeTabStyle = 'border-b-4 border-secondary font-semibold';
 const inactiveTabStyle = 'text-gray-500';
 
-const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
+const ListingDetails = ({ listing }: ListingDetailsProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState('overview');
@@ -90,12 +89,13 @@ const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
             <Breadcrumb
               breadcrumbData={{
                 county: listing?.county,
+                area: listing?.area,
                 municipality: listing?.municipality,
                 address: listing?.address,
               }}
             />
           </div>
-          <ShareAndFavorite userIsLoggedIn={userIsLoggedIn} />
+          <ShareAndFavorite />
         </div>
 
         {isImageListView ? (
@@ -121,7 +121,7 @@ const ListingDetails = ({ listing, userIsLoggedIn }: ListingDetailsProps) => {
               listingInfo={{
                 address: listing?.address,
                 county: listing?.county,
-                area: listing?.area,
+                municipality: listing?.municipality,
                 bedrooms: listing?.bedrooms,
                 additionalBedrooms: listing?.additionalBedrooms,
                 bathrooms: listing?.bathrooms,

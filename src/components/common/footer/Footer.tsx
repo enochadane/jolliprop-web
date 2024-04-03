@@ -7,7 +7,7 @@ import Policies from './Policies';
 
 const Footer = () => {
   return (
-    <div>
+    <div className="pb-10">
       <PopularSearchList />
       <NewsLetterSubscription />
       <LogoAndSocials />

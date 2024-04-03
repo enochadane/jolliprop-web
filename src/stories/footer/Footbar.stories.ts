@@ -16,12 +16,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Base: Story = {
   args: {
-    loggedInUser: false,
+    isFootbarHidden: false,
+    onSortButtonClick: () => {},
+    setIsFootbarHidden: () => {},
   },
 };
 
 export const LoggedInUser: Story = {
   args: {
-    loggedInUser: true,
+    isFootbarHidden: true,
+    onSortButtonClick: () => {},
+    setIsFootbarHidden: () => {},
   },
 };

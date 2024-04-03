@@ -11,7 +11,7 @@ type ListingInfoProps = {
   listingInfo: {
     address?: string;
     county?: string;
-    area?: string;
+    municipality?: string;
     bedrooms?: number;
     additionalBedrooms?: number;
     bathrooms?: number;
@@ -29,7 +29,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
         <div className="space-y-4">
           <div className="flex space-x-4">
             {listingInfo.saleOrRent === 'Sale' ? (
-              <div className="flex space-x-2 items-center bg-sale-tag-bg py-1 px-2 rounded-md">
+              <div className="flex space-x-2 items-center bg-soft-sky-blue py-1 px-2 rounded-md">
                 <Image
                   src="/images/listing/$.png"
                   alt="shower icon"
@@ -39,7 +39,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                 <p className="text-secondary text-sm font-semibold">For Sale</p>
               </div>
             ) : (
-              <div className="flex space-x-2 items-center bg-rent-tag-bg py-1 px-2 rounded-md">
+              <div className="flex space-x-2 items-center bg-pastel-lime py-1 px-2 rounded-md">
                 <div className="flex space-x-1">
                   <div>
                     <Image
@@ -49,13 +49,13 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
                       height={20}
                     />
                   </div>
-                  <span className="text-rent-text text-sm font-semibold">
+                  <span className="text-verdant-green text-sm font-semibold">
                     For Rent
                   </span>
                 </div>
               </div>
             )}
-            {/* <div className="flex bg-open-house-bg px-2 py-1 space-x-1 rounded">
+            {/* <div className="flex bg-frost-blue px-2 py-1 space-x-1 rounded">
               <Image
                 src="/images/listing/door.png"
                 alt="door icon"
@@ -69,7 +69,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
           <div>
             <p className="text-2xl font-semibold">{listingInfo.address}</p>
             <p className="text-lg">
-              {formatAddress(listingInfo.area, listingInfo.county)}
+              {formatAddress(listingInfo.municipality, listingInfo.county)}
             </p>
           </div>
         </div>

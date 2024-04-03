@@ -1,14 +1,22 @@
 'use client';
 
+import React, { Dispatch, SetStateAction, useEffect } from 'react';
 import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
+
+import { useAuthContext } from '@/context/AuthContext';
 
 type FootbarProps = {
-  loggedInUser: boolean;
+  onSortButtonClick: () => void;
+  isFootbarHidden: boolean;
+  setIsFootbarHidden: Dispatch<SetStateAction<boolean>>;
 };
 
-const Footbar = ({ loggedInUser }: FootbarProps) => {
-  const [isHidden, setIsHidden] = useState(false);
+const Footbar = ({
+  onSortButtonClick,
+  isFootbarHidden,
+  setIsFootbarHidden,
+}: FootbarProps) => {
+  const { userIsLoggedIn } = useAuthContext();
 
   useEffect(() => {
     let prevScrollPos = window.pageYOffset;
@@ -17,7 +25,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
       const currentScrollPos = window.pageYOffset;
       const shouldHide = currentScrollPos > prevScrollPos;
 
-      setIsHidden(shouldHide);
+      setIsFootbarHidden(shouldHide);
       prevScrollPos = currentScrollPos;
     };
 
@@ -26,12 +34,13 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div
       className={`fixed bottom-0 w-full bg-white px-5 md:px-10 py-4 z-20 lg:hidden ${
-        isHidden ? 'hidden' : ''
+        isFootbarHidden ? 'hidden' : ''
       }`}
     >
       <div className="flex justify-between">
@@ -53,7 +62,10 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
           />
           <p className="text-gray-700 text-sm">Notification</p>
         </div>
-        <div className="flex flex-col justify-center items-center space-y-1.5">
+        <button
+          className="flex flex-col justify-center items-center space-y-1.5"
+          onClick={onSortButtonClick}
+        >
           <Image
             src="/images/icons/sort.png"
             alt="sort icon"
@@ -61,7 +73,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
             height={25}
           />
           <p className="text-gray-700 text-sm">Sort</p>
-        </div>
+        </button>
         <div className="flex flex-col justify-center items-center space-y-1.5">
           <Image
             src="/images/icons/favorite.png"
@@ -72,7 +84,7 @@ const Footbar = ({ loggedInUser }: FootbarProps) => {
           <p className="text-gray-700 text-sm">Favorite</p>
         </div>
         <div className="flex flex-col justify-center items-center space-y-1.5">
-          {loggedInUser ? (
+          {userIsLoggedIn ? (
             <Image
               src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
               alt="User Profile"

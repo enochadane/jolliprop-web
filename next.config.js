@@ -6,6 +6,7 @@ const nextConfig = {
       'complego.com',
       'jolliprop-bucket-dev.s3.us-west-2.amazonaws.com',
     ],
+    unoptimized: true,
   },
   async redirects() {
     return [

@@ -57,8 +57,7 @@ export interface IListingsListProps {
 
 export interface IListingItemProps {
   listing: IListing;
-  liked: boolean;
-  userIsLoggedIn: boolean;
+  liked?: boolean;
 }
 
 export interface IPaginationData {
@@ -82,6 +81,7 @@ export interface IListingsContextProps {
   searchQuery: {
     city?: string;
     county?: string;
+    area?: string;
     municipality?: string;
     address?: string;
   };

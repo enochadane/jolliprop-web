@@ -1,9 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
-
-import { MdKeyboardArrowDown } from 'react-icons/md';
 import { useRouter } from 'next/navigation';
 
 import PrimaryButton from '@components/common/PrimaryButton';
@@ -160,7 +157,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         <p className="lg:hidden text-2xl font-bold">Filters</p>
       </div>
       <div className="flex border rounded-lg h-10">
-        <button className="flex justify-center items-center bg-filter-dropdown-bg border-r w-1/3">
+        <button className="flex justify-center items-center bg-gentle-breeze border-r w-1/3">
           <p className="text-sm font-semibold text-primary">All Type</p>
         </button>
         <button className="flex justify-center items-center border-r w-1/3">
@@ -204,7 +201,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         applyTypeFilters={handleApplyFilters}
       />
 
-      <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
+      {/* <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">
           <div className="flex items-center space-x-3">
             <div className="w-6">
@@ -256,7 +253,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
             <MdKeyboardArrowDown className="text-primary" />
           </div>
         </div>
-      </button>
+      </button> */}
 
       {/* <button className="px-6 h-16 lg:h-14 font-semibold w-full cursor-pointer border rounded-full">
         <div className="flex justify-between items-center w-full">

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import React, { useEffect, useRef } from 'react';
@@ -200,7 +201,7 @@ const Filterbar = () => {
         </div>
         <div className="hidden lg:flex relative w-full filter-dropdown-container">
           <button
-            className="cursor-pointer dropdown-button"
+            className="cursor-pointer dropdown-button xl-2xl:hidden"
             onClick={() => {
               handleDropdownToggle('filters');
             }}

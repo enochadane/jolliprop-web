@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import Image from 'next/image';
 
@@ -28,7 +29,7 @@ const BudgetFilter = ({
       <button
         className={`flex items-center border rounded-full dropdown-button ${
           variant === 'bar'
-            ? 'justify-around px-3 space-x-2 py-1 w-[135px]'
+            ? 'justify-around px-3 py-1 w-[135px]'
             : 'lg:hidden justify-between px-6 h-16 lg:h-14 w-full font-semibold'
         }`}
         onClick={() => handleDropdownToggle('budget')}

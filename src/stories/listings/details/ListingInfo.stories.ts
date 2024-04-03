@@ -19,7 +19,7 @@ export const Base: Story = {
   args: {
     listingInfo: {
       address: dummyListings[0].address,
-      area: dummyListings[0].area,
+      municipality: dummyListings[0].municipality,
       county: dummyListings[0].county,
       bedrooms: dummyListings[0].bedrooms,
       bathrooms: dummyListings[0].bathrooms,
