@@ -88,7 +88,7 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row lg:mt-16">
+    <div className="flex flex-col lg:flex-row lg:mt-16 max-w-[1440px] overflow-x-hidden">
       <div className="relative lg:mt-16 h-[293px] md:h-[450px] lg:h-auto w-full lg:w-1/2">
         <Image
           src="/images/place-holders/testimonials_design_2.png"

@@ -75,95 +75,97 @@ const Testimonials = () => {
   ];
 
   return (
-    <div className="flex flex-col lg:flex-row-reverse relative bg-secondary mt-20 text-white overflow-hidden">
-      <div className="w-full lg:w-1/2 lg:p-5 z-10">
-        <div className="relative h-[293px] md:h-[450px] lg:h-[532px] w-full">
+    <div className="flex justify-center relative bg-secondary">
+      <div className="flex flex-col lg:flex-row-reverse max-w-[1440px] text-white overflow-hidden">
+        <div className="w-full lg:w-1/2 lg:p-5 z-10">
+          <div className="relative h-[293px] md:h-[450px] lg:h-[532px] w-full">
+            <Image
+              src="/images/place-holders/testimonials.png"
+              alt="Listing Image"
+              fill
+              sizes="100vw"
+              className=""
+              style={{
+                objectFit: 'cover',
+              }}
+            />
+          </div>
+        </div>
+        <div className="py-8 px-5 lg:px-10 lg:w-1/2">
+          <Slider className="py-10 lg:py-20 z-20" {...settings}>
+            {testimonials.map((testimony) => (
+              <div key={testimony.name} className="px-5 space-y-10">
+                <div className="flex justify-between">
+                  <div className="lg:space-y-10">
+                    <h2 className="hidden lg:flex text-5xl font-semibold">
+                      Testimonials
+                    </h2>
+                    <p className="text-lg lg:text-xl">- {testimony.name}</p>
+                  </div>
+                  <div className="relative w-[41px] lg:w-[89px]">
+                    <Image
+                      src="/images/icons/quote.png"
+                      alt="Listing Image"
+                      width={57}
+                      height={41}
+                      className="absolute h-auto w-full"
+                    />
+                  </div>
+                </div>
+                <div className="">
+                  <p className="text-lg lg:text-[22px]">{testimony.content}</p>
+                </div>
+              </div>
+            ))}
+          </Slider>
+        </div>
+
+        <div className="lg:hidden">
           <Image
-            src="/images/place-holders/testimonials.png"
-            alt="Listing Image"
-            fill
-            sizes="100vw"
-            className=""
-            style={{
-              objectFit: 'cover',
-            }}
+            src="/images/ellipse_gray_lg_mobile.png"
+            alt="ellipse"
+            className="absolute bottom-0 right-0 sm:-bottom-28 sm:h-96"
+            width={675}
+            height={675}
+          />
+          <Image
+            src="/images/ellipse_gray_md_mobile.png"
+            className="absolute bottom-0 right-0"
+            alt="ellipse"
+            width={600}
+            height={600}
+          />
+          <Image
+            src="/images/ellipse_gray_sm_mobile.png"
+            className="absolute bottom-0 -right-10"
+            alt="ellipse"
+            width={500}
+            height={500}
           />
         </div>
-      </div>
-      <div className="py-8 px-5 lg:px-10 lg:w-1/2">
-        <Slider className="py-10 lg:py-20 z-20" {...settings}>
-          {testimonials.map((testimony) => (
-            <div key={testimony.name} className="px-5 space-y-10">
-              <div className="flex justify-between">
-                <div className="lg:space-y-10">
-                  <h2 className="hidden lg:flex text-5xl font-semibold">
-                    Testimonials
-                  </h2>
-                  <p className="text-lg lg:text-xl">- {testimony.name}</p>
-                </div>
-                <div className="relative w-[41px] lg:w-[89px]">
-                  <Image
-                    src="/images/icons/quote.png"
-                    alt="Listing Image"
-                    width={57}
-                    height={41}
-                    className="absolute h-auto w-full"
-                  />
-                </div>
-              </div>
-              <div className="">
-                <p className="text-lg lg:text-[22px]">{testimony.content}</p>
-              </div>
-            </div>
-          ))}
-        </Slider>
-      </div>
-
-      <div className="lg:hidden">
-        <Image
-          src="/images/ellipse_gray_lg_mobile.png"
-          alt="ellipse"
-          className="absolute bottom-0 right-0 sm:-bottom-28 sm:h-96"
-          width={675}
-          height={675}
-        />
-        <Image
-          src="/images/ellipse_gray_md_mobile.png"
-          className="absolute bottom-0 right-0"
-          alt="ellipse"
-          width={600}
-          height={600}
-        />
-        <Image
-          src="/images/ellipse_gray_sm_mobile.png"
-          className="absolute bottom-0 -right-10"
-          alt="ellipse"
-          width={500}
-          height={500}
-        />
-      </div>
-      <div className="hidden lg:flex">
-        <Image
-          src="/images/ellipse_gray_lg.png"
-          alt="ellipse"
-          className="absolute bottom-0 left-0 w-8/12"
-          width={675}
-          height={675}
-        />
-        <Image
-          src="/images/ellipse_gray_md.png"
-          className="absolute bottom-0 left-0 w-7/12"
-          alt="ellipse"
-          width={600}
-          height={600}
-        />
-        <Image
-          src="/images/ellipse_gray_sm.png"
-          className="absolute bottom-0 left-0 w-6/12"
-          alt="ellipse"
-          width={500}
-          height={500}
-        />
+        <div className="hidden lg:flex">
+          <Image
+            src="/images/ellipse_gray_lg.png"
+            alt="ellipse"
+            className="absolute bottom-0 left-0 w-8/12"
+            width={675}
+            height={675}
+          />
+          <Image
+            src="/images/ellipse_gray_md.png"
+            className="absolute bottom-0 left-0 w-7/12"
+            alt="ellipse"
+            width={600}
+            height={600}
+          />
+          <Image
+            src="/images/ellipse_gray_sm.png"
+            className="absolute bottom-0 left-0 w-6/12"
+            alt="ellipse"
+            width={500}
+            height={500}
+          />
+        </div>
       </div>
     </div>
   );

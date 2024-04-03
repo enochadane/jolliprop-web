@@ -22,7 +22,7 @@ const Navbar = ({ scrollToRef }: { scrollToRef: any }) => {
   };
 
   return (
-    <div className="flex justify-between items-center w-full px-5 py-5 relative">
+    <div className="flex justify-between items-center w-full xl-2xl:w-[1440px] px-5 py-5 relative">
       <button
         className="pr-5 lg:hidden"
         onClick={() => {
