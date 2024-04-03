@@ -200,7 +200,7 @@ class RetsRepository {
           console.log('Is Date' + listing[listingKey]);
           newListing[listingKey] = dayjs
             .tz(listing[listingKey], 'America/Toronto')
-            .toISOString();
+            .format();
         } else {
           newListing[listingKey] = listing[listingKey];
         }
