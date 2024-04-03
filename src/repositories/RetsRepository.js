@@ -1,10 +1,29 @@
-const {RetsData} = require('../schemas/retsdata');
-const { eq, desc, isNull, inArray, and, between, gte, lte, count, asc, sql, ilike} = require('drizzle-orm');
+const { RetsData } = require('../schemas/retsdata');
+const {
+  eq,
+  desc,
+  isNull,
+  inArray,
+  and,
+  between,
+  gte,
+  lte,
+  count,
+  asc,
+  sql,
+  ilike,
+} = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
 const { drizzle } = require('drizzle-orm/neon-http');
 const { resourceLimits } = require('worker_threads');
+const dayjs = require('dayjs');
+const utc = require('dayjs/plugin/utc');
+const timezone = require('dayjs/plugin/timezone');
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 require('dotenv').config({
   path: '.env.local',
@@ -69,13 +88,13 @@ class RetsRepository {
     const tableWhere = [];
     let tableHaving;
     const mappedFieldNames = { city: 'municipality' };
-    const customFields = {br: 'br_combined'}
+    const customFields = { br: 'br_combined' };
     const limit = searchCriteria.limit ? searchCriteria.limit : 27;
     const page = searchCriteria.page ? searchCriteria.page : 0;
     let sort = desc(RetsData['timestamp_sql']);
     if (searchCriteria.sort) {
       if (searchCriteria.sortDir) {
-        if (searchCriteria.sortDir === "desc") {
+        if (searchCriteria.sortDir === 'desc') {
           sort = desc(RetsData[searchCriteria.sort]);
         } else {
           sort = asc(RetsData[searchCriteria.sort]);
@@ -85,54 +104,110 @@ class RetsRepository {
       }
     }
     Object.keys(searchCriteria).forEach((srchFld) => {
-      let retsSrchFld = (mappedFieldNames[srchFld])?RetsData[mappedFieldNames[srchFld]]:RetsData[srchFld];
+      let retsSrchFld = mappedFieldNames[srchFld]
+        ? RetsData[mappedFieldNames[srchFld]]
+        : RetsData[srchFld];
       if (customFields[srchFld]) {
         retsSrchFld = customFields[srchFld];
       }
       let tmpWhere;
       let havingFunc;
       if (searchCriteria[srchFld]['eq']) {
-        if ((srchFld == "municipality") || (srchFld == "city")) {
+        if (srchFld == 'municipality' || srchFld == 'city') {
           //sql`lower(${users.name}) = 'aaron'`
           //tmpWhere = sql`lower(${retsSrchFld}) = '${searchCriteria[srchFld]['eq'].toLowerCase()}'`
-          tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['eq'].toLowerCase())
-          console.log(tmpWhere)
-          //tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['eq']);     
+          tmpWhere = ilike(
+            retsSrchFld,
+            searchCriteria[srchFld]['eq'].toLowerCase()
+          );
+          console.log(tmpWhere);
+          //tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['eq']);
         } else {
-          tmpWhere = eq(retsSrchFld, searchCriteria[srchFld]['eq']);     
+          tmpWhere = eq(retsSrchFld, searchCriteria[srchFld]['eq']);
         }
-        havingFunc = ({ br_combined }) => eq(br_combined, searchCriteria[srchFld]['eq']);   
+        havingFunc = ({ br_combined }) =>
+          eq(br_combined, searchCriteria[srchFld]['eq']);
       } else if (searchCriteria[srchFld]['set']) {
         tmpWhere = inArray(retsSrchFld, searchCriteria[srchFld]['set']);
-        havingFunc = ({ br_combined }) => inArray(br_combined, searchCriteria[srchFld]['set']);   
-      } else if (searchCriteria[srchFld]['min'] && searchCriteria[srchFld]['max']) {
-        tmpWhere = between(retsSrchFld, searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']);
-        havingFunc = ({ br_combined }) => between(br_combined, searchCriteria[srchFld]['min'], searchCriteria[srchFld]['max']);   
+        havingFunc = ({ br_combined }) =>
+          inArray(br_combined, searchCriteria[srchFld]['set']);
+      } else if (
+        searchCriteria[srchFld]['min'] &&
+        searchCriteria[srchFld]['max']
+      ) {
+        tmpWhere = between(
+          retsSrchFld,
+          searchCriteria[srchFld]['min'],
+          searchCriteria[srchFld]['max']
+        );
+        havingFunc = ({ br_combined }) =>
+          between(
+            br_combined,
+            searchCriteria[srchFld]['min'],
+            searchCriteria[srchFld]['max']
+          );
       } else if (searchCriteria[srchFld]['min']) {
         tmpWhere = gte(retsSrchFld, searchCriteria[srchFld]['min']);
-        havingFunc = ({ br_combined }) => gte(br_combined, searchCriteria[srchFld]['min']);   
+        havingFunc = ({ br_combined }) =>
+          gte(br_combined, searchCriteria[srchFld]['min']);
       } else if (searchCriteria[srchFld]['max']) {
         tmpWhere = lte(retsSrchFld, searchCriteria[srchFld]['max']);
-        havingFunc = ({ br_combined }) => lte(br_combined, searchCriteria[srchFld]['max']);   
+        havingFunc = ({ br_combined }) =>
+          lte(br_combined, searchCriteria[srchFld]['max']);
       } else if (searchCriteria[srchFld]['starts']) {
-        tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['starts']+"%");
+        tmpWhere = ilike(retsSrchFld, searchCriteria[srchFld]['starts'] + '%');
       }
       if (srchFld == 'br') {
-        tableHaving = havingFunc; 
+        tableHaving = havingFunc;
       } else {
         tableWhere.push(tmpWhere);
       }
-    })
+    });
 
-    const numberOfListingsRes = await this.db.select({ value: count(), br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)` }).from(RetsData).where(and(...tableWhere)).groupBy(RetsData.br, RetsData.br_plus).having(tableHaving);
-    
+    const numberOfListingsRes = await this.db
+      .select({
+        value: count(),
+        br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`,
+      })
+      .from(RetsData)
+      .where(and(...tableWhere))
+      .groupBy(RetsData.br, RetsData.br_plus)
+      .having(tableHaving);
+
     let numberOfListings = 0;
     numberOfListingsRes.forEach((cntRes) => {
       numberOfListings = numberOfListings + cntRes.value;
-    })
+    });
 
-    const listings = await this.db.select({...RetsData, br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`}).from(RetsData).where(and(...tableWhere)).groupBy(RetsData.uuid).having(tableHaving).orderBy(sort).limit(limit).offset((page * limit));
-    return {"numResults": numberOfListings, "listings": listings};
+    const listings = await this.db
+      .select({
+        ...RetsData,
+        br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`,
+      })
+      .from(RetsData)
+      .where(and(...tableWhere))
+      .groupBy(RetsData.uuid)
+      .having(tableHaving)
+      .orderBy(sort)
+      .limit(limit)
+      .offset(page * limit);
+    //console.log(listings);
+    const processedListings = listings.map((listing) => {
+      let newListing = {};
+      Object.keys(listing).forEach((listingKey) => {
+        if (listing[listingKey] instanceof Date) {
+          console.log('Is Date' + listing[listingKey]);
+          newListing[listingKey] = dayjs
+            .tz(listing[listingKey], 'America/Toronto')
+            .toISOString();
+        } else {
+          newListing[listingKey] = listing[listingKey];
+        }
+        //console.log(listingKey + ' ' + typeof listing[listingKey]);
+      });
+      return newListing;
+    });
+    return { numResults: numberOfListings, listings: processedListings };
   };
 
   getPhotos = async (mlnum) => {
