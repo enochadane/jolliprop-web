@@ -8,6 +8,7 @@ import MobileSortSheet from '@components/listings/ListingsSortSheet';
 
 import { useListingsContext } from '@/context/ListingsContext';
 import { constructSearchQuery } from '@/utils/constructSearchQuery';
+import { formatNumberWithCommas } from '@/utils/formatBudget';
 
 type Option = {
   text: string;
@@ -70,7 +71,7 @@ const ListingsPageComponent = () => {
             Homes for Sale
           </h2>
           <p className="text-gray-500 text-base lg:text-lg">
-            We found {paginationData.totalItems} Homes{' '}
+            We found {formatNumberWithCommas(paginationData.totalItems)} Homes{' '}
             {constructSearchQuery(searchQuery) && (
               <span>
                 in{' '}
