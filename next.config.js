@@ -9,13 +9,7 @@ const nextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    return [
-      {
-        source: '/',
-        destination: '/for-sale',
-        permanent: true,
-      },
-    ];
+    return [];
   },
 };
 

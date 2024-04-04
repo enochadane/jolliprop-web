@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useState } from 'react';
-import Image from 'next/image';
 
 import ListingsList from '@components/listings/ListingsList';
 import ListingsSort from '@components/listings/ListingsSort';
@@ -11,7 +10,6 @@ import MobileSortSheet from '@components/listings/ListingsSortSheet';
 import { useListingsContext } from '@/context/ListingsContext';
 import { constructSearchQuery } from '@/utils/constructSearchQuery';
 import { formatNumberWithCommas } from '@/utils/formatBudget';
-import Banner from '@components/listings/Banner';
 
 type Option = {
   text: string;
@@ -65,7 +63,6 @@ const ListingsPageComponent = () => {
 
   return (
     <div className="w-full">
-      <Banner />
       <div className="flex flex-row justify-between px-5 md:px-10 xl:px-16 mt-8 w-full">
         <div className="space-y-2">
           <h2 className="text-3xl lg:text-[40px] font-bold">
