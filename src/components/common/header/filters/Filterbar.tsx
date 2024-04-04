@@ -103,7 +103,14 @@ const Filterbar = () => {
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
     setSelectedBudget(budget);
-    setFilters({ ...filters, page: 0, lp_dol: { max: budget.value } });
+    setFilters({
+      ...filters,
+      page: 0,
+      lp_dol: {
+        min: parseInt(budget.value as string) - 150000,
+        max: parseInt(budget.value as string) + 50000,
+      },
+    });
     setOpenDropdown(null);
     router.push('/for-sale');
   };
