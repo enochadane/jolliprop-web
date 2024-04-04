@@ -8,6 +8,7 @@ import { Merriweather } from 'next/font/google';
 
 import { dummyListings } from '@/utils/placeholder-data';
 import ListingItemCard from '@components/realtor-profiles/common/ListingItemCard';
+import PrimaryButton from '@/components/common/PrimaryButton';
 
 const merriweather = Merriweather({ subsets: ['latin'], weight: ['700'] });
 
@@ -47,7 +48,7 @@ const PropertySearch = () => {
   }, []);
 
   return (
-    <div className="flex flex-col space-y-8 py-10 px-5 lg:px-10 max-w-[1440px]">
+    <div className="flex flex-col space-y-5 py-10 px-5 lg:px-10 w-full xl-2xl:max-w-[1440px]">
       <div className="flex justify-center items-center">
         <div className="flex flex-col items-center text-white">
           <h2
@@ -60,8 +61,19 @@ const PropertySearch = () => {
           </p>
         </div>
       </div>
-      <div className="overflow-hidden h-[500px]">
-        <Slider {...settings}>
+
+      <div className="flex justify-center">
+        <div className="">
+          <PrimaryButton
+            className="text-white bg-custom-blue border border-white text-base font-semibold w-full py-2"
+            label="See All Properties"
+            onClick={() => {}}
+          />
+        </div>
+      </div>
+
+      <div className="h-[500px]">
+        <Slider {...settings} arrows={false}>
           {dummyListings.slice(0, 4).map((listing) => {
             return (
               <div key={listing.uuid} className="pr-5">

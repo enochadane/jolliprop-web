@@ -91,7 +91,7 @@ const CitiesServe = () => {
   }, []);
 
   return (
-    <div className="mt-10 space-y-8 lg:space-y-14 px-5 py-5 lg:max-w-[1440px]">
+    <div className="mt-10 space-y-8 lg:space-y-14 px-5 py-5 w-full xl-2xl:max-w-[1440px]">
       <div className="flex justify-center">
         <h2
           className={`text-[32px] lg:text-5xl font-bold ${merriweather.className}`}
@@ -109,7 +109,7 @@ const CitiesServe = () => {
         >
           {cities.map((city) => (
             <div key={city.imageURL} className="pr-5">
-              <div className="relative h-[440px] lg:h-[400px] w-[303px]">
+              <div className="relative h-[440px] lg:h-[400px] min-w-[303px]">
                 <Image
                   src={city.imageURL}
                   alt="City Image"

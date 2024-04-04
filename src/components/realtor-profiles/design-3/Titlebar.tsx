@@ -14,17 +14,17 @@ const Titlebar = () => {
             className={`flex justify-center items-center ${merriweather.className}`}
           >
             <h2 className="text-center text-[32px] lg:text-[56px] font-bold">
-              Professional Real Estate, George Verno
+              Your Friendly Neighbourhood REALTOR®
             </h2>
           </div>
-          <p className="text-base text-center">
+          <p className="text-[1.1rem] text-center">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
             eiusmod tempor incididunt ut labore et dolore magna aliqua
           </p>
         </div>
         <div className="self-center w-full lg:w-auto">
           <PrimaryButton
-            label="Contact now"
+            label="Contact me today"
             onClick={() => {}}
             className="text-midnight bg-white w-full py-3 text-base font-semibold"
           />

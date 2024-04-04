@@ -20,7 +20,7 @@ const NewsLetterSubscription = ({ design }: NewsLetterSubscriptionProps) => {
         <h2
           className={`text-[28px] text-white font- ${merriweather.className}`}
         >
-          Get email for new sell house
+          Join our Mailing list
         </h2>
       </div>
       <div className="flex flex-col lg:flex-row justify-end items-end lg:items-center space-y-3 lg:space-y-0 z-10 w-full lg:w-1/2">

@@ -29,7 +29,7 @@ const Titlebar = () => {
           eiusmod tempor incididunt ut labore et dolore magna aliqua
         </p>
         <PrimaryButton
-          label="Contact now"
+          label="Contact me today"
           onClick={() => {}}
           className="text-white py-3 text-base lg:text-lg font-semibold"
         />

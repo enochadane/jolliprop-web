@@ -72,7 +72,7 @@ const ProfilePageComponent = () => {
         </div>
         <div
           ref={testimonialsRef}
-          className="flex flex-col lg:items-center mt-16"
+          className="flex justify-center lg:items-center mt-16"
         >
           <Testimonials />
         </div>

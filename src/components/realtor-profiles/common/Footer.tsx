@@ -22,7 +22,7 @@ const Footer = ({ design, name }: FooterProps) => {
             {name}
           </h2>
           <p className="text-sm text-rich-black">
-            The best way to find your new house
+            Your Friendly Neighbourhood REALTOR®
           </p>
         </div>
         <div className="flex flex-col lg:flex-row space-y-3 lg:space-y-0 lg:space-x-8">

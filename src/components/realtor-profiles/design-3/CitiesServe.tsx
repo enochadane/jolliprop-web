@@ -61,9 +61,13 @@ const CitiesServe = () => {
   useEffect(() => {
     const handleResize = () => {
       const newSettings = { ...settings };
-      if (window.innerWidth >= 1320) {
+      if (window.innerWidth >= 1300) {
+        newSettings.slidesToShow = 4;
+        newSettings.centerPadding = '0px';
+      } else if (window.innerWidth >= 1064) {
+        newSettings.slidesToShow = 3;
+      } else if (window.innerWidth >= 768) {
         newSettings.slidesToShow = 2;
-        newSettings.centerPadding = '45px';
       } else {
         newSettings.slidesToShow = 1;
       }
@@ -78,7 +82,7 @@ const CitiesServe = () => {
   }, []);
 
   return (
-    <div className="mt-10 space-y-8 lg:space-y-16 px-5 pt-10 max-w-[1440px]">
+    <div className="mt-10 space-y-8 lg:space-y-14 px-5 pt-5 w-full">
       <div className="flex justify-center items-center space-x-8">
         <button
           className={`hidden lg:flex relative w-10 h-10 object-center rounded-full  ${
@@ -98,7 +102,7 @@ const CitiesServe = () => {
           <h2
             className={`text-[32px] lg:text-[56px] font-bold ${merriweather.className}`}
           >
-            City that I serve
+            Cities I serve
           </h2>
           <p className="text-base lg:text-xl text-midnight lg:text-dark-charcoal font-medium">
             Providing more than 10+ city in Canada
@@ -119,7 +123,7 @@ const CitiesServe = () => {
           </div>
         </button>
       </div>
-      <div className="flex justify-between overflow-hidden h-[500px] lg:h-[400px]">
+      <div className="flex justify-between overflow-hidden h-[500px] lg:h-[480px]">
         <Slider
           ref={sliderRef}
           className="h-[480px] lg:h-[480px] w-full"
@@ -127,12 +131,12 @@ const CitiesServe = () => {
         >
           {cities.map((city) => (
             <div key={city.imageURL} className="pr-5">
-              <div className="relative h-[440px] w-[303px] lg:h-[342px] lg:w-[607px]">
+              <div className="relative h-[440px] lg:h-[400px] min-w-[303px]">
                 <Image
                   src={city.imageURL}
                   alt="City Image"
                   fill
-                  className="absolute inset-0 object-cover object-center"
+                  className="absolute inset-0 object-cover"
                 />
                 <div className="flex flex-col items-center justify-center w-full h-full absolute text-white">
                   <div className="">
