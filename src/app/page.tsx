@@ -1,9 +1,16 @@
+'use client';
+
 import React from 'react';
+import ListingsPageComponent from '@components/listings/ListingsPageComponent';
+import Banner from '@/components/listings/Banner';
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-[80vh] items-center justify-between py-10">
-      <div className="w-full items-center justify-between text-sm lg:flex"></div>
+    <main className="flex flex-col h-auto items-center justify-between mt-[89px]">
+      <div className="flex flex-col w-full justify-between text-sm lg:flex">
+        <Banner />
+        <ListingsPageComponent />
+      </div>
     </main>
   );
 }
