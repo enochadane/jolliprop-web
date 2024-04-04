@@ -103,7 +103,14 @@ const Filterbar = () => {
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
     setSelectedBudget(budget);
-    setFilters({ ...filters, page: 0, lp_dol: { max: budget.value } });
+    setFilters({
+      ...filters,
+      page: 0,
+      lp_dol: {
+        min: parseInt(budget.value as string) - 150000,
+        max: parseInt(budget.value as string) + 50000,
+      },
+    });
     setOpenDropdown(null);
     router.push('/for-sale');
   };
@@ -201,7 +208,7 @@ const Filterbar = () => {
         </div>
         <div className="hidden lg:flex relative w-full filter-dropdown-container">
           <button
-            className="cursor-pointer dropdown-button xl-2xl:hidden"
+            className="cursor-pointer dropdown-button"
             onClick={() => {
               handleDropdownToggle('filters');
             }}

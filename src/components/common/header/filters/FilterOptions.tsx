@@ -279,7 +279,7 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
           </div>
         </div>
       </button> */}
-      <div className="flex py-4 justify-center w-full">
+      <div className="flex py-4 justify-center w-full xl-2xl:hidden">
         <PrimaryButton
           label={`Apply Filters (${selectedFilters})`}
           onClick={handleApplyFilters}
