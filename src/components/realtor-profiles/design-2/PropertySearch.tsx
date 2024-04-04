@@ -48,7 +48,7 @@ const PropertySearch = () => {
   }, []);
 
   return (
-    <div className="flex flex-col mt-5 space-y-8 px-5 lg:px-10 max-w-[1440px]">
+    <div className="flex flex-col mt-5 space-y-8 px-5 lg:px-10 w-full xl-2xl:max-w-[1440px]">
       <div className="flex justify-between items-center">
         <div>
           <h2
@@ -68,8 +68,8 @@ const PropertySearch = () => {
           />
         </div>
       </div>
-      <div className="overflow-hidden h-[500px]">
-        <Slider {...settings}>
+      <div className="h-[500px]">
+        <Slider {...settings} arrows={false}>
           {dummyListings.slice(0, 4).map((listing) => {
             return (
               <div key={listing.uuid} className="pr-5">

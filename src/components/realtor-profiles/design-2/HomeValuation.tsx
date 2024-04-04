@@ -32,7 +32,7 @@ const HomeValuation = () => {
         <div>
           <PrimaryButton
             className="text-white bg-golden-tangerine py-3 font-semibold"
-            label="Filled my form"
+            label="Get a free home valuation"
             onClick={() => {}}
           />
         </div>

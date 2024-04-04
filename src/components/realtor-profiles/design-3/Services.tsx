@@ -30,7 +30,7 @@ const Services = () => {
         <h2
           className={`text-[28px] lg:text-[40px] font-bold ${merriweather.className}`}
         >
-          What is my services
+          My Real Estate Services
         </h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16 px-5 lg:px-16 py-10 lg:py-20 bg-custom-blue rounded-3xl">
@@ -53,7 +53,7 @@ const Services = () => {
                 </p>
               </div>
             </div>
-            <p className="text-white text-base lg:text-lg">
+            <p className="text-white text-[1.1rem] lg:text-lg">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
               eiusmod tempor.
             </p>

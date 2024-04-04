@@ -25,7 +25,7 @@ const About = () => {
           I’m Verno!
         </h2>
         <p
-          className="flex flex-col space-y-4 py-4 text-base lg:text-lg text-graphite-gray"
+          className="flex flex-col space-y-4 py-4 text-[1.1rem] lg:text-lg text-graphite-gray"
           style={{ lineHeight: '22.08px' }}
         >
           <span>
