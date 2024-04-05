@@ -1,12 +1,16 @@
 /* eslint-disable quotes */
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+
 import PrimaryButton from '@components/common/PrimaryButton';
+import { useListingsContext } from '@/context/ListingsContext';
+import { constructSearchQuery } from '@/utils/constructSearchQuery';
 
 const Banner = () => {
   const [selectedOption, setSelectedOption] = useState("I'm buying");
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
   const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen);
@@ -16,6 +20,41 @@ const Banner = () => {
     setSelectedOption(option);
     setDropdownOpen(false);
   };
+
+  const [searchText, setSearchText] = useState('');
+  const { searchQuery, setSearchQuery } = useListingsContext();
+
+  const handleSearchTextChange = (e: any) => {
+    setSearchText(e.target.value);
+  };
+
+  const handleListingsSearch = () => {
+    setSearchQuery({
+      city: searchText,
+    });
+  };
+
+  const handleKeyDown = (e: any) => {
+    if (e.key === 'Enter') {
+      handleListingsSearch();
+    }
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !(dropdownRef.current as any).contains(event.target)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
     <div className="relative h-[497px] overflow-x-hidden">
@@ -36,7 +75,7 @@ const Banner = () => {
           Find your home sweet, happy home today
         </h1>
         <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 lg:space-x-3">
-          <div className="relative inline-block">
+          <div className="relative inline-block" ref={dropdownRef}>
             <button
               className="flex items-center space-x-5 bg-misty-gray px-5 py-3 rounded-full"
               onClick={toggleDropdown}
@@ -71,9 +110,9 @@ const Banner = () => {
                   </button>
                   <button
                     className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-right"
-                    onClick={() => handleOptionSelect("I'm selling")}
+                    onClick={() => handleOptionSelect("I'm renting")}
                   >
-                    {`I'm selling`}
+                    {`I'm renting`}
                   </button>
                 </div>
               </div>
@@ -90,6 +129,9 @@ const Banner = () => {
               type="text"
               placeholder="Where do you want to live?"
               className="bg-transparent focus:outline-none w-full font-medium text-base"
+              defaultValue={constructSearchQuery(searchQuery)}
+              onKeyDown={handleKeyDown}
+              onChange={handleSearchTextChange}
             />
           </div>
 
@@ -97,7 +139,7 @@ const Banner = () => {
             <PrimaryButton
               label="Search"
               className="text-white text-base font-semibold rounded-full py-3"
-              onClick={() => {}}
+              onClick={handleListingsSearch}
             />
           </div>
         </div>
