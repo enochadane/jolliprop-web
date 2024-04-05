@@ -1,7 +1,14 @@
 export const calculateRelativeTime = (createdAt: string) => {
-  const currentDate = new Date();
-  const createdDate = new Date(createdAt);
-  const timeDifference = currentDate.getTime() - createdDate.getTime();
+  const canadaTimeOptions = { timeZone: 'America/Toronto' };
+  const currentCanadaTime = new Date().toLocaleString(
+    'en-US',
+    canadaTimeOptions
+  );
+
+  const createdAtDate = new Date(createdAt);
+
+  const timeDifference =
+    new Date(currentCanadaTime).getTime() - createdAtDate.getTime();
 
   const seconds = Math.floor(timeDifference / 1000);
   const minutes = Math.floor(seconds / 60);
