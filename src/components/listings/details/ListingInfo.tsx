@@ -164,7 +164,7 @@ const ListingInfo = ({ listingInfo }: ListingInfoProps) => {
 
         <div className="flex lg:flex-col justify-between items-end space-y-1">
           <p className="hidden lg:flex text-gray-500">
-            Listed {calculateRelativeTime(listingInfo.date as string)}
+            {calculateRelativeTime(listingInfo.date as string)}
           </p>
 
           <div className="flex flex-col">
