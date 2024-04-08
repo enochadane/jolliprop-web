@@ -22,6 +22,7 @@ const { resourceLimits } = require('worker_threads');
 const dayjs = require('dayjs');
 const utc = require('dayjs/plugin/utc');
 const timezone = require('dayjs/plugin/timezone');
+const console = require('console');
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -201,6 +202,7 @@ class RetsRepository {
         if (listing[listingKey] instanceof Date) {
           //console.log('Is Date' + listing[listingKey]);
           const tzAdjust = dayjs(listing[listingKey])
+            .tz('America/Toronto')
             .format()
             .toString()
             .slice(-6);
