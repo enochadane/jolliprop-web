@@ -1,14 +1,12 @@
+import moment from 'moment-timezone';
+
 export const calculateRelativeTime = (createdAt: string) => {
-  const canadaTimeOptions = { timeZone: 'America/Toronto' };
-  const currentCanadaTime = new Date().toLocaleString(
-    'en-US',
-    canadaTimeOptions
-  );
+  const currentTorontoTime = moment().tz('America/Toronto');
 
-  const createdAtDate = new Date(createdAt);
-
-  const timeDifference =
-    new Date(currentCanadaTime).getTime() - createdAtDate.getTime();
+  const createdAtDate = moment(createdAt);
+  const timeDifference = moment(
+    currentTorontoTime.format('YYYY-MM-DD HH:mm:ss')
+  ).diff(createdAtDate, 'milliseconds');
 
   const seconds = Math.floor(timeDifference / 1000);
   const minutes = Math.floor(seconds / 60);
