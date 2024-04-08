@@ -2,12 +2,14 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 import PrimaryButton from '@components/common/PrimaryButton';
 import { useListingsContext } from '@/context/ListingsContext';
 import { constructSearchQuery } from '@/utils/constructSearchQuery';
 
 const Banner = () => {
+  const router = useRouter();
   const [selectedOption, setSelectedOption] = useState("I'm buying");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -32,6 +34,7 @@ const Banner = () => {
     setSearchQuery({
       city: searchText,
     });
+    router.push('/for-sale');
   };
 
   const handleKeyDown = (e: any) => {
@@ -68,10 +71,7 @@ const Banner = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black to-transparent opacity-50" />
       </div>
       <div className="flex flex-col justify-center space-y-10 px-8 lg:pl-28 h-full">
-        <h1
-          className="text-white text-[32px] lg:text-[56px] font-bold lg:w-8/12 xl-2xl:w-1/2"
-          style={{ lineHeight: '60px' }}
-        >
+        <h1 className="text-white text-[32px] lg:text-[56px] font-bold lg:w-8/12 xl-2xl:w-1/2 leading-[40px] lg:leading-[60px]">
           Find your home sweet, happy home today
         </h1>
         <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 lg:space-x-3">
