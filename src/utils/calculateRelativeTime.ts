@@ -5,6 +5,7 @@ import timezone from 'dayjs/plugin/timezone';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.tz.setDefault('America/Toronto');
 
 export const calculateRelativeTime = (createdAt: string) => {
   console.log('Created At String');
