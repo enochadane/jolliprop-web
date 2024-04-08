@@ -8,24 +8,13 @@ dayjs.extend(timezone);
 dayjs.tz.setDefault('America/Toronto');
 
 export const calculateRelativeTime = (createdAt: string) => {
-  console.log('Created At String');
-  console.log(createdAt);
   const currentTorontoTime = dayjs().tz('America/Toronto');
-  console.log('TO Time');
-  console.log(currentTorontoTime);
 
   const createdAtDate = dayjs(createdAt);
-  console.log('Created At');
-  console.log(createdAtDate);
-  const toCreatedAtDate = dayjs(createdAt).tz('America/Toronto');
-  console.log('TO Created At');
-  console.log(toCreatedAtDate);
 
   const timeDifference = dayjs(
     currentTorontoTime.format('YYYY-MM-DD HH:mm:ss')
   ).diff(createdAtDate, 'milliseconds');
-  console.log('Time Diff');
-  console.log(timeDifference);
 
   const seconds = Math.floor(timeDifference / 1000);
   const minutes = Math.floor(seconds / 60);
