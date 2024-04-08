@@ -204,14 +204,21 @@ class RetsRepository {
             .format()
             .toString()
             .slice(-6);
-          //console.log(tzAdjust);
-          //console.log(dayjs(listing[listingKey]).utc().format().toString());
+          console.log('listing');
+          console.log(listing[listingKey]);
+          console.log('tzadjust');
+          console.log(tzAdjust);
+          console.log('utc format');
+          console.log(dayjs(listing[listingKey]).utc().format().toString());
           const fakeDate =
             dayjs(listing[listingKey]).utc().format().toString().slice(0, -1) +
             tzAdjust;
-          //console.log(fakeDate);
-          //console.log(dayjs(fakeDate).utc().toISOString());
+          console.log('fakedate');
+          console.log(fakeDate);
+          console.log('Final');
+          console.log(dayjs(fakeDate).utc().toISOString());
           newListing[listingKey] = dayjs(fakeDate).utc().toISOString();
+          //newListing[listingKey] = listing[listingKey];
         } else {
           newListing[listingKey] = listing[listingKey];
         }
