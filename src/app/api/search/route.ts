@@ -16,7 +16,11 @@ export const POST = async (req: Request) => {
     })
   );
   return NextResponse.json(
-    { numResults: results['numResults'], listings: processedResults },
+    {
+      numResults: results['numResults'],
+      listings: processedResults,
+      extra: 'this is just a test',
+    },
     { status: 200 }
   );
 };

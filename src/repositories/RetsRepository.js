@@ -26,6 +26,8 @@ const timezone = require('dayjs/plugin/timezone');
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
+dayjs.tz.setDefault('America/Toronto');
+
 require('dotenv').config({
   path: '.env.local',
 });
