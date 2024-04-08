@@ -139,6 +139,7 @@ export const ListingsContextWrapper = (props: any) => {
         });
 
         const data = await response.json();
+        console.log(data);
 
         setListings(mapListings(data.listings));
         setPaginationData({
