@@ -1,12 +1,24 @@
-import moment from 'moment-timezone';
+//import moment from 'moment-timezone';
+import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 export const calculateRelativeTime = (createdAt: string) => {
-  const currentTorontoTime = moment().tz('America/Toronto');
+  const currentTorontoTime = dayjs().tz('America/Toronto');
+  console.log(currentTorontoTime);
 
-  const createdAtDate = moment(createdAt);
-  const timeDifference = moment(
+  const createdAtDate = dayjs(createdAt);
+  console.log(createdAtDate);
+  const toCreatedAtDate = dayjs(createdAt).tz('America/Toronto');
+  console.log(toCreatedAtDate);
+
+  const timeDifference = dayjs(
     currentTorontoTime.format('YYYY-MM-DD HH:mm:ss')
   ).diff(createdAtDate, 'milliseconds');
+  console.log(timeDifference);
 
   const seconds = Math.floor(timeDifference / 1000);
   const minutes = Math.floor(seconds / 60);
