@@ -330,7 +330,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
       <div className="lg:hidden z-50 fixed bottom-0 left-0 right-0 mx-10 mb-4">
         <PrimaryButton
           label="Contact Ashley Reid"
-          className="py-2 text-xs sm:text-base text-white font-semibold w-full"
+          className="py-2 text-base text-white font-semibold w-full"
           onClick={() => {}}
         />
       </div>
