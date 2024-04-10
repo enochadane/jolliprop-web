@@ -7,6 +7,7 @@ import { FiltersContextType } from '@/types/filters';
 
 const FiltersContext = createContext<FiltersContextType>({
   openDropdown: '',
+  activeTab: 'all',
   selectedTypes: [],
   selectedBudget: {
     text: 'Any',
@@ -23,6 +24,7 @@ const FiltersContext = createContext<FiltersContextType>({
   isApplyingFilters: false,
   selectedFilters: 0,
   setOpenDropdown: () => {},
+  setActiveTab: () => {},
   setSelectedTypes: () => {},
   setSelectedBudget: () => {},
   setSelectedBeds: () => {},
@@ -33,6 +35,7 @@ const FiltersContext = createContext<FiltersContextType>({
 
 export const FiltersContextWrapper = (props: any) => {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('all');
   const [selectedTypes, setSelectedTypes] = useState<dropdownItemType[]>([]);
   const [selectedBudget, setSelectedBudget] = useState<dropdownItemType>({
     text: 'Any',
@@ -51,6 +54,7 @@ export const FiltersContextWrapper = (props: any) => {
 
   const sharedState: FiltersContextType = {
     openDropdown,
+    activeTab,
     selectedTypes,
     selectedBudget,
     selectedBeds,
@@ -58,6 +62,7 @@ export const FiltersContextWrapper = (props: any) => {
     isApplyingFilters,
     selectedFilters,
     setOpenDropdown,
+    setActiveTab,
     setSelectedTypes,
     setSelectedBudget,
     setSelectedBeds,
