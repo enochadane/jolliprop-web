@@ -45,7 +45,7 @@ const ShareAndFavorite = () => {
             <p className="text-lg hidden lg-xl:flex">Share</p>
           </button>
           {openDropdown && (
-            <div className="flex z-10 origin-top-right absolute right-0 mt-2 container border rounded-md shadow-xl bg-white w-56">
+            <div className="flex z-10 origin-top-right absolute left-0 mt-2 container border rounded-md shadow-xl bg-white w-56">
               <div className="w-full">
                 <div
                   className="flex space-x-2 p-4 cursor-pointer"
