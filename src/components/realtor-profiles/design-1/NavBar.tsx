@@ -31,13 +31,13 @@ const NavBar = ({ scrollToRef }: { scrollToRef: any }) => {
 
   return (
     <div
-      className={`flex justify-center ${
+      className={`flex justify-center w-full ${
         isScrolled
           ? 'fixed top-[87px] lg:top-[89px] left-0 right-0 z-50 shadow-sm bg-white'
           : ''
       }`}
     >
-      <div className="flex py-4 justify-between w-full xl-2xl:w-[1440px]">
+      <div className="flex py-4 justify-between w-full">
         <p
           className="lg:w-1/3 pl-5 lg:pl-16 text-xl font-semibold"
           style={{ lineHeight: '24.5px' }}
