@@ -5,7 +5,7 @@ import PrimaryButton from '@components/common/PrimaryButton';
 
 const HomeValuation = () => {
   return (
-    <div className="relative overflow-hidden -z-20 bg-frost-blue rounded-xl mx-5 px-6 py-8">
+    <div className="w-[1440px] relative overflow-hidden -z-20 bg-frost-blue rounded-xl mx-5 px-6 py-8">
       <div className="lg:w-1/2 space-y-10">
         <div className="space-y-5">
           <h2 className="text-[28px] lg:text-4xl font-semibold lg:font-bold">
