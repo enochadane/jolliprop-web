@@ -13,7 +13,7 @@ const CitiesServe = () => {
   const [settings, setSettings] = useState({
     centerMode: true,
     infinite: true,
-    centerPadding: '20px',
+    centerPadding: '10px',
     speed: 1000,
     slideToScroll: 1,
     slidesToShow: 1,
@@ -69,7 +69,7 @@ const CitiesServe = () => {
   }, []);
 
   return (
-    <div className="max-w-[1440px] mt-10 space-y-10 px-5">
+    <div className="w-full xl-2xl:w-[1440px] mt-10 space-y-10 px-5">
       <div className="flex justify-center">
         <h2 className="text-[28px] lg:text-5xl font-semibold">Cities serve</h2>
       </div>

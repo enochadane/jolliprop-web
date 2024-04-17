@@ -39,7 +39,7 @@ const CitiesServe = () => {
   const [settings, setSettings] = useState({
     centerMode: true,
     infinite: true,
-    centerPadding: '20px',
+    centerPadding: '10px',
     speed: 1000,
     slideToScroll: 1,
     slidesToShow: 1,
