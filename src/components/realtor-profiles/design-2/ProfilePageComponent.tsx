@@ -16,6 +16,7 @@ import Footer from '@/components/realtor-profiles/common/Footer';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const aboutRef = useRef(null);
   const servicesRef = useRef(null);
@@ -40,11 +41,32 @@ const ProfilePageComponent = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="flex justify-center overflow-y-auto w-full z-30 bg-white">
       <div className="w-full h-full">
         <div className="flex flex-col items-center bg-peach-sorbet w-full">
-          <Navbar scrollToRef={scrollToRef} />
+          <div
+            className={`flex justify-center w-full ${
+              isScrolled
+                ? 'fixed top-0 left-0 right-0 bg-peach-sorbet z-50 shadow-sm'
+                : ''
+            }`}
+          >
+            <Navbar scrollToRef={scrollToRef} />
+          </div>
           <Titlebar />
         </div>
         <div ref={aboutRef} className="flex justify-center">
@@ -69,7 +91,9 @@ const ProfilePageComponent = () => {
         <div className=" flex justify-center bg-black">
           <NewsLetterSubscription design={2} />
         </div>
-        <Footer design={2} name="Ashley Reid" />
+        <div className="flex justify-center">
+          <Footer design={2} name="Ashley Reid" />
+        </div>
         <div
           className={`transition-all duration-300 z-50 ${
             isScrollingUp ? 'translate-y-0' : 'translate-y-20'

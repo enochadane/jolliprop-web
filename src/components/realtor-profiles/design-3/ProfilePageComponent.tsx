@@ -17,6 +17,7 @@ import Footer from '@components/realtor-profiles/common/Footer';
 
 const ProfilePageComponent = () => {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const aboutRef = useRef(null);
   const servicesRef = useRef(null);
@@ -27,6 +28,19 @@ const ProfilePageComponent = () => {
     services: servicesRef,
     testimonials: testimonialsRef,
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     let prevScrollPos = window.pageYOffset;
@@ -54,7 +68,13 @@ const ProfilePageComponent = () => {
           <div className="absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-gradient-to-b from-black to-transparent opacity-50" />
           </div>
-          <div className="flex justify-center w-full">
+          <div
+            className={`flex justify-center w-full ${
+              isScrolled
+                ? 'fixed top-0 left-0 right-0 z-50 shadow-sm bg-gradient-to-br from-gray-600 via-gray-900 to-black'
+                : ''
+            }`}
+          >
             <Navbar scrollToRef={scrollToRef} />
           </div>
           <div className="flex justify-center w-full h-full">
