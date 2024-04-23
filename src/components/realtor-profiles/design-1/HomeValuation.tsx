@@ -7,7 +7,7 @@ const HomeValuation = () => {
   return (
     <div className="w-[1440px] px-5">
       <div className="relative overflow-hidden -z-20 bg-frost-blue rounded-xl px-6 py-8">
-        <div className="lg:w-1/2 space-y-10">
+        <div className="lg:w-2/3 space-y-10 px-10 py-5">
           <div className="space-y-5">
             <h2 className="text-[28px] lg:text-4xl font-semibold lg:font-bold">
               Free Home Valuation
