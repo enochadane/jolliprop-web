@@ -11,8 +11,8 @@ type FooterProps = {
 
 const Footer = ({ design, name }: FooterProps) => {
   return (
-    <div className="w-full flex flex-col items-center">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-20 space-y-8 lg:space-y-0 py-10 px-5 lg:px-16 max-w-[1440px]">
+    <div className="w-[1440px] flex flex-col items-center">
+      <div className="flex flex-col lg:flex-row lg:items-center w-full lg:space-x-20 space-y-8 lg:space-y-0 py-10 px-5 lg:px-16">
         <div>
           <h2
             className={`text-xl lg:text-[28px] font-bold lg:font-semibold ${
