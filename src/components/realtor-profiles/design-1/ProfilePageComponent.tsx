@@ -59,7 +59,9 @@ const ProfilePageComponent = () => {
       <div className="flex flex-col lg:items-center">
         <CitiesServe />
       </div>
-      <HomeValuation />
+      <div className="flex justify-center">
+        <HomeValuation />
+      </div>
       <div
         className={`transition-all duration-300 z-50 ${
           isScrollingUp ? 'translate-y-0' : 'translate-y-20'

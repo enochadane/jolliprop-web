@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client';
 
 import React from 'react';
@@ -10,7 +11,7 @@ const NewsLetterSubscription = () => {
     <div className="flex flex-col lg:flex-row space-y-12 lg:space-y-0 justify-between lg:h-64 bg-frost-blue py-20 px-10 relative overflow-x-hidden">
       <div className="">
         <p className="text-lg text-gray-500">Subscribe our newsletter</p>
-        <h2 className="text-3xl font-medium">Get email for new sell house</h2>
+        <h2 className="text-3xl font-medium">Join our Mailing list</h2>
       </div>
       <div className="flex flex-col lg:flex-row justify-end items-end lg:items-center space-y-3 lg:space-y-0 z-10 w-full lg:w-1/2">
         <div className="flex justify-start lg:mr-5 relative items-center space-x-2 border bg-white pl-5 py-3 focus:outline-none font-medium rounded-full w-full lg:w-3/4">

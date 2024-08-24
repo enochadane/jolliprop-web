@@ -25,12 +25,33 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
   const router = useRouter();
   const pathName = usePathname();
 
-  const { setShowAuthPopup, setTriggeredByFeature } = useAuthContext();
+  const { setShowAuthPopup, setTriggeredByFeature, userIsLoggedIn } =
+    useAuthContext();
   const leftImagesRef = useRef<Array<HTMLDivElement | null>>([]);
+
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const [liked, setLiked] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     null
   );
   const [bucketURL, setBucketURL] = useState(null);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !(dropdownRef.current as any).contains(event.target as Node)
+      ) {
+        setOpenDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     async function fetchBucketName() {
@@ -88,11 +109,11 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
               listingInfo.county
             )}
           </p>
-          <p className="sm:text-2xl md-lg:hidden font-bold">
+          <p className="text-2xl md-lg:hidden font-bold">
             {formatAddress(listingInfo.municipality, listingInfo.county)}
           </p>
           <div className="">
-            <div className="flex items-center justify-start space-x-1 sm:space-x-5 text-xs sm:text-base font-medium">
+            <div className="flex items-center justify-start space-x-2 sm:space-x-5 text-base font-medium">
               {listingInfo.bedrooms && (
                 <div className="flex space-x-2">
                   <Image
@@ -151,29 +172,90 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
         </div>
         <div className="flex items-center justify-between space-x-2 mt-2 lg:mt-0">
           <div className="flex space-x-2">
-            <div className="w-9">
-              <Image
-                src="/images/listing/details/gray-share.png"
-                alt="close-icon"
-                width={50}
-                height={50}
-                className="w-full h-auto"
-              />
+            <div className="relative" ref={dropdownRef}>
+              <button
+                className="w-9"
+                onClick={() => setOpenDropdown(!openDropdown)}
+              >
+                <Image
+                  src="/images/listing/details/gray-share.png"
+                  alt="share icon"
+                  width={50}
+                  height={50}
+                  className="w-full h-auto"
+                />
+              </button>
+              {openDropdown && (
+                <div className="flex z-10 origin-top-right absolute left-0 mt-2 container border rounded-md shadow-xl bg-white w-56">
+                  <div className="w-full">
+                    <div
+                      className="flex space-x-2 p-4 cursor-pointer"
+                      onClick={() => setOpenDropdown(false)}
+                    >
+                      <Image
+                        src="/images/listing/details/copy.png"
+                        alt="copy icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base font-medium">Copy Link</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/email.png"
+                        alt="email icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base font-medium">Share on Email</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/twitter.png"
+                        alt="twitter icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base font-medium">Share on Twitter</p>
+                    </div>
+                    <div className="flex space-x-2 p-4 border-t cursor-pointer">
+                      <Image
+                        src="/images/listing/details/facebook.png"
+                        alt="facebook icon"
+                        width={24}
+                        height={24}
+                      />
+                      <p className="text-base font-medium">Share on Facebook</p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
             <button
               className="w-9"
               onClick={() => {
-                setShowAuthPopup(true);
-                setTriggeredByFeature(true);
+                userIsLoggedIn
+                  ? setLiked(!liked)
+                  : (setShowAuthPopup(true), setTriggeredByFeature(true));
               }}
             >
-              <Image
-                src="/images/listing/details/gray-favorite.png"
-                alt="close-icon"
-                width={50}
-                height={50}
-                className="w-full h-auto"
-              />
+              {liked ? (
+                <Image
+                  src="/images/listing/favorite-red.png"
+                  alt="favorite icon"
+                  width={50}
+                  height={50}
+                  className="w-full h-auto object-scale-down"
+                />
+              ) : (
+                <Image
+                  src="/images/listing/details/gray-favorite.png"
+                  alt="favorite icon"
+                  width={50}
+                  height={50}
+                  className="w-full h-auto"
+                />
+              )}
             </button>
           </div>
           <div className="hidden lg:flex">
@@ -248,7 +330,7 @@ const ImageDetails = ({ photos, listingInfo }: ImageDetailsProps) => {
       <div className="lg:hidden z-50 fixed bottom-0 left-0 right-0 mx-10 mb-4">
         <PrimaryButton
           label="Contact Ashley Reid"
-          className="py-2 text-xs sm:text-base text-white font-semibold w-full"
+          className="py-2 text-base text-white font-semibold w-full"
           onClick={() => {}}
         />
       </div>

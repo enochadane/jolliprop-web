@@ -9,7 +9,7 @@ type ServiceCardProps = {
 
 const ServiceCard = ({ imageURL, title, content }: ServiceCardProps) => {
   return (
-    <div className="bg-white border rounded-xl shadow-md space-y-8 p-5">
+    <div className="bg-white border rounded-xl shadow-md space-y-4 lg:space-y-8 p-5">
       <div className="flex items-center space-x-5">
         <div className="bg-frost-blue-80 p-2 rounded-full">
           <Image

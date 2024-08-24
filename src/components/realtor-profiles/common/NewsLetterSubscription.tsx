@@ -14,7 +14,7 @@ type NewsLetterSubscriptionProps = {
 
 const NewsLetterSubscription = ({ design }: NewsLetterSubscriptionProps) => {
   return (
-    <div className="flex flex-col lg:flex-row space-y-10 lg:space-y-0 justify-between py-10 lg:py-16 px-5 relative overflow-x-hidden w-[1440px]">
+    <div className="flex flex-col lg:flex-row space-y-10 lg:space-y-0 justify-between py-10 lg:py-16 px-5 lg:px-16 relative overflow-x-hidden w-[1440px]">
       <div className="">
         <p className="text-white">Subscribe our newsletter</p>
         <h2

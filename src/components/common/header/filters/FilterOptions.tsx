@@ -21,11 +21,13 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
   const router = useRouter();
   const { filters, setFilters } = useListingsContext();
   const {
+    activeTab,
     selectedFilters,
     selectedTypes,
     selectedBudget,
     selectedBeds,
     selectedBaths,
+    setActiveTab,
     setSelectedFilters,
     setSelectedTypes,
     setSelectedBudget,
@@ -81,6 +83,13 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
     setSelectedFilters((prevCount) => {
       return item.text === 'Any' ? prevCount : prevCount + 1;
     });
+  };
+
+  const handleSaleOrRentFilter = async (s_r: string) => {
+    setFilters({ ...filters, page: 0, s_r: { eq: s_r } });
+    if (s_r === 'Sale') {
+      router.push('/for-sale');
+    }
   };
 
   const handleBudgetSelect = (budget: dropdownItemType) => {
@@ -157,14 +166,62 @@ const FilterOptions = ({ dropdownRef, closeFilters }: DropdownProps) => {
         <p className="lg:hidden text-2xl font-bold">Filters</p>
       </div>
       <div className="flex border rounded-lg h-10">
-        <button className="flex justify-center items-center bg-gentle-breeze border-r w-1/3">
-          <p className="text-sm font-semibold text-primary">All Type</p>
+        <button
+          className={`flex justify-center items-center border-r w-1/3 ${
+            activeTab === 'all' ? 'bg-gentle-breeze' : ''
+          }`}
+          onClick={() => {
+            handleSaleOrRentFilter('');
+            setActiveTab('all');
+          }}
+        >
+          <p
+            className={`text-sm ${
+              activeTab === 'all'
+                ? 'text-primary font-semibold'
+                : 'text-gray-600'
+            }`}
+          >
+            All Type
+          </p>
         </button>
-        <button className="flex justify-center items-center border-r w-1/3">
-          <p className="text-sm text-gray-600">For Sale</p>
+        <button
+          className={`flex justify-center items-center border-r w-1/3 ${
+            activeTab === 'sale' ? 'bg-gentle-breeze' : ''
+          }`}
+          onClick={() => {
+            handleSaleOrRentFilter('Sale');
+            setActiveTab('sale');
+          }}
+        >
+          <p
+            className={`text-sm ${
+              activeTab === 'sale'
+                ? 'text-primary font-semibold'
+                : 'text-gray-600'
+            }`}
+          >
+            For Sale
+          </p>
         </button>
-        <button className="flex justify-center items-center w-1/3">
-          <p className="text-sm text-gray-600">For Rent</p>
+        <button
+          className={`flex justify-center items-center w-1/3 ${
+            activeTab === 'lease' ? 'bg-gentle-breeze' : ''
+          }`}
+          onClick={() => {
+            handleSaleOrRentFilter('Lease');
+            setActiveTab('lease');
+          }}
+        >
+          <p
+            className={`text-sm ${
+              activeTab === 'lease'
+                ? 'text-primary font-semibold'
+                : 'text-gray-600'
+            }`}
+          >
+            For Rent
+          </p>
         </button>
       </div>
 

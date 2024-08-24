@@ -24,13 +24,13 @@ const TitleBar = () => {
             className="text-white py-3 text-lg font-semibold w-full lg:w-auto"
           />
         </div>
-        <div className="h-[450px] lg:h-1/2 lg:w-1/2 overflow-x-hidden relative lg:static">
+        <div className="h-[300px] lg:h-1/2 lg:w-1/2 overflow-x-hidden relative lg:static">
           <div className="flex justify-center items-end h-full">
             <Image
               src="/images/place-holders/realtor.png"
               alt="Listing Image"
               fill
-              className="absolute inset-0 z-10 object-contain object-right-bottom"
+              className="absolute inset-0 z-10 object-contain object-bottom lg:object-right-bottom"
             />
           </div>
         </div>
