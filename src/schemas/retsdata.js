@@ -355,4 +355,6 @@ exports.RetsData = pgTable('retsdata', {
   rm12_len: doublePrecision('rm12_len'),
   rm12_out: varchar('rm12_out'),
   rm12_wth: doublePrecision('rm12_wth'),
+  latitude: doublePrecision('latitude'),
+  longitude: doublePrecision('longitude'),
 });
