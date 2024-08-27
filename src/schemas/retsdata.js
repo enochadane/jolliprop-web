@@ -5,6 +5,7 @@ const {
   uuid,
   varchar,
   doublePrecision,
+  index,
 } = require('drizzle-orm/pg-core');
 
 exports.RetsData = pgTable(
