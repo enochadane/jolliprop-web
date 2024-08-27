@@ -12,10 +12,12 @@ const {
   asc,
   sql,
   ilike,
+  leftJoin,
 } = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
+const { VowData: schema } = require('@/schemas/vowdata');
 const { drizzle } = require('drizzle-orm/neon-http');
 // eslint-disable-next-line no-unused-vars
 const { resourceLimits } = require('worker_threads');
@@ -187,8 +189,10 @@ class RetsRepository {
       .select({
         ...RetsData,
         br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`,
+        sp_dol: VowData.sp_dol,
       })
       .from(RetsData)
+      .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
       .where(and(...tableWhere))
       .groupBy(RetsData.uuid)
       .having(tableHaving)
