@@ -211,12 +211,11 @@ class RetsRepository {
         ...RetsData,
         br_combined: sql`coalesce(${RetsData.br},0)+coalesce(${RetsData.br_plus},0)`,
         sp_dol: VowData.sp_dol,
-        vow_ml_num: VowData.ml_num,
       })
       .from(RetsData)
       .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
       .where(and(...tableWhere))
-      .groupBy((t) => [RetsData.uuid, VowData.ml_num])
+      .groupBy((t) => [RetsData.uuid, VowData.sp_dol])
       .having(tableHaving)
       .orderBy(sort)
       .limit(limit)
