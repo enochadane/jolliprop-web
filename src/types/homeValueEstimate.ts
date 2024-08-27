@@ -7,7 +7,6 @@ export interface HomeDetails {
   hasPool: boolean;
   neighborhood: string;
   street: string;
-  numberOfStories: number;
 }
 
 export interface ComparableSale {

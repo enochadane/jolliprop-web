@@ -1,14 +1,6 @@
 import React, { useState } from 'react';
 
-type HomeDetails = {
-  latitude: number;
-  longitude: number;
-  squareFootage: number;
-  lotSize: number;
-  yearBuilt: number;
-  neighborhoodPricePerSqFt: number;
-  hasPool: boolean;
-};
+import { HomeDetails } from '@/types/homeValueEstimate';
 
 export default function HomeValueCalculator() {
   const [homeDetails, setHomeDetails] = useState<HomeDetails>({
@@ -17,17 +9,28 @@ export default function HomeValueCalculator() {
     squareFootage: 1500,
     lotSize: 2000,
     yearBuilt: 2005,
-    neighborhoodPricePerSqFt: 500,
+    neighborhood: 'South West',
     hasPool: false,
+    street: 'Milham',
   });
 
   const [estimatedValue, setEstimatedValue] = useState<number | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type } = e.target;
+
     setHomeDetails((prev) => ({
       ...prev,
-      [name]: name === 'hasPool' ? e.target.checked : Number(value),
+      [name]:
+        type === 'checkbox'
+          ? (e.target as HTMLInputElement).checked
+          : value === ''
+          ? ''
+          : type === 'number'
+          ? Number(value)
+          : value,
     }));
   };
 
@@ -43,9 +46,12 @@ export default function HomeValueCalculator() {
     });
 
     const data = await response.json();
-    console.log(data);
     setEstimatedValue(data.estimatedHomeValue);
   };
+
+  // Generate an array of years for the year selector
+  const currentYear = new Date().getFullYear();
+  const years = Array.from(new Array(100), (val, index) => currentYear - index);
 
   return (
     <div className="max-w-lg mx-auto p-4 bg-white rounded shadow-md">
@@ -131,27 +137,32 @@ export default function HomeValueCalculator() {
             >
               Year Built
             </label>
-            <input
-              type="number"
+            <select
               id="yearBuilt"
               name="yearBuilt"
               value={homeDetails.yearBuilt}
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
-            />
+            >
+              {years.map((year) => (
+                <option key={year} value={year}>
+                  {year}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="w-1/2">
             <label
-              htmlFor="neighborhoodPricePerSqFt"
+              htmlFor="neighborhood"
               className="block text-sm font-medium text-gray-700"
             >
-              Neighborhood Price per Sq Ft ($)
+              Neighborhood
             </label>
             <input
-              type="number"
-              id="neighborhoodPricePerSqFt"
-              name="neighborhoodPricePerSqFt"
-              value={homeDetails.neighborhoodPricePerSqFt}
+              type="text"
+              id="neighborhood"
+              name="neighborhood"
+              value={homeDetails.neighborhood}
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
