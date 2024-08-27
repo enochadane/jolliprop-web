@@ -17,7 +17,7 @@ const {
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
-const { VowData: schema } = require('@/schemas/vowdata');
+const { VowData } = require('@/schemas/vowdata');
 const { drizzle } = require('drizzle-orm/neon-http');
 // eslint-disable-next-line no-unused-vars
 const { resourceLimits } = require('worker_threads');
