@@ -1,0 +1,125 @@
+import { HomeDetails } from '@/types/homeValueEstimate';
+
+const calculateAverageLotSize = (homes: any) => {
+  const lotSizes = homes.map((home: any) => {
+    const depth = parseFloat(home.depth) || 1;
+    const front = parseFloat(home.front_ft) || 1;
+
+    let lotSize = depth * front;
+    return lotSize;
+  });
+
+  const totalLotSize = lotSizes.reduce((sum: any, size: any) => sum + size, 0);
+  const averageLotSize = totalLotSize / lotSizes.length;
+
+  return averageLotSize;
+};
+
+const applyLotSizeAdjustment = (homeLotSize: number, avgLotSize: number) => {
+  if (avgLotSize === 0) {
+    console.warn('Average lot size is zero, adjustment is set to default');
+    return 1;
+  }
+  return homeLotSize / avgLotSize;
+};
+
+const calculateNeighborhoodAdjustment = (
+  homeDetails: HomeDetails,
+  homes: any
+) => {
+  const { neighborhood } = homeDetails;
+
+  const neighborhoodHomes = homes.filter(
+    (home: any) => home.community === neighborhood
+  );
+
+  const overallAvgPricePerSqFt =
+    homes.reduce((sum: number, home: any) => {
+      if (home.sqft && home.lp_dol) {
+        const areaRange = home.sqft.split('-').map(Number);
+        if (!areaRange.some(isNaN)) {
+          const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+          const pricePerSqFt = home.lp_dol / avgArea;
+          return sum + pricePerSqFt;
+        }
+      }
+      return sum;
+    }, 0) / homes.length;
+
+  const neighborhoodAvgPricePerSqFt =
+    neighborhoodHomes.reduce((sum: number, home: any) => {
+      if (home.sqft && home.lp_dol) {
+        const areaRange = home.sqft.split('-').map(Number);
+        if (!areaRange.some(isNaN)) {
+          const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+          const pricePerSqFt = home.lp_dol / avgArea;
+          return sum + pricePerSqFt;
+        }
+      }
+      return sum;
+    }, 0) / neighborhoodHomes.length;
+
+  const neighborhoodAdjustment =
+    overallAvgPricePerSqFt > 0
+      ? neighborhoodAvgPricePerSqFt / overallAvgPricePerSqFt
+      : 1;
+
+  return neighborhoodAdjustment;
+};
+
+export const calculateAdjustments = (
+  homeDetails: HomeDetails,
+  nearHomes: any
+) => {
+  const { yearBuilt, hasPool } = homeDetails;
+
+  const validComparables = nearHomes.filter(
+    (home: any) => home.sqft && home.lp_dol
+  );
+
+  const totalPrice = validComparables.reduce(
+    (sum: any, home: any) => sum + home.lp_dol,
+    0
+  );
+
+  const totalSquareFootage = validComparables.reduce(
+    (sum: number, home: any) => {
+      const areaRange = home.sqft.split('-').map(Number);
+      if (areaRange.some(isNaN)) {
+        console.warn(`Invalid sqft value: ${home.sqft}`);
+        return sum;
+      }
+      const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+      return sum + avgArea;
+    },
+    0
+  );
+
+  const avgPricePerSqFt =
+    totalSquareFootage > 0 ? totalPrice / totalSquareFootage : 0;
+
+  const ageAdjustment = yearBuilt >= 2000 ? 1.05 : 0.95;
+
+  const poolAdjustment = hasPool ? 1.1 : 1;
+
+  const neighborhoodAdjustment = calculateNeighborhoodAdjustment(
+    homeDetails,
+    nearHomes
+  );
+  const streetAdjustment = 1;
+
+  const avgLotSize = calculateAverageLotSize(nearHomes);
+  const lotSizeAdjustment = applyLotSizeAdjustment(
+    homeDetails.lotSize,
+    avgLotSize
+  );
+
+  return {
+    avgPricePerSqFt,
+    lotSizeAdjustment,
+    ageAdjustment,
+    neighborhoodAdjustment,
+    streetAdjustment,
+    poolAdjustment,
+  };
+};

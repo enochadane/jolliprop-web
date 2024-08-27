@@ -50,6 +50,27 @@ class RetsRepository {
     this.db = drizzle(neonConnection, { schema, logger: true });
   }
 
+  getHomesInRadius = async (latitude, longitude, radiusInKm = 1) => {
+    const radiusInMeters = radiusInKm * 1000;
+
+    const distanceFormula = sql`
+      6371000 * acos(
+        cos(radians(${latitude}))
+        * cos(radians(${RetsData.latitude}))
+        * cos(radians(${RetsData.longitude}) - radians(${longitude}))
+        + sin(radians(${latitude}))
+        * sin(radians(${RetsData.latitude}))
+      )
+    `;
+
+    const homes = await this.db
+      .select()
+      .from(RetsData)
+      .where(lte(distanceFormula, radiusInMeters));
+
+    return homes;
+  };
+
   findRetsDataByMLNum = async (mlNum) => {
     const result = await this.db
       .select()
