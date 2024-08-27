@@ -216,7 +216,7 @@ class RetsRepository {
       .from(RetsData)
       .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
       .where(and(...tableWhere))
-      .groupBy((t) => [RetsData.uuid, vow_ml_num])
+      .groupBy((t) => [RetsData.uuid, VowData.ml_num])
       .having(tableHaving)
       .orderBy(sort)
       .limit(limit)
