@@ -30,7 +30,7 @@ const calculateNeighborhoodAdjustment = (
   const { neighborhood } = homeDetails;
 
   const neighborhoodHomes = homes.filter(
-    (home: any) => home.community === neighborhood
+    (home: any) => home.community?.toLowerCase() === neighborhood?.toLowerCase()
   );
 
   const overallAvgPricePerSqFt =
@@ -47,20 +47,23 @@ const calculateNeighborhoodAdjustment = (
     }, 0) / homes.length;
 
   const neighborhoodAvgPricePerSqFt =
-    neighborhoodHomes.reduce((sum: number, home: any) => {
-      if (home.sqft && home.lp_dol) {
-        const areaRange = home.sqft.split('-').map(Number);
-        if (!areaRange.some(isNaN)) {
-          const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
-          const pricePerSqFt = home.lp_dol / avgArea;
-          return sum + pricePerSqFt;
-        }
-      }
-      return sum;
-    }, 0) / neighborhoodHomes.length;
+    neighborhoodHomes.length > 0
+      ? neighborhoodHomes.reduce((sum: number, home: any) => {
+          if (home.sqft && home.lp_dol) {
+            const areaRange = home.sqft.split('-').map(Number);
+            if (!areaRange.some(isNaN)) {
+              const avgArea =
+                (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+              const pricePerSqFt = home.lp_dol / avgArea;
+              return sum + pricePerSqFt;
+            }
+          }
+          return sum;
+        }, 0) / neighborhoodHomes.length
+      : 0;
 
   const neighborhoodAdjustment =
-    overallAvgPricePerSqFt > 0
+    neighborhoodAvgPricePerSqFt > 0 && overallAvgPricePerSqFt > 0
       ? neighborhoodAvgPricePerSqFt / overallAvgPricePerSqFt
       : 1;
 
@@ -151,7 +154,8 @@ export const calculateAdjustments = (
     homeDetails,
     nearHomes
   );
-  const streetAdjustment = 1;
+
+  const streetAdjustment = calculateStreetAdjustment(homeDetails, nearHomes);
 
   const avgLotSize = calculateAverageLotSize(nearHomes);
   const lotSizeAdjustment = applyLotSizeAdjustment(
