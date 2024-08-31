@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 
 import { HomeDetails } from '@/types/homeValueEstimate';
+import Places from '@components/homeValueCalculator/Places';
+import Script from 'next/script';
 
 export default function HomeValueCalculator() {
   const [homeDetails, setHomeDetails] = useState<HomeDetails>({
@@ -13,6 +15,7 @@ export default function HomeValueCalculator() {
     hasPool: false,
     street: 'Milham',
   });
+  const [googleApiLoaded, setGoogleApiLoaded] = useState(false);
 
   const [estimatedValue, setEstimatedValue] = useState<number | null>(null);
 
@@ -34,6 +37,18 @@ export default function HomeValueCalculator() {
     }));
   };
 
+  const handleAddressSelect = (
+    address: string,
+    latLng: { lat: number; lng: number }
+  ) => {
+    setHomeDetails((prev) => ({
+      ...prev,
+      street: address,
+      latitude: latLng.lat,
+      longitude: latLng.lng,
+    }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -49,49 +64,22 @@ export default function HomeValueCalculator() {
     setEstimatedValue(data.estimatedHomeValue);
   };
 
-  // Generate an array of years for the year selector
   const currentYear = new Date().getFullYear();
   const years = Array.from(new Array(100), (val, index) => currentYear - index);
 
   return (
     <div className="max-w-lg mx-auto p-4 bg-white rounded shadow-md">
       <h2 className="text-xl font-bold mb-4">Home Value Estimator</h2>
+      <Script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDfrRmn7b83K5O9Hr_V_ZjHEJaoV0i7YOM&amp;libraries=places"
+        onLoad={() => setGoogleApiLoaded(true)}
+      ></Script>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="flex space-x-4">
-          <div className="w-1/2">
-            <label
-              htmlFor="latitude"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Latitude
-            </label>
-            <input
-              type="number"
-              step="0.000001"
-              id="latitude"
-              name="latitude"
-              value={homeDetails.latitude}
-              onChange={handleChange}
-              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
-            />
-          </div>
-          <div className="w-1/2">
-            <label
-              htmlFor="longitude"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Longitude
-            </label>
-            <input
-              type="number"
-              step="0.000001"
-              id="longitude"
-              name="longitude"
-              value={homeDetails.longitude}
-              onChange={handleChange}
-              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
-            />
-          </div>
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-gray-700">
+            Address
+          </label>
+          {googleApiLoaded && <Places onAddressSelect={handleAddressSelect} />}
         </div>
 
         <div className="flex space-x-4">

@@ -67,6 +67,51 @@ const calculateNeighborhoodAdjustment = (
   return neighborhoodAdjustment;
 };
 
+const calculateStreetAdjustment = (
+  homeDetails: HomeDetails,
+  nearHomes: any
+) => {
+  const { street } = homeDetails;
+
+  const streetSales = nearHomes.filter((home: any) => {
+    return (
+      home.st === street &&
+      new Date(home.soldDate) >=
+        new Date(new Date().setFullYear(new Date().getFullYear() - 2))
+    );
+  });
+
+  if (streetSales.length === 0) {
+    return 1;
+  }
+
+  const avgStreetPricePerSqFt =
+    streetSales.reduce((sum: number, home: any) => {
+      const areaRange = home.sqft.split('-').map(Number);
+      if (!areaRange.some(isNaN)) {
+        const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+        const pricePerSqFt = home.sp_dol / avgArea;
+        return sum + pricePerSqFt;
+      }
+      return sum;
+    }, 0) / streetSales.length;
+
+  const overallAvgPricePerSqFt =
+    nearHomes.reduce((sum: number, home: any) => {
+      const areaRange = home.sqft.split('-').map(Number);
+      if (!areaRange.some(isNaN)) {
+        const avgArea = (areaRange[0] + (areaRange[1] || areaRange[0])) / 2;
+        const pricePerSqFt = home.lp_dol / avgArea;
+        return sum + pricePerSqFt;
+      }
+      return sum;
+    }, 0) / nearHomes.length;
+
+  const streetAdjustment = avgStreetPricePerSqFt / overallAvgPricePerSqFt;
+
+  return streetAdjustment;
+};
+
 export const calculateAdjustments = (
   homeDetails: HomeDetails,
   nearHomes: any
