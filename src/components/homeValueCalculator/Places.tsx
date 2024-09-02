@@ -1,13 +1,11 @@
 'use client';
 
+/* global google */
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from 'react';
-import usePlacesAutocomplete, {
-  getGeocode,
-  getLatLng,
-} from 'use-places-autocomplete';
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
+import React, { useEffect, useRef, useState } from 'react';
+import { Library } from '@googlemaps/js-api-loader';
+import { useJsApiLoader } from '@react-google-maps/api';
+import { Input } from '../ui/input';
 
 type PlacesProps = {
   onAddressSelect: (
@@ -16,58 +14,53 @@ type PlacesProps = {
   ) => void;
 };
 
+const libs: Library[] = ['places'];
+
 const Places = ({ onAddressSelect }: PlacesProps) => {
-  const {
-    ready,
-    value,
-    setValue,
-    suggestions: { status, data },
-    clearSuggestions,
-  } = usePlacesAutocomplete({
-    debounce: 300,
+  const [autoComplete, setAutoComplete] =
+    useState<google.maps.places.Autocomplete | null>(null);
+
+  const { isLoaded } = useJsApiLoader({
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
+    libraries: libs,
   });
 
-  const handleSelect = async (
-    event: React.SyntheticEvent,
-    selectedOption: { label: string; value: string } | null
-  ) => {
-    if (!selectedOption) return;
+  const placeAutoCompleteRef = useRef<HTMLInputElement>(null);
 
-    const address = selectedOption.label;
-    setValue(address, false);
-    clearSuggestions();
+  useEffect(() => {
+    if (isLoaded) {
+      const gAutoComplete = new google.maps.places.Autocomplete(
+        placeAutoCompleteRef.current as HTMLInputElement,
+        {
+          fields: ['formatted_address', 'geometry', 'name'],
+          componentRestrictions: {
+            country: ['ca'],
+          },
+        }
+      );
 
-    try {
-      const results = await getGeocode({ address });
-      const { lat, lng } = await getLatLng(results[0]);
-
-      onAddressSelect(address, { lat, lng });
-    } catch (error) {
-      console.error('Error getting geocode or lat/lng: ', error);
+      setAutoComplete(gAutoComplete);
     }
-  };
+  }, [isLoaded]);
 
-  const options = data.map(({ place_id, description }) => ({
-    label: description,
-    value: place_id,
-  }));
+  useEffect(() => {
+    if (autoComplete) {
+      autoComplete.addListener('place_changed', () => {
+        const place = autoComplete.getPlace();
+        const position = place.geometry?.location;
+
+        if (position) {
+          const lat = position.lat();
+          const lng = position.lng();
+          onAddressSelect(place.formatted_address as string, { lat, lng });
+        }
+      });
+    }
+  });
 
   return (
     <div>
-      <Autocomplete
-        options={options}
-        getOptionLabel={(option) => option.label}
-        onInputChange={(event, newInputValue) => setValue(newInputValue)}
-        onChange={(event, value) => handleSelect(event, value)}
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            label="Where's your home located?"
-            variant="outlined"
-            disabled={!ready}
-          />
-        )}
-      />
+      <Input ref={placeAutoCompleteRef} />
     </div>
   );
 };
