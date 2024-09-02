@@ -39,7 +39,6 @@ export default function HomeValueCalculator() {
     address: string,
     latLng: { lat: number; lng: number }
   ) => {
-    console.log(address, latLng, 'address and latLng');
     setHomeDetails((prev) => ({
       ...prev,
       street: address,
