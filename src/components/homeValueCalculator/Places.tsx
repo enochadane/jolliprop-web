@@ -20,7 +20,7 @@ const Places = ({ onAddressSelect }: PlacesProps) => {
   const [autoComplete, setAutoComplete] =
     useState<google.maps.places.Autocomplete | null>(null);
 
-  console.log(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY, 'process next env');
+  console.log(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY, 'process next env.');
 
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
