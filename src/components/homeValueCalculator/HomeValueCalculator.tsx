@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 
 import { HomeDetails } from '@/types/homeValueEstimate';
 import Places from '@components/homeValueCalculator/Places';
-import Script from 'next/script';
 
 export default function HomeValueCalculator() {
   const [homeDetails, setHomeDetails] = useState<HomeDetails>({
@@ -15,7 +14,6 @@ export default function HomeValueCalculator() {
     hasPool: false,
     street: 'Milham',
   });
-  const [googleApiLoaded, setGoogleApiLoaded] = useState(false);
 
   const [estimatedValue, setEstimatedValue] = useState<number | null>(null);
 
@@ -41,6 +39,7 @@ export default function HomeValueCalculator() {
     address: string,
     latLng: { lat: number; lng: number }
   ) => {
+    console.log(address, latLng, 'address and latLng');
     setHomeDetails((prev) => ({
       ...prev,
       street: address,
@@ -71,16 +70,12 @@ export default function HomeValueCalculator() {
   return (
     <div className="max-w-lg mx-auto p-4 bg-white rounded shadow-md">
       <h2 className="text-xl font-bold mb-4">Home Value Estimator</h2>
-      <Script
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDfrRmn7b83K5O9Hr_V_ZjHEJaoV0i7YOM&amp;libraries=places"
-        onLoad={() => setGoogleApiLoaded(true)}
-      ></Script>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700">
             Address
           </label>
-          {googleApiLoaded && <Places onAddressSelect={handleAddressSelect} />}
+          <Places onAddressSelect={handleAddressSelect} />
         </div>
 
         <div className="flex space-x-4">
