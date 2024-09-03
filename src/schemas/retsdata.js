@@ -366,6 +366,7 @@ exports.RetsData = pgTable(
       latitudeIdx: index('latitude_idx').on(table.latitude),
       longitudeIdx: index('longitude_idx').on(table.longitude),
       latLngIdx: index('lat_lng_idx').on(table.latitude, table.longitude),
+      mlnumIndex: index('mlnum_idx').on(table.ml_num),
     };
   }
 );
