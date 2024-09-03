@@ -42,7 +42,7 @@ export const ListingsContextWrapper = (props: any) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
     currentPage: 1,
-    itemsPerPage: 0,
+    itemsPerPage: 24,
     totalItems: 0,
   });
   const [city, setCity] = useState('');

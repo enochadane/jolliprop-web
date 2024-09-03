@@ -25,19 +25,24 @@ export default function RootLayout({
 }) {
   const pathname = usePathname();
   const isRealtorsProPage = pathname.includes('/realtors/pro');
+  const excludeListingContext = pathname === '/home-value-calculator';
 
   return (
     <html lang="en">
       <body className={`${inter.className}`}>
-        <ListingsContextWrapper>
-          <AuthContextWrapper>
-            <FiltersContextWrapper>
+        <AuthContextWrapper>
+          <FiltersContextWrapper>
+            {excludeListingContext ? (
               <Header />
-            </FiltersContextWrapper>
-            {children}
-          </AuthContextWrapper>
-          {!isRealtorsProPage && <Footer />}
-        </ListingsContextWrapper>
+            ) : (
+              <ListingsContextWrapper>
+                <Header />
+              </ListingsContextWrapper>
+            )}
+          </FiltersContextWrapper>
+          {children}
+        </AuthContextWrapper>
+        {!isRealtorsProPage && <Footer />}
       </body>
     </html>
   );
