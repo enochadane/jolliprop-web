@@ -23,7 +23,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (soldListings.length > 0) {
       const prices = soldListings
         .map((listing) => listing.sp_dol)
-        .filter((price) => price !== null);
+        .filter((price): price is number => price !== null);
 
       if (prices.length > 0) {
         const minPrice = Math.min(...prices);
