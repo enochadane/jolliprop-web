@@ -2,7 +2,9 @@ export interface HomeDetails {
   latitude: number;
   longitude: number;
   squareFootage: number;
-  lotSize: number;
+  bedroom: number;
+  bathroom: number;
+  garage: number;
   yearBuilt: number;
   hasPool: boolean;
   neighborhood: string;

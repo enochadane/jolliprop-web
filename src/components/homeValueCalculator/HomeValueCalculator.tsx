@@ -8,14 +8,24 @@ export default function HomeValueCalculator() {
     latitude: 43.8461256,
     longitude: -79.0241983,
     squareFootage: 1500,
-    lotSize: 2000,
+    bedroom: 3,
+    bathroom: 2,
+    garage: 1,
     yearBuilt: 2005,
     neighborhood: 'South West',
     hasPool: false,
     street: 'Milham',
   });
 
-  const [estimatedValue, setEstimatedValue] = useState<number | null>(null);
+  const [estimatedValue, setEstimatedValue] = useState<{
+    minPrice: number | null;
+    maxPrice: number | null;
+    medianPrice: number | null;
+  }>({
+    minPrice: null,
+    maxPrice: null,
+    medianPrice: null,
+  });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -49,7 +59,6 @@ export default function HomeValueCalculator() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setEstimatedValue(null);
 
     const response = await fetch('/api/calculate-home-value', {
       method: 'POST',
@@ -60,14 +69,18 @@ export default function HomeValueCalculator() {
     });
 
     const data = await response.json();
-    setEstimatedValue(data.estimatedHomeValue);
+    setEstimatedValue({
+      minPrice: data.minPrice,
+      maxPrice: data.maxPrice,
+      medianPrice: data.medianPrice,
+    });
   };
 
   const currentYear = new Date().getFullYear();
   const years = Array.from(new Array(100), (val, index) => currentYear - index);
 
   return (
-    <div className="max-w-lg mx-auto p-4 bg-white rounded shadow-md">
+    <div className="max-w-5xl mx-auto p-4 bg-white rounded shadow-md">
       <h2 className="text-xl font-bold mb-4">Home Value Estimator</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="mb-4">
@@ -94,18 +107,52 @@ export default function HomeValueCalculator() {
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
           </div>
-          <div className="w-1/2">
+        </div>
+        <div className="flex space-x-4">
+          <div className="w-1/3">
             <label
-              htmlFor="lotSize"
+              htmlFor="bedroom"
               className="block text-sm font-medium text-gray-700"
             >
-              Lot Size (sq ft)
+              Bedrooms
             </label>
             <input
               type="number"
-              id="lotSize"
-              name="lotSize"
-              value={homeDetails.lotSize}
+              id="bedroom"
+              name="bedroom"
+              value={homeDetails.bedroom}
+              onChange={handleChange}
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
+            />
+          </div>
+          <div className="w-1/3">
+            <label
+              htmlFor="bathroom"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Bathrooms
+            </label>
+            <input
+              type="number"
+              id="bathroom"
+              name="bathroom"
+              value={homeDetails.bathroom}
+              onChange={handleChange}
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
+            />
+          </div>
+          <div className="w-1/3">
+            <label
+              htmlFor="garage"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Garage
+            </label>
+            <input
+              type="number"
+              id="garage"
+              name="garage"
+              value={homeDetails.garage}
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
@@ -176,11 +223,32 @@ export default function HomeValueCalculator() {
         </button>
       </form>
 
-      {estimatedValue !== null && (
-        <div className="mt-4">
+      {estimatedValue && (
+        <div className="flex mt-4 space-x-5">
           <h3 className="text-lg font-medium">Estimated Home Value</h3>
-          <p className="text-2xl text-green-600 font-bold">
-            ${estimatedValue.toLocaleString()}
+
+          <p className="text-xl text-green-600 font-bold">
+            Min: $
+            {estimatedValue.minPrice !== null &&
+            estimatedValue.minPrice !== undefined
+              ? estimatedValue.minPrice.toLocaleString()
+              : 'N/A'}
+          </p>
+
+          <p className="text-xl text-green-600 font-bold">
+            Max: $
+            {estimatedValue.maxPrice !== null &&
+            estimatedValue.maxPrice !== undefined
+              ? estimatedValue.maxPrice.toLocaleString()
+              : 'N/A'}
+          </p>
+
+          <p className="text-xl text-green-600 font-bold">
+            Median: $
+            {estimatedValue.medianPrice !== null &&
+            estimatedValue.medianPrice !== undefined
+              ? estimatedValue.medianPrice.toLocaleString()
+              : 'N/A'}
           </p>
         </div>
       )}

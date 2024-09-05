@@ -13,6 +13,7 @@ const {
   sql,
   ilike,
   leftJoin,
+  isNotNull,
 } = require('drizzle-orm');
 const { S3Client, ListObjectsV2Command } = require('@aws-sdk/client-s3');
 const { neon } = require('@neondatabase/serverless');
@@ -25,6 +26,10 @@ const dayjs = require('dayjs');
 const utc = require('dayjs/plugin/utc');
 const timezone = require('dayjs/plugin/timezone');
 const console = require('console');
+const {
+  parseAreaRange,
+  isWithinRange,
+} = require('@/utils/homeValueCalculator');
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -69,6 +74,41 @@ class RetsRepository {
       .where(lte(distanceFormula, radiusInMeters));
 
     return homes;
+  };
+
+  getSoldListings = async ({ neighborhood, bedroom, bathroom, sqft }) => {
+    const tableWhere = [];
+
+    tableWhere.push(isNotNull(VowData.sp_dol));
+
+    tableWhere.push(eq(RetsData.s_r, 'Sale'));
+
+    if (neighborhood) {
+      tableWhere.push(ilike(RetsData.community, `%${neighborhood}%`));
+    }
+    if (bedroom) {
+      tableWhere.push(eq(RetsData.br, bedroom));
+    }
+    if (bathroom) {
+      tableWhere.push(eq(RetsData.bath_tot, bathroom));
+    }
+
+    const listings = await this.db
+      .select({
+        sp_dol: VowData.sp_dol,
+        sqft: RetsData.sqft,
+      })
+      .from(RetsData)
+      .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
+      .where(and(...tableWhere))
+      .orderBy(asc(VowData.sp_dol));
+
+    const filteredListings = listings.filter((listing) => {
+      const parsedSqft = parseAreaRange(listing.sqft);
+      return isWithinRange(parsedSqft, sqft);
+    });
+
+    return filteredListings;
   };
 
   findRetsDataByMLNum = async (mlNum) => {

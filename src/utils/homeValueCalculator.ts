@@ -1,29 +1,50 @@
 import { HomeDetails } from '@/types/homeValueEstimate';
 
-const calculateAverageLotSize = (homes: any) => {
-  const lotSizes = homes.map((home: any) => {
-    const depth = parseFloat(home.depth) || 1;
-    const front = parseFloat(home.front_ft) || 1;
+export function parseAreaRange(sqft: any) {
+  if (!sqft || sqft === '') return null;
 
-    let lotSize = depth * front;
-    return lotSize;
-  });
-
-  const totalLotSize = lotSizes.reduce((sum: any, size: any) => sum + size, 0);
-  const averageLotSize = totalLotSize / lotSizes.length;
-
-  return averageLotSize;
-};
-
-const applyLotSizeAdjustment = (homeLotSize: number, avgLotSize: number) => {
-  if (avgLotSize === 0) {
-    console.warn('Average lot size is zero, adjustment is set to default');
-    return 1;
+  if (sqft.includes('-')) {
+    const [min, max] = sqft.split('-').map(Number);
+    return { min, max };
+  } else if (sqft.startsWith('>')) {
+    const min = Number(sqft.replace('>', '').trim());
+    return { min, max: 3500 };
   }
-  return homeLotSize / avgLotSize;
-};
 
-const calculateNeighborhoodAdjustment = (
+  return null;
+}
+
+export function isWithinRange(parsedRange: any, inputSqft: any) {
+  if (!parsedRange) return false;
+  const { min, max } = parsedRange;
+
+  return inputSqft >= min && inputSqft <= max;
+}
+
+// const calculateAverageLotSize = (homes: any) => {
+//   const lotSizes = homes.map((home: any) => {
+//     const depth = parseFloat(home.depth) || 1;
+//     const front = parseFloat(home.front_ft) || 1;
+
+//     let lotSize = depth * front;
+//     return lotSize;
+//   });
+
+//   const totalLotSize = lotSizes.reduce((sum: any, size: any) => sum + size, 0);
+//   const averageLotSize = totalLotSize / lotSizes.length;
+
+//   return averageLotSize;
+// };
+
+// const applyLotSizeAdjustment = (homeLotSize: number, avgLotSize: number) => {
+//   if (avgLotSize === 0) {
+//     console.warn('Average lot size is zero, adjustment is set to default');
+//     return 1;
+//   }
+//   return homeLotSize / avgLotSize;
+// };
+
+export const calculateNeighborhoodAdjustment = (
   homeDetails: HomeDetails,
   homes: any
 ) => {
@@ -157,15 +178,15 @@ export const calculateAdjustments = (
 
   const streetAdjustment = calculateStreetAdjustment(homeDetails, nearHomes);
 
-  const avgLotSize = calculateAverageLotSize(nearHomes);
-  const lotSizeAdjustment = applyLotSizeAdjustment(
-    homeDetails.lotSize,
-    avgLotSize
-  );
+  // const avgLotSize = calculateAverageLotSize(nearHomes);
+  // const lotSizeAdjustment = applyLotSizeAdjustment(
+  //   homeDetails.lotSize,
+  //   avgLotSize
+  // );
 
   return {
     avgPricePerSqFt,
-    lotSizeAdjustment,
+    // lotSizeAdjustment,
     ageAdjustment,
     neighborhoodAdjustment,
     streetAdjustment,

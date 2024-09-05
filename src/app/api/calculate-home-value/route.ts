@@ -1,36 +1,47 @@
 import { NextRequest, NextResponse } from 'next/server';
-
 import { RetsRepository } from '@/repositories/RetsRepository';
 import { HomeDetails } from '@/types/homeValueEstimate';
-import { calculateAdjustments } from '@/utils/homeValueCalculator';
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const { homeDetails }: { homeDetails: HomeDetails } = await request.json();
-    const { latitude, longitude } = homeDetails;
+    const {
+      neighborhood,
+      bedroom,
+      bathroom,
+      squareFootage: sqft,
+    } = homeDetails;
 
     const retsRepo = new RetsRepository();
-    const nearbyHomes = await retsRepo.getHomesInRadius(latitude, longitude, 1);
+    const soldListings = await retsRepo.getSoldListings({
+      neighborhood,
+      bedroom,
+      bathroom,
+      sqft,
+    });
 
-    const {
-      avgPricePerSqFt,
-      lotSizeAdjustment,
-      ageAdjustment,
-      neighborhoodAdjustment,
-      streetAdjustment,
-      poolAdjustment,
-    } = calculateAdjustments(homeDetails, nearbyHomes);
+    if (soldListings.length > 0) {
+      const prices = soldListings
+        .map((listing) => listing.sp_dol)
+        .filter((price) => price !== null);
 
-    const estimatedHomeValue =
-      avgPricePerSqFt *
-      homeDetails.squareFootage *
-      lotSizeAdjustment *
-      ageAdjustment *
-      neighborhoodAdjustment *
-      streetAdjustment *
-      poolAdjustment;
+      if (prices.length > 0) {
+        const minPrice = Math.min(...prices);
+        const maxPrice = Math.max(...prices);
+        const medianPrice = prices[Math.floor(prices.length / 2)];
 
-    return NextResponse.json({ estimatedHomeValue }, { status: 200 });
+        return NextResponse.json(
+          { minPrice, maxPrice, medianPrice },
+          { status: 200 }
+        );
+      } else {
+        console.log('No valid prices available for calculations.');
+        return NextResponse.json({ estimatedHomeValue: null }, { status: 404 });
+      }
+    } else {
+      console.log('No sold listings found.');
+      return NextResponse.json({ estimatedHomeValue: null }, { status: 404 });
+    }
   } catch (error) {
     console.error('Error calculating home estimate:', error);
     return NextResponse.json(
