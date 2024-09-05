@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { RetsRepository } from '@/repositories/RetsRepository';
 import { HomeDetails } from '@/types/homeValueEstimate';
 
-export async function POST(request: NextRequest): Promise<NextResponse> {
+export const POST = async (request: NextRequest): Promise<NextResponse> => {
   try {
     const { homeDetails }: { homeDetails: HomeDetails } = await request.json();
     const {
@@ -49,4 +49,4 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       { status: 500 }
     );
   }
-}
+};

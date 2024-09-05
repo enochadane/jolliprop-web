@@ -59,6 +59,7 @@ export default function HomeValueCalculator() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setEstimatedValue({ minPrice: null, maxPrice: null, medianPrice: null });
 
     const response = await fetch('/api/calculate-home-value', {
       method: 'POST',
