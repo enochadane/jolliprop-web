@@ -67,11 +67,13 @@ export default function HomeValueCalculator() {
 
   const handleAddressSelect = (
     address: string,
-    latLng: { lat: number; lng: number }
+    latLng: { lat: number; lng: number },
+    neighborhood: string
   ) => {
     setHomeDetails((prev) => ({
       ...prev,
       street: address,
+      neighborhood,
       latitude: latLng.lat,
       longitude: latLng.lng,
     }));
@@ -124,8 +126,8 @@ export default function HomeValueCalculator() {
     }
   };
 
-  const currentYear = new Date().getFullYear();
-  const years = Array.from(new Array(100), (val, index) => currentYear - index);
+  // const currentYear = new Date().getFullYear();
+  // const years = Array.from(new Array(100), (val, index) => currentYear - index);
 
   return (
     <div className="max-w-5xl mx-auto p-4 pb-8 bg-white rounded shadow-md">
@@ -156,8 +158,6 @@ export default function HomeValueCalculator() {
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
           </div>
-        </div>
-        <div className="flex space-x-4">
           <div className="w-1/3">
             <label
               htmlFor="bedroom"
@@ -190,7 +190,7 @@ export default function HomeValueCalculator() {
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
           </div>
-          <div className="w-1/3">
+          {/* <div className="w-1/3">
             <label
               htmlFor="garage"
               className="block text-sm font-medium text-gray-700"
@@ -205,11 +205,11 @@ export default function HomeValueCalculator() {
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
-          </div>
+          </div> */}
         </div>
 
         <div className="flex space-x-4">
-          <div className="w-1/2">
+          {/* <div className="w-1/2">
             <label
               htmlFor="yearBuilt"
               className="block text-sm font-medium text-gray-700"
@@ -229,8 +229,8 @@ export default function HomeValueCalculator() {
                 </option>
               ))}
             </select>
-          </div>
-          <div className="w-1/2">
+          </div> */}
+          {/* <div className="w-1/2">
             <label
               htmlFor="neighborhood"
               className="block text-sm font-medium text-gray-700"
@@ -245,7 +245,7 @@ export default function HomeValueCalculator() {
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
-          </div>
+          </div> */}
         </div>
 
         <div>
@@ -287,18 +287,18 @@ export default function HomeValueCalculator() {
             </p>
 
             <p className="text-xl text-green-600 font-bold">
-              Max: $
-              {estimatedValue.maxPrice !== null &&
-              estimatedValue.maxPrice !== undefined
-                ? estimatedValue.maxPrice.toLocaleString()
-                : 'N/A'}
-            </p>
-
-            <p className="text-xl text-green-600 font-bold">
               Median: $
               {estimatedValue.medianPrice !== null &&
               estimatedValue.medianPrice !== undefined
                 ? estimatedValue.medianPrice.toLocaleString()
+                : 'N/A'}
+            </p>
+
+            <p className="text-xl text-green-600 font-bold">
+              Max: $
+              {estimatedValue.maxPrice !== null &&
+              estimatedValue.maxPrice !== undefined
+                ? estimatedValue.maxPrice.toLocaleString()
                 : 'N/A'}
             </p>
           </div>

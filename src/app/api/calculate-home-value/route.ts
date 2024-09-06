@@ -40,9 +40,19 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       );
     }
 
+    console.log(prices, 'prices');
+
     const minPrice = Math.min(...prices);
     const maxPrice = Math.max(...prices);
-    const medianPrice = prices[Math.floor(prices.length / 2)];
+
+    let medianPrice;
+    const mid = Math.floor(prices.length / 2);
+
+    if (prices.length % 2 === 0) {
+      medianPrice = (prices[mid - 1] + prices[mid]) / 2;
+    } else {
+      medianPrice = prices[mid];
+    }
 
     return NextResponse.json(
       { minPrice, maxPrice, medianPrice, soldListings },
