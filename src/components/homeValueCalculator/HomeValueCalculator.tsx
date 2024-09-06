@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 
+import { PropagateLoader } from 'react-spinners';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 import { HomeDetails } from '@/types/homeValueEstimate';
 import Places from '@components/homeValueCalculator/Places';
 
@@ -12,7 +16,7 @@ export default function HomeValueCalculator() {
     bathroom: 2,
     garage: 1,
     yearBuilt: 2005,
-    neighborhood: 'South West',
+    neighborhood: 'Windfields',
     hasPool: false,
     street: 'Milham',
   });
@@ -26,6 +30,8 @@ export default function HomeValueCalculator() {
     maxPrice: null,
     medianPrice: null,
   });
+
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -60,28 +66,57 @@ export default function HomeValueCalculator() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setEstimatedValue({ minPrice: null, maxPrice: null, medianPrice: null });
+    setLoading(true);
 
-    const response = await fetch('/api/calculate-home-value', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ homeDetails }),
-    });
+    try {
+      const response = await fetch('/api/calculate-home-value', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ homeDetails }),
+      });
 
-    const data = await response.json();
-    setEstimatedValue({
-      minPrice: data.minPrice,
-      maxPrice: data.maxPrice,
-      medianPrice: data.medianPrice,
-    });
+      setLoading(false);
+
+      if (response.status === 200) {
+        const data = await response.json();
+        setEstimatedValue({
+          minPrice: data.minPrice,
+          maxPrice: data.maxPrice,
+          medianPrice: data.medianPrice,
+        });
+      } else if (response.status === 204) {
+        toast.info('No valid prices available for the listings.', {
+          position: 'bottom-left'
+        });
+      } else if (response.status === 404) {
+        toast.warn('No sold listings found for the given criteria.', {
+          position: 'bottom-left',
+        });
+      } else if (response.status === 500) {
+        toast.error('Server error occurred. Please try again later.', {
+          position: 'bottom-left',
+        });
+      } else {
+        toast.error('An unexpected error occurred. Please try again.', {
+          position: 'bottom-left',
+        });
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error('Something went wrong. Please try again.', {
+        position: 'bottom-left',
+      });
+    }
   };
 
   const currentYear = new Date().getFullYear();
   const years = Array.from(new Array(100), (val, index) => currentYear - index);
 
   return (
-    <div className="max-w-5xl mx-auto p-4 bg-white rounded shadow-md">
+    <div className="max-w-5xl mx-auto p-4 pb-8 bg-white rounded shadow-md">
+      <ToastContainer />
       <h2 className="text-xl font-bold mb-4">Home Value Estimator</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="mb-4">
@@ -224,35 +259,38 @@ export default function HomeValueCalculator() {
         </button>
       </form>
 
-      {estimatedValue && (
-        <div className="flex mt-4 space-x-5">
-          <h3 className="text-lg font-medium">Estimated Home Value</h3>
+      <div className="flex justify-center mt-4">
+        {loading && <PropagateLoader color="#3c68d6" />}
+        {estimatedValue.minPrice && (
+          <div className="flex space-x-5">
+            <h3 className="text-lg font-medium">Estimated Home Value</h3>
 
-          <p className="text-xl text-green-600 font-bold">
-            Min: $
-            {estimatedValue.minPrice !== null &&
-            estimatedValue.minPrice !== undefined
-              ? estimatedValue.minPrice.toLocaleString()
-              : 'N/A'}
-          </p>
+            <p className="text-xl text-green-600 font-bold">
+              Min: $
+              {estimatedValue.minPrice !== null &&
+              estimatedValue.minPrice !== undefined
+                ? estimatedValue.minPrice.toLocaleString()
+                : 'N/A'}
+            </p>
 
-          <p className="text-xl text-green-600 font-bold">
-            Max: $
-            {estimatedValue.maxPrice !== null &&
-            estimatedValue.maxPrice !== undefined
-              ? estimatedValue.maxPrice.toLocaleString()
-              : 'N/A'}
-          </p>
+            <p className="text-xl text-green-600 font-bold">
+              Max: $
+              {estimatedValue.maxPrice !== null &&
+              estimatedValue.maxPrice !== undefined
+                ? estimatedValue.maxPrice.toLocaleString()
+                : 'N/A'}
+            </p>
 
-          <p className="text-xl text-green-600 font-bold">
-            Median: $
-            {estimatedValue.medianPrice !== null &&
-            estimatedValue.medianPrice !== undefined
-              ? estimatedValue.medianPrice.toLocaleString()
-              : 'N/A'}
-          </p>
-        </div>
-      )}
+            <p className="text-xl text-green-600 font-bold">
+              Median: $
+              {estimatedValue.medianPrice !== null &&
+              estimatedValue.medianPrice !== undefined
+                ? estimatedValue.medianPrice.toLocaleString()
+                : 'N/A'}
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

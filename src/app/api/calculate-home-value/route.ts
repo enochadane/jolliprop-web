@@ -20,28 +20,34 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       sqft,
     });
 
-    if (soldListings.length > 0) {
-      const prices = soldListings
-        .map((listing) => listing.sp_dol)
-        .filter((price): price is number => price !== null);
-
-      if (prices.length > 0) {
-        const minPrice = Math.min(...prices);
-        const maxPrice = Math.max(...prices);
-        const medianPrice = prices[Math.floor(prices.length / 2)];
-
-        return NextResponse.json(
-          { minPrice, maxPrice, medianPrice },
-          { status: 200 }
-        );
-      } else {
-        console.log('No valid prices available for calculations.');
-        return NextResponse.json({ estimatedHomeValue: null }, { status: 404 });
-      }
-    } else {
+    if (soldListings.length === 0) {
       console.log('No sold listings found.');
-      return NextResponse.json({ estimatedHomeValue: null }, { status: 404 });
+      return NextResponse.json(
+        { message: 'No sold listings found for the given criteria.' },
+        { status: 404 }
+      );
     }
+
+    const prices = soldListings
+      .map((listing) => listing.sp_dol)
+      .filter((price): price is number => price !== null);
+
+    if (prices.length === 0) {
+      console.log('No valid prices available for calculations.');
+      return NextResponse.json(
+        { message: 'No valid prices available for the listings.' },
+        { status: 204 }
+      );
+    }
+
+    const minPrice = Math.min(...prices);
+    const maxPrice = Math.max(...prices);
+    const medianPrice = prices[Math.floor(prices.length / 2)];
+
+    return NextResponse.json(
+      { minPrice, maxPrice, medianPrice },
+      { status: 200 }
+    );
   } catch (error) {
     console.error('Error calculating home estimate:', error);
     return NextResponse.json(
