@@ -97,6 +97,13 @@ class RetsRepository {
       .select({
         sp_dol: VowData.sp_dol,
         sqft: RetsData.sqft,
+        neighborhood: RetsData.community,
+        bedrooms: RetsData.br,
+        additionalBedrooms: RetsData.br_plus,
+        bathrooms: RetsData.bath_tot,
+        address: RetsData.addr,
+        county: RetsData.county,
+        municipality: RetsData.municipality,
       })
       .from(RetsData)
       .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))

@@ -45,7 +45,7 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
     const medianPrice = prices[Math.floor(prices.length / 2)];
 
     return NextResponse.json(
-      { minPrice, maxPrice, medianPrice },
+      { minPrice, maxPrice, medianPrice, soldListings },
       { status: 200 }
     );
   } catch (error) {

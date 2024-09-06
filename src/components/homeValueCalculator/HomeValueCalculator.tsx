@@ -6,6 +6,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import { HomeDetails } from '@/types/homeValueEstimate';
 import Places from '@components/homeValueCalculator/Places';
+import { formatAddress } from '@/utils/formatAddress';
 
 export default function HomeValueCalculator() {
   const [homeDetails, setHomeDetails] = useState<HomeDetails>({
@@ -30,6 +31,19 @@ export default function HomeValueCalculator() {
     maxPrice: null,
     medianPrice: null,
   });
+
+  const [listings, setListings] = useState<
+    Array<{
+      sp_dol: number;
+      bedrooms: number;
+      additionalBedrooms: number | null;
+      bathrooms: number;
+      neighborhood: string;
+      address: string;
+      county: string;
+      municipality: string;
+    }>
+  >([]);
 
   const [loading, setLoading] = useState(false);
 
@@ -66,6 +80,7 @@ export default function HomeValueCalculator() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setEstimatedValue({ minPrice: null, maxPrice: null, medianPrice: null });
+    setListings([]);
     setLoading(true);
 
     try {
@@ -89,6 +104,8 @@ export default function HomeValueCalculator() {
             maxPrice: data.maxPrice,
             medianPrice: data.medianPrice,
           });
+
+          setListings(data.soldListings || []);
         }
       } else if (response.status === 500) {
         toast.error('Server error occurred. Please try again later.', {
@@ -287,6 +304,48 @@ export default function HomeValueCalculator() {
           </div>
         )}
       </div>
+
+      {listings.length > 0 && (
+        <div className="mt-8">
+          <h3 className="text-lg font-medium">Sold Listings</h3>
+          <ul className="list-disc pl-5 mt-4 font-semibold">
+            {listings.map((listing, index) => (
+              <li key={index} className="mb-3">
+                <div className="">
+                  <p className="text-base truncate">
+                    Address:{' '}
+                    {formatAddress(
+                      listing.address,
+                      listing.municipality,
+                      listing.county
+                    )}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-base">
+                    Price: ${listing.sp_dol.toLocaleString()}
+                  </p>
+                </div>
+                <div>
+                  <span className="">
+                    Bedrooms:{' '}
+                    {`${listing.bedrooms} ${
+                      listing.additionalBedrooms
+                        ? `+ ${listing.additionalBedrooms} `
+                        : ''
+                    }`}
+                    Bed
+                  </span>
+                </div>
+                <div>
+                  <span className="">Bathrooms: {listing.bathrooms} Bath</span>
+                </div>
+                <div>Neighborhood: {listing.neighborhood}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
