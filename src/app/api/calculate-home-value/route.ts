@@ -24,7 +24,7 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       console.log('No sold listings found.');
       return NextResponse.json(
         { message: 'No sold listings found for the given criteria.' },
-        { status: 404 }
+        { status: 200 }
       );
     }
 
@@ -35,8 +35,8 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
     if (prices.length === 0) {
       console.log('No valid prices available for calculations.');
       return NextResponse.json(
-        { message: 'No valid prices available for the listings.' },
-        { status: 204 }
+        { message: 'No valid prices available for calculations.' },
+        { status: 200 }
       );
     }
 

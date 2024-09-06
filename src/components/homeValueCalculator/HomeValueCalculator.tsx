@@ -81,19 +81,15 @@ export default function HomeValueCalculator() {
 
       if (response.status === 200) {
         const data = await response.json();
-        setEstimatedValue({
-          minPrice: data.minPrice,
-          maxPrice: data.maxPrice,
-          medianPrice: data.medianPrice,
-        });
-      } else if (response.status === 204) {
-        toast.info('No valid prices available for the listings.', {
-          position: 'bottom-left'
-        });
-      } else if (response.status === 404) {
-        toast.warn('No sold listings found for the given criteria.', {
-          position: 'bottom-left',
-        });
+        if (data.message) {
+          toast.info(data.message, { position: 'bottom-left' });
+        } else {
+          setEstimatedValue({
+            minPrice: data.minPrice,
+            maxPrice: data.maxPrice,
+            medianPrice: data.medianPrice,
+          });
+        }
       } else if (response.status === 500) {
         toast.error('Server error occurred. Please try again later.', {
           position: 'bottom-left',
