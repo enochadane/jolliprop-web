@@ -17,19 +17,19 @@ export default function HomeValueCalculator() {
     bathroom: 2,
     garage: 1,
     yearBuilt: 2005,
-    neighborhood: 'Windfields',
+    neighborhood: '',
     hasPool: false,
-    street: 'Milham',
+    street: '',
   });
 
   const [estimatedValue, setEstimatedValue] = useState<{
     minPrice: number | null;
     maxPrice: number | null;
-    medianPrice: number | null;
+    averagePrice: number | null;
   }>({
     minPrice: null,
     maxPrice: null,
-    medianPrice: null,
+    averagePrice: null,
   });
 
   const [listings, setListings] = useState<
@@ -67,13 +67,11 @@ export default function HomeValueCalculator() {
 
   const handleAddressSelect = (
     address: string,
-    latLng: { lat: number; lng: number },
-    neighborhood: string
+    latLng: { lat: number; lng: number }
   ) => {
     setHomeDetails((prev) => ({
       ...prev,
       street: address,
-      neighborhood,
       latitude: latLng.lat,
       longitude: latLng.lng,
     }));
@@ -81,7 +79,17 @@ export default function HomeValueCalculator() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setEstimatedValue({ minPrice: null, maxPrice: null, medianPrice: null });
+
+    const { street, neighborhood } = homeDetails;
+
+    if (!street && !neighborhood) {
+      toast.error('Please enter either an address or a neighborhood.', {
+        position: 'bottom-left',
+      });
+      return;
+    }
+
+    setEstimatedValue({ minPrice: null, maxPrice: null, averagePrice: null });
     setListings([]);
     setLoading(true);
 
@@ -104,7 +112,7 @@ export default function HomeValueCalculator() {
           setEstimatedValue({
             minPrice: data.minPrice,
             maxPrice: data.maxPrice,
-            medianPrice: data.medianPrice,
+            averagePrice: data.averagePrice,
           });
 
           setListings(data.soldListings || []);
@@ -230,7 +238,7 @@ export default function HomeValueCalculator() {
               ))}
             </select>
           </div> */}
-          {/* <div className="w-1/2">
+          <div className="w-1/2">
             <label
               htmlFor="neighborhood"
               className="block text-sm font-medium text-gray-700"
@@ -245,7 +253,7 @@ export default function HomeValueCalculator() {
               onChange={handleChange}
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
             />
-          </div> */}
+          </div>
         </div>
 
         <div>
@@ -287,10 +295,10 @@ export default function HomeValueCalculator() {
             </p>
 
             <p className="text-xl text-green-600 font-bold">
-              Median: $
-              {estimatedValue.medianPrice !== null &&
-              estimatedValue.medianPrice !== undefined
-                ? estimatedValue.medianPrice.toLocaleString()
+              Average: $
+              {estimatedValue.averagePrice !== null &&
+              estimatedValue.averagePrice !== undefined
+                ? estimatedValue.averagePrice.toLocaleString()
                 : 'N/A'}
             </p>
 

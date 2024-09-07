@@ -10,6 +10,8 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       bedroom,
       bathroom,
       squareFootage: sqft,
+      latitude,
+      longitude,
     } = homeDetails;
 
     const retsRepo = new RetsRepository();
@@ -18,6 +20,8 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       bedroom,
       bathroom,
       sqft,
+      lat: latitude,
+      lng: longitude,
     });
 
     if (soldListings.length === 0) {
@@ -40,22 +44,14 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       );
     }
 
-    console.log(prices, 'prices');
-
     const minPrice = Math.min(...prices);
     const maxPrice = Math.max(...prices);
 
-    let medianPrice;
-    const mid = Math.floor(prices.length / 2);
-
-    if (prices.length % 2 === 0) {
-      medianPrice = (prices[mid - 1] + prices[mid]) / 2;
-    } else {
-      medianPrice = prices[mid];
-    }
+    const averagePrice =
+      prices.reduce((sum, price) => sum + price, 0) / prices.length;
 
     return NextResponse.json(
-      { minPrice, maxPrice, medianPrice, soldListings },
+      { minPrice, maxPrice, averagePrice, soldListings },
       { status: 200 }
     );
   } catch (error) {

@@ -55,7 +55,12 @@ class RetsRepository {
     this.db = drizzle(neonConnection, { schema, logger: true });
   }
 
-  getHomesInRadius = async (latitude, longitude, radiusInKm = 1) => {
+  getHomesInRadius = async (
+    latitude,
+    longitude,
+    tableWhere,
+    radiusInKm = 10
+  ) => {
     const radiusInMeters = radiusInKm * 1000;
 
     const distanceFormula = sql`
@@ -69,31 +74,6 @@ class RetsRepository {
     `;
 
     const homes = await this.db
-      .select()
-      .from(RetsData)
-      .where(lte(distanceFormula, radiusInMeters));
-
-    return homes;
-  };
-
-  getSoldListings = async ({ neighborhood, bedroom, bathroom, sqft }) => {
-    const tableWhere = [];
-
-    tableWhere.push(isNotNull(VowData.sp_dol));
-
-    tableWhere.push(eq(RetsData.s_r, 'Sale'));
-
-    if (neighborhood) {
-      tableWhere.push(ilike(RetsData.community, `%${neighborhood}%`));
-    }
-    if (bedroom) {
-      tableWhere.push(eq(RetsData.br, bedroom));
-    }
-    if (bathroom) {
-      tableWhere.push(eq(RetsData.bath_tot, bathroom));
-    }
-
-    const listings = await this.db
       .select({
         sp_dol: VowData.sp_dol,
         sqft: RetsData.sqft,
@@ -107,8 +87,60 @@ class RetsRepository {
       })
       .from(RetsData)
       .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
-      .where(and(...tableWhere))
+      .where(and(lte(distanceFormula, radiusInMeters), ...tableWhere))
       .orderBy(asc(VowData.sp_dol));
+
+    return homes;
+  };
+
+  getSoldListings = async ({
+    neighborhood,
+    bedroom,
+    bathroom,
+    sqft,
+    lat,
+    lng,
+  }) => {
+    const tableWhere = [];
+
+    tableWhere.push(isNotNull(VowData.sp_dol));
+
+    tableWhere.push(eq(RetsData.s_r, 'Sale'));
+
+    if (neighborhood) {
+      tableWhere.push(ilike(RetsData.community, neighborhood));
+    }
+    if (bedroom) {
+      tableWhere.push(
+        sql`coalesce(${RetsData.br}, 0) + coalesce(${RetsData.br_plus}, 0) = ${bedroom}`
+      );
+    }
+    if (bathroom) {
+      tableWhere.push(eq(RetsData.bath_tot, bathroom));
+    }
+
+    let listings;
+
+    if (neighborhood) {
+      listings = await this.db
+        .select({
+          sp_dol: VowData.sp_dol,
+          sqft: RetsData.sqft,
+          neighborhood: RetsData.community,
+          bedrooms: RetsData.br,
+          additionalBedrooms: RetsData.br_plus,
+          bathrooms: RetsData.bath_tot,
+          address: RetsData.addr,
+          county: RetsData.county,
+          municipality: RetsData.municipality,
+        })
+        .from(RetsData)
+        .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
+        .where(and(...tableWhere))
+        .orderBy(asc(VowData.sp_dol));
+    } else {
+      listings = await this.getHomesInRadius(lat, lng, tableWhere);
+    }
 
     const filteredListings = listings.filter((listing) => {
       const parsedSqft = parseAreaRange(listing.sqft);
