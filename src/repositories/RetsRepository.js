@@ -143,6 +143,9 @@ class RetsRepository {
     }
 
     const filteredListings = listings.filter((listing) => {
+      if (!listing.sqft || listing.sqft === '') {
+        return true;
+      }
       const parsedSqft = parseAreaRange(listing.sqft);
       return isWithinRange(parsedSqft, sqft);
     });

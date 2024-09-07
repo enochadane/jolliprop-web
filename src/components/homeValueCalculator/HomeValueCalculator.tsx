@@ -35,6 +35,7 @@ export default function HomeValueCalculator() {
   const [listings, setListings] = useState<
     Array<{
       sp_dol: number;
+      sqft: string;
       bedrooms: number;
       additionalBedrooms: number | null;
       bathrooms: number;
@@ -347,6 +348,12 @@ export default function HomeValueCalculator() {
                 </div>
                 <div>
                   <span className="">Bathrooms: {listing.bathrooms} Bath</span>
+                </div>
+                <div>
+                  <span className="">
+                    Square Footage:{' '}
+                    {listing.sqft ? `${listing.sqft} sqft` : 'None'}
+                  </span>
                 </div>
                 <div>Neighborhood: {listing.neighborhood}</div>
               </li>
