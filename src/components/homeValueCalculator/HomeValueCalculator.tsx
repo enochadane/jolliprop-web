@@ -14,7 +14,7 @@ export default function HomeValueCalculator() {
     longitude: -79.0241983,
     squareFootage: 1500,
     bedroom: 3,
-    bathroom: 2,
+    bathroom: 3,
     garage: 1,
     yearBuilt: 2005,
     neighborhood: '',
