@@ -9,9 +9,11 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       neighborhood,
       bedroom,
       bathroom,
+      radiusInKm,
       squareFootage: sqft,
       latitude,
       longitude,
+      propertyType,
     } = homeDetails;
 
     const retsRepo = new RetsRepository();
@@ -22,6 +24,8 @@ export const POST = async (request: NextRequest): Promise<NextResponse> => {
       sqft,
       lat: latitude,
       lng: longitude,
+      propertyType,
+      radiusInKm,
     });
 
     if (soldListings.length === 0) {

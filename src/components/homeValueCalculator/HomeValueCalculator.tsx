@@ -15,11 +15,13 @@ export default function HomeValueCalculator() {
     squareFootage: 1500,
     bedroom: 3,
     bathroom: 3,
+    radiusInKm: 10,
     garage: 1,
     yearBuilt: 2005,
     neighborhood: '',
     hasPool: false,
     street: '',
+    propertyType: '',
   });
 
   const [estimatedValue, setEstimatedValue] = useState<{
@@ -43,6 +45,7 @@ export default function HomeValueCalculator() {
       address: string;
       county: string;
       municipality: string;
+      propertyType: string;
     }>
   >([]);
 
@@ -218,6 +221,47 @@ export default function HomeValueCalculator() {
         </div>
 
         <div className="flex space-x-4">
+          <div className="w-1/2">
+            <label
+              htmlFor="propertyType"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Property Type
+            </label>
+            <select
+              id="propertyType"
+              name="propertyType"
+              value={homeDetails.propertyType}
+              onChange={handleChange}
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm bg-white outline-none"
+            >
+              <option value="">Select Property Type</option>
+              <option value="Detached">Detached House</option>
+              <option value="Condo Townhouse">Townhouse</option>
+              <option value="Condo Apt">Condo</option>
+              <option value="Semi-Detached">Semi-Detached</option>
+            </select>
+          </div>
+
+          <div className="w-1/3">
+            <label
+              htmlFor="radiusInKm"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Radius in Km
+            </label>
+            <input
+              type="number"
+              id="radiusInKm"
+              name="radiusInKm"
+              value={homeDetails.radiusInKm}
+              onChange={handleChange}
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md shadow-sm"
+            />
+          </div>
+        </div>
+
+        <div className="flex space-x-4">
           {/* <div className="w-1/2">
             <label
               htmlFor="yearBuilt"
@@ -348,6 +392,11 @@ export default function HomeValueCalculator() {
                 </div>
                 <div>
                   <span className="">Bathrooms: {listing.bathrooms} Bath</span>
+                </div>
+                <div>
+                  <span className="">
+                    Property Type: {listing.propertyType}
+                  </span>
                 </div>
                 <div>
                   <span className="">

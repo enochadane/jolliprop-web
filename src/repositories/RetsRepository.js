@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 const { RetsData } = require('../schemas/retsdata');
 const {
   eq,
@@ -20,7 +21,6 @@ const { neon } = require('@neondatabase/serverless');
 const { RetsData: schema } = require('@/schemas/retsdata');
 const { VowData } = require('@/schemas/vowdata');
 const { drizzle } = require('drizzle-orm/neon-http');
-// eslint-disable-next-line no-unused-vars
 const { resourceLimits } = require('worker_threads');
 const dayjs = require('dayjs');
 const utc = require('dayjs/plugin/utc');
@@ -75,6 +75,7 @@ class RetsRepository {
 
     const homes = await this.db
       .select({
+        ml_num: RetsData.ml_num,
         sp_dol: VowData.sp_dol,
         sqft: RetsData.sqft,
         neighborhood: RetsData.community,
@@ -84,6 +85,7 @@ class RetsRepository {
         address: RetsData.addr,
         county: RetsData.county,
         municipality: RetsData.municipality,
+        propertyType: RetsData.type_own1_out,
       })
       .from(RetsData)
       .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
@@ -100,16 +102,16 @@ class RetsRepository {
     sqft,
     lat,
     lng,
+    propertyType,
+    radiusInKm,
   }) => {
+    radiusInKm = radiusInKm ? radiusInKm : 10;
     const tableWhere = [];
 
     tableWhere.push(isNotNull(VowData.sp_dol));
 
     tableWhere.push(eq(RetsData.s_r, 'Sale'));
 
-    if (neighborhood) {
-      tableWhere.push(ilike(RetsData.community, neighborhood));
-    }
     if (bedroom) {
       tableWhere.push(
         sql`coalesce(${RetsData.br}, 0) + coalesce(${RetsData.br_plus}, 0) = ${bedroom}`
@@ -119,11 +121,25 @@ class RetsRepository {
       tableWhere.push(eq(RetsData.bath_tot, bathroom));
     }
 
-    let listings;
+    if (propertyType && propertyType !== '') {
+      tableWhere.push(eq(RetsData.type_own1_out, propertyType));
+    }
 
+    const proximityListings = await this.getHomesInRadius(
+      lat,
+      lng,
+      tableWhere,
+      radiusInKm
+    );
+
+    let neighborhoodListings = [];
     if (neighborhood) {
-      listings = await this.db
+      const neighborhoodWhere = [...tableWhere];
+      neighborhoodWhere.push(ilike(RetsData.community, neighborhood));
+
+      neighborhoodListings = await this.db
         .select({
+          ml_num: RetsData.ml_num,
           sp_dol: VowData.sp_dol,
           sqft: RetsData.sqft,
           neighborhood: RetsData.community,
@@ -133,14 +149,20 @@ class RetsRepository {
           address: RetsData.addr,
           county: RetsData.county,
           municipality: RetsData.municipality,
+          propertyType: RetsData.type_own1_out,
         })
         .from(RetsData)
         .leftJoin(VowData, eq(RetsData.ml_num, VowData.ml_num))
-        .where(and(...tableWhere))
+        .where(and(...neighborhoodWhere))
         .orderBy(asc(VowData.sp_dol));
-    } else {
-      listings = await this.getHomesInRadius(lat, lng, tableWhere);
     }
+
+    const listings = [
+      ...proximityListings,
+      ...neighborhoodListings.filter(
+        (nl) => !proximityListings.some((pl) => pl.ml_num === nl.ml_num)
+      ),
+    ];
 
     const filteredListings = listings.filter((listing) => {
       if (!listing.sqft || listing.sqft === '') {
