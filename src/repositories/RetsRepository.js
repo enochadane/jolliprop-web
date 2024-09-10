@@ -77,6 +77,7 @@ class RetsRepository {
       .select({
         ml_num: RetsData.ml_num,
         sp_dol: VowData.sp_dol,
+        soldDate: VowData.cd,
         sqft: RetsData.sqft,
         neighborhood: RetsData.community,
         bedrooms: RetsData.br,
@@ -141,6 +142,7 @@ class RetsRepository {
         .select({
           ml_num: RetsData.ml_num,
           sp_dol: VowData.sp_dol,
+          soldDate: VowData.cd,
           sqft: RetsData.sqft,
           neighborhood: RetsData.community,
           bedrooms: RetsData.br,

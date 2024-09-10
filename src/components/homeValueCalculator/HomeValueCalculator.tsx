@@ -37,6 +37,7 @@ export default function HomeValueCalculator() {
   const [listings, setListings] = useState<
     Array<{
       sp_dol: number;
+      soldDate: Date;
       sqft: string;
       bedrooms: number;
       additionalBedrooms: number | null;
@@ -405,6 +406,16 @@ export default function HomeValueCalculator() {
                   </span>
                 </div>
                 <div>Neighborhood: {listing.neighborhood}</div>
+                <div>
+                  Sold Date:{' '}
+                  {listing.soldDate
+                    ? new Date(listing.soldDate).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })
+                    : 'N/A'}
+                </div>
               </li>
             ))}
           </ul>
